@@ -110,6 +110,10 @@ public abstract class Blast {
         }
     }
 
+    public Vec3 getPos() {
+        return pos;
+    }
+
     protected static boolean isUntouchable(Entity entity) {
         return entity.isSpectator() || entity instanceof Player player && player.isCreative();
     }

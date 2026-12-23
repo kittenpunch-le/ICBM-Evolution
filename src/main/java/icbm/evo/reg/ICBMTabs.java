@@ -17,6 +17,7 @@ public final class ICBMTabs {
         .title(Component.translatable("itemGroup.icbm_evo"))
         .icon(() -> ICBMItems.MISSILES.get(Explosive.NUCLEAR).toStack())
         .displayItems((parameters, output) -> {
+            ICBMItems.MACHINES.forEach(output::accept);
             ICBMItems.EXPLOSIVES.values().forEach(output::accept);
             ICBMItems.MISSILES.values().forEach(output::accept);
             output.accept(ICBMItems.SAM_MISSILE);

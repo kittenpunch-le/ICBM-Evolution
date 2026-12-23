@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "icbm_evo:block/emp_tower_coil"
+      "model": "icbm_evo:block/emp_tower_spin"
     }
   }
 }

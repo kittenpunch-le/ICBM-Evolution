@@ -25,9 +25,11 @@ public class ICBMEvo {
         ICBMBlockEntities.BLOCK_ENTITIES.register(modBus);
         ICBMEntities.ENTITIES.register(modBus);
         ICBMTabs.TABS.register(modBus);
+        ICBMMenus.MENUS.register(modBus);
         ICBMRecipes.SERIALIZERS.register(modBus);
         modBus.addListener(ICBMNetwork::register);
         modBus.addListener(ICBMDataMaps::register);
+        modBus.addListener(ICBMBlockEntities::registerCapabilities);
 
         container.registerConfig(ModConfig.Type.COMMON, ICBMConfig.SPEC);
         container.registerConfig(ModConfig.Type.CLIENT, ICBMConfig.CLIENT_SPEC);

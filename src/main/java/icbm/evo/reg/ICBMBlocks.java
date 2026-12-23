@@ -5,6 +5,14 @@ import icbm.evo.block.ExplosiveBlock;
 import icbm.evo.block.RadioactiveBlock;
 import icbm.evo.block.SpikesBlock;
 import icbm.evo.explosive.Explosive;
+import icbm.evo.machine.block.CruiseLauncherBlock;
+import icbm.evo.machine.block.EmpTowerBlock;
+import icbm.evo.machine.block.HorizontalMachineBlock;
+import icbm.evo.machine.block.LauncherBaseBlock;
+import icbm.evo.machine.block.LauncherConnectorBlock;
+import icbm.evo.machine.block.LauncherFrameBlock;
+import icbm.evo.machine.block.RadarStationBlock;
+import icbm.evo.machine.launcher.LauncherScreenBlockEntity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ButtonBlock;
@@ -21,6 +29,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.function.Function;
 
 public final class ICBMBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ICBMEvo.MOD_ID);
@@ -50,6 +59,20 @@ public final class ICBMBlocks {
         new RadioactiveBlock(Blocks.DIRT, Properties.ofFullCopy(Blocks.DIRT)));
     public static final DeferredBlock<RadioactiveBlock> RADIOACTIVE_STONE = BLOCKS.register("radioactive_stone", () ->
         new RadioactiveBlock(Blocks.STONE, Properties.ofFullCopy(Blocks.STONE)));
+
+    // ---- machines
+    public static final DeferredBlock<LauncherBaseBlock> LAUNCHER_BASE = machine("launcher_base", LauncherBaseBlock::new);
+    public static final DeferredBlock<LauncherFrameBlock> LAUNCHER_FRAME = machine("launcher_frame", LauncherFrameBlock::new);
+    public static final DeferredBlock<LauncherConnectorBlock> LAUNCHER_CONNECTOR = machine("launcher_connector", LauncherConnectorBlock::new);
+    public static final DeferredBlock<HorizontalMachineBlock> LAUNCHER_SCREEN = machine("launcher_screen", p -> new HorizontalMachineBlock(p, LauncherScreenBlockEntity::new));
+    public static final DeferredBlock<CruiseLauncherBlock> CRUISE_LAUNCHER = machine("cruise_launcher", CruiseLauncherBlock::new);
+    public static final DeferredBlock<RadarStationBlock> RADAR_STATION = machine("radar_station", RadarStationBlock::new);
+    public static final DeferredBlock<EmpTowerBlock> EMP_TOWER = machine("emp_tower", p -> new EmpTowerBlock(false, p));
+    public static final DeferredBlock<EmpTowerBlock> EMP_TOWER_EXTENDER = machine("emp_tower_extender", p -> new EmpTowerBlock(true, p));
+
+    private static <T extends Block> DeferredBlock<T> machine(String name, Function<Properties, T> factory) {
+        return BLOCKS.registerBlock(name, factory, Properties.of().mapColor(MapColor.METAL).strength(10).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion());
+    }
 
     private static Map<Explosive, DeferredBlock<ExplosiveBlock>> explosives() {
         Map<Explosive, DeferredBlock<ExplosiveBlock>> blocks = new EnumMap<>(Explosive.class);

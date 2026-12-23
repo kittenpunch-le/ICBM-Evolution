@@ -52,6 +52,9 @@ public final class ICBMItems {
         simple("circuit_basic"), simple("circuit_advanced"), simple("circuit_elite"), simple("wire_copper"), simple("wire_gold"));
 
     // ---- blocks
+    public static final List<DeferredItem<BlockItem>> MACHINES = List.of(
+        block(ICBMBlocks.LAUNCHER_BASE), block(ICBMBlocks.LAUNCHER_SCREEN), block(ICBMBlocks.LAUNCHER_FRAME), block(ICBMBlocks.LAUNCHER_CONNECTOR),
+        block(ICBMBlocks.CRUISE_LAUNCHER), block(ICBMBlocks.RADAR_STATION), block(ICBMBlocks.EMP_TOWER), block(ICBMBlocks.EMP_TOWER_EXTENDER));
     public static final List<DeferredItem<BlockItem>> BUILDING = List.of(
         block(ICBMBlocks.CONCRETE), block(ICBMBlocks.CONCRETE_COMPACT), block(ICBMBlocks.CONCRETE_REINFORCED),
         block(ICBMBlocks.REINFORCED_GLASS), block(ICBMBlocks.GLASS_PRESSURE_PLATE), block(ICBMBlocks.GLASS_BUTTON),

@@ -1,0 +1,27 @@
+{
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "side": "icbm_evo:block/silo_connector/disconnected",
+    "particle": "icbm_evo:block/silo_connector/disconnected"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "cullface": "north"
+        }
+      }
+    }
+  ]
+}

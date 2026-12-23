@@ -10,6 +10,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -31,6 +32,7 @@ public class PlayerSeatEntity extends Entity {
     }
 
     private static final EntityDataAccessor<Direction> FACING = SynchedEntityData.defineId(PlayerSeatEntity.class, EntityDataSerializers.DIRECTION);
+    private static final EntityDataAccessor<Direction> SIDE = SynchedEntityData.defineId(PlayerSeatEntity.class, EntityDataSerializers.DIRECTION);
     private static final double THICKNESS = 0.5;
     private static final double LENGTH = 2.5;
 
@@ -43,9 +45,10 @@ public class PlayerSeatEntity extends Entity {
         blocksBuilding = false;
     }
 
-    /** Ties the seat to its launcher. The facing is the way the missile points. */
-    public void setHost(BlockPos host, Direction facing) {
+    /** Ties the seat to its launcher. The facing is the way the missile points, the side is where on it the rider sits. */
+    public void setHost(BlockPos host, Direction facing, Direction side) {
         this.host = host;
+        entityData.set(SIDE, side);
         entityData.set(FACING, facing);
         setBoundingBox(makeBoundingBox());
     }
@@ -107,6 +110,16 @@ public class PlayerSeatEntity extends Entity {
     }
 
     @Override
+    protected Vec3 getPassengerAttachmentPoint(Entity rider, EntityDimensions dimensions, float scale) {
+        Direction facing = getFacing();
+        Vec3 seat = Vec3.atLowerCornerOf(entityData.get(SIDE).getNormal()).scale(0.2).add(Vec3.atLowerCornerOf(facing.getNormal()).scale(0.5));
+        if (facing == Direction.DOWN) {
+            return seat.add(0, -0.5, 0);
+        }
+        return facing == Direction.UP ? seat : seat.add(facing.getStepX() * 0.25, -0.6, facing.getStepZ() * 0.25);
+    }
+
+    @Override
     public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
         return position().add(0, 1, 0);
     }
@@ -125,6 +138,7 @@ public class PlayerSeatEntity extends Entity {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(FACING, Direction.UP);
+        builder.define(SIDE, Direction.NORTH);
     }
 
     @Override
