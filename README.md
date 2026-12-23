@@ -6,7 +6,7 @@ It is an unofficial continuation of [ICBM-Classic](https://github.com/BuiltBroke
 
 > **Not an official release.** Kittenpunch's ICBM Evolution is based on ICBM-Classic by Built Broken Modding, but it is not made or endorsed by them. Please report problems [here](https://github.com/kittenpunch-le/ICBM-Evolution/issues) and not to the original team. See the [credits](#credits).
 
-**AI Usage Disclaimer:** This port project makes use of AI assistance - mainly Qwen4 and Claude Opus 5.6. All features are directed and tested by a human!
+**AI Usage Disclaimer:** This project makes use of AI assistance. All features are directed and tested by a human!
 
 ## What is in it
 
