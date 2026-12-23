@@ -1,5 +1,19 @@
 {
   "variants": {
-    "": { "model": "icbm_evo:block/launcher_screen" }
+    "facing=north": {
+      "model": "icbm_evo:block/launcher_screen",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "icbm_evo:block/launcher_screen"
+    },
+    "facing=east": {
+      "model": "icbm_evo:block/launcher_screen",
+      "y": 270
+    },
+    "facing=west": {
+      "model": "icbm_evo:block/launcher_screen",
+      "y": 90
+    }
   }
 }

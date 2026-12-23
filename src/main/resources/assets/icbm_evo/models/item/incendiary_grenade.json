@@ -1,0 +1,6 @@
+{
+  "parent": "icbm_evo:item/grenade",
+  "textures": {
+    "layer0": "icbm_evo:item/grenade/incendiary"
+  }
+}

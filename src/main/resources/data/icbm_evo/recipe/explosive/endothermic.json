@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "isi",
+    "sas",
+    "isi"
+  ],
+  "key": {
+    "a": {
+      "item": "icbm_evo:attractive_explosives"
+    },
+    "i": {
+      "item": "minecraft:ice"
+    },
+    "s": {
+      "item": "minecraft:snow_block"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:endothermic_explosives",
+    "count": 1
+  }
+}

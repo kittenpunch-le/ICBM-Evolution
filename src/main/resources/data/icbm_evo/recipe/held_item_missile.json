@@ -1,1 +1,24 @@
-﻿{"type":"minecraft:crafting_shaped","pattern":["i","g","c"],"key":{"i":{"item":"minecraft:iron_ingot"},"g":{"item":"minecraft:gunpowder"},"c":{"item":"minecraft:chest"}},"result":{"id":"icbm_evo:held_item_missile","count":1}}
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "e",
+    "c",
+    "m"
+  ],
+  "key": {
+    "m": {
+      "item": "icbm_evo:missile_module"
+    },
+    "e": {
+      "item": "minecraft:sticky_piston"
+    },
+    "c": {
+      "tag": "c:circuits/basic"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:held_item_missile",
+    "count": 1
+  }
+}

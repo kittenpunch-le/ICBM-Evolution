@@ -1,5 +1,7 @@
 {
   "variants": {
-    "": { "model": "icbm_evo:block/spikes" }
+    "": {
+      "model": "icbm_evo:block/spikes"
+    }
   }
 }

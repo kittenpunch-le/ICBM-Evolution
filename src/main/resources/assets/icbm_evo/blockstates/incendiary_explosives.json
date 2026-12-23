@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "icbm_evo:block/incendiary_explosives"
+    },
+    "facing=down": {
+      "model": "icbm_evo:block/incendiary_explosives"
+    },
+    "facing=north": {
+      "model": "icbm_evo:block/incendiary_explosives"
+    },
+    "facing=south": {
+      "model": "icbm_evo:block/incendiary_explosives"
+    },
+    "facing=east": {
+      "model": "icbm_evo:block/incendiary_explosives"
+    },
+    "facing=west": {
+      "model": "icbm_evo:block/incendiary_explosives"
+    }
+  }
+}

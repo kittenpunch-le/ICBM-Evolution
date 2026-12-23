@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "c",
+    "i"
+  ],
+  "key": {
+    "c": {
+      "item": "icbm_evo:poison_powder"
+    },
+    "i": {
+      "item": "icbm_evo:spikes"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:spikes_poison",
+    "count": 1
+  }
+}

@@ -1,0 +1,177 @@
+package icbm.evo.gametest;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import icbm.evo.ICBMEvo;
+import icbm.evo.explosive.Explosive;
+import icbm.evo.reg.ICBMBlocks;
+import icbm.evo.reg.ICBMDamage;
+import icbm.evo.reg.ICBMItems;
+import icbm.evo.reg.ICBMSounds;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestAssertException;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
+
+/** Checks that everything registered has the files it needs. */
+@GameTestHolder(ICBMEvo.MOD_ID)
+@PrefixGameTestTemplate(false)
+public class ContentTests {
+    private static final String ASSETS = "/assets/icbm_evo/";
+
+    private static JsonObject read(String path) {
+        try (InputStream in = ContentTests.class.getResourceAsStream(path)) {
+            return in == null ? null : JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+        } catch (IOException e) {
+            throw new GameTestAssertException(path + ": " + e);
+        }
+    }
+
+    private static void checkModel(ResourceLocation id, Set<String> problems) {
+        if (!id.getNamespace().equals(ICBMEvo.MOD_ID)) {
+            return;
+        }
+        JsonObject model = read(ASSETS + "models/" + id.getPath() + ".json");
+        if (model == null) {
+            problems.add("model " + id);
+            return;
+        }
+        if (model.has("parent")) {
+            checkModel(ResourceLocation.parse(model.get("parent").getAsString()), problems);
+        }
+        if (model.has("textures")) {
+            for (JsonElement texture : model.getAsJsonObject("textures").asMap().values()) {
+                String name = texture.getAsString();
+                if (name.startsWith("icbm_evo:") && ContentTests.class.getResource(ASSETS + "textures/" + name.substring(9) + ".png") == null) {
+                    problems.add("texture " + name);
+                }
+            }
+        }
+    }
+
+    private static void findModels(JsonElement json, Set<String> problems) {
+        if (json.isJsonObject()) {
+            json.getAsJsonObject().asMap().forEach((key, value) -> {
+                if (key.equals("model")) {
+                    checkModel(ResourceLocation.parse(value.getAsString()), problems);
+                } else {
+                    findModels(value, problems);
+                }
+            });
+        } else if (json.isJsonArray()) {
+            json.getAsJsonArray().forEach(e -> findModels(e, problems));
+        }
+    }
+
+    private static void report(GameTestHelper helper, Set<String> problems) {
+        if (!problems.isEmpty()) {
+            throw new GameTestAssertException("Missing: " + String.join(", ", problems));
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "room")
+    public static void everythingHasAssets(GameTestHelper helper) {
+        Set<String> problems = new TreeSet<>();
+        JsonObject lang = read(ASSETS + "lang/en_us.json");
+        BuiltInRegistries.ITEM.entrySet().stream().filter(e -> e.getKey().location().getNamespace().equals(ICBMEvo.MOD_ID)).forEach(e -> {
+            checkModel(e.getKey().location().withPrefix("item/"), problems);
+            if (!lang.has(e.getValue().getDescriptionId())) {
+                problems.add("name " + e.getValue().getDescriptionId());
+            }
+        });
+        BuiltInRegistries.BLOCK.entrySet().stream().filter(e -> e.getKey().location().getNamespace().equals(ICBMEvo.MOD_ID)).forEach(e -> {
+            JsonObject state = read(ASSETS + "blockstates/" + e.getKey().location().getPath() + ".json");
+            if (state == null) {
+                problems.add("blockstate " + e.getKey().location());
+            } else {
+                findModels(state, problems);
+            }
+            if (!helper.getLevel().getServer().reloadableRegistries().getKeys(net.minecraft.core.registries.Registries.LOOT_TABLE).contains(e.getValue().getLootTable().location())) {
+                problems.add("loot table " + e.getKey().location());
+            }
+        });
+        BuiltInRegistries.ENTITY_TYPE.stream().filter(t -> BuiltInRegistries.ENTITY_TYPE.getKey(t).getNamespace().equals(ICBMEvo.MOD_ID))
+            .filter(t -> !lang.has(t.getDescriptionId())).forEach(t -> problems.add("name " + t.getDescriptionId()));
+        report(helper, problems);
+    }
+
+    @GameTest(template = "room")
+    public static void soundsAndDamageTypesExist(GameTestHelper helper) {
+        Set<String> problems = new TreeSet<>();
+        JsonObject sounds = read(ASSETS + "sounds.json");
+        JsonObject lang = read(ASSETS + "lang/en_us.json");
+        ICBMSounds.SOUNDS.getEntries().forEach(sound -> {
+            JsonObject entry = sounds.getAsJsonObject(sound.getId().getPath());
+            if (entry == null) {
+                problems.add("sound " + sound.getId());
+                return;
+            }
+            entry.getAsJsonArray("sounds").forEach(file -> {
+                if (ContentTests.class.getResource(ASSETS + "sounds/" + file.getAsString().substring(9) + ".ogg") == null) {
+                    problems.add("sound file " + file);
+                }
+            });
+            if (!lang.has(entry.get("subtitle").getAsString())) {
+                problems.add("subtitle " + entry.get("subtitle"));
+            }
+        });
+        for (var type : List.of(ICBMDamage.CHEMICAL, ICBMDamage.CONTAGIOUS, ICBMDamage.REDMATTER, ICBMDamage.SPIKES, ICBMDamage.PROJECTILE,
+            ICBMDamage.FRAGMENT, ICBMDamage.MISSILE, ICBMDamage.BOMBLET, ICBMDamage.RADIOACTIVE)) {
+            if (!lang.has("death.attack." + ICBMDamage.of(helper.getLevel(), type).getMsgId())) {
+                problems.add("death message " + type.location());
+            }
+        }
+        report(helper, problems);
+    }
+
+    /** Recipes that fail to parse are only logged by the game, so count them against the files. */
+    @GameTest(template = "room")
+    public static void craftableThingsHaveRecipes(GameTestHelper helper) {
+        List<ItemStack> results = helper.getLevel().getRecipeManager().getRecipes().stream().map(RecipeHolder::value)
+            .map(r -> r.getResultItem(helper.getLevel().registryAccess())).toList();
+        Set<String> problems = new TreeSet<>();
+        List<ItemStack> wanted = new ArrayList<>();
+        for (Explosive explosive : Explosive.values()) {
+            wanted.add(ICBMItems.EXPLOSIVES.get(explosive).toStack());
+            wanted.add(ICBMItems.MISSILES.get(explosive).toStack());
+            wanted.add(ICBMItems.CARTS.get(explosive).toStack());
+        }
+        ICBMItems.GRENADES.values().forEach(i -> wanted.add(i.toStack()));
+        for (ItemStack stack : wanted) {
+            if (results.stream().noneMatch(r -> r.is(stack.getItem()))) {
+                problems.add("recipe for " + stack.getItem());
+            }
+        }
+        // Never had one: bomblets other than condensed, sulfur, copper ingots, iron plates and radioactive blocks
+        Set<String> uncraftable = Set.of("sulfur_dust", "ingot_copper", "plate_iron", "radioactive_dirt", "radioactive_stone");
+        ICBMItems.ITEMS.getEntries().stream().filter(i -> !i.getId().getPath().endsWith("_bomblet") && !uncraftable.contains(i.getId().getPath()))
+            .filter(i -> results.stream().noneMatch(r -> r.is(i.get()))).forEach(i -> problems.add("recipe for " + i.getId()));
+        report(helper, problems);
+    }
+
+    @GameTest(template = "room")
+    public static void explosivesBurnAndSpikesNeedGround(GameTestHelper helper) {
+        helper.assertTrue(ICBMBlocks.EXPLOSIVES.get(Explosive.CONDENSED).get().defaultBlockState().ignitedByLava(), "Explosives should burn");
+        helper.assertFalse(ICBMBlocks.SPIKES.get().defaultBlockState().canSurvive(helper.getLevel(), helper.absolutePos(new net.minecraft.core.BlockPos(4, 5, 4))), "Spikes float");
+        helper.setBlock(4, 1, 4, Blocks.STONE);
+        helper.assertTrue(ICBMBlocks.SPIKES.get().defaultBlockState().canSurvive(helper.getLevel(), helper.absolutePos(new net.minecraft.core.BlockPos(4, 2, 4))), "Spikes do not stand");
+        helper.succeed();
+    }
+}

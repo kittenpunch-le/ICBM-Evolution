@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "CrC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:charcoal"
+    },
+    "r": {
+      "item": "icbm_evo:repulsive_explosives"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:smoke_explosives",
+    "count": 16
+  }
+}

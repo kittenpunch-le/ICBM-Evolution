@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "CrC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:dyes"
+    },
+    "r": {
+      "item": "icbm_evo:repulsive_explosives"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:colors_explosives",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "values": [
+    "icbm_evo:concrete",
+    "icbm_evo:concrete_compact",
+    "icbm_evo:concrete_reinforced",
+    "icbm_evo:reinforced_glass",
+    "icbm_evo:radioactive_stone",
+    "icbm_evo:spikes",
+    "icbm_evo:spikes_poison",
+    "icbm_evo:spikes_fire",
+    "icbm_evo:launcher_base",
+    "icbm_evo:launcher_screen",
+    "icbm_evo:launcher_frame",
+    "icbm_evo:launcher_connector",
+    "icbm_evo:cruise_launcher",
+    "icbm_evo:radar_station",
+    "icbm_evo:emp_tower",
+    "icbm_evo:emp_tower_extender"
+  ]
+}

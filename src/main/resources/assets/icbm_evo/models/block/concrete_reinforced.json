@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "icbm_evo:block/concrete"
+    "all": "icbm_evo:block/concrete_reinforced"
   }
 }

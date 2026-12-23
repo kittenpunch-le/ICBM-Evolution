@@ -1,5 +1,7 @@
 {
   "variants": {
-    "": { "model": "icbm_evo:block/reinforced_glass" }
+    "": {
+      "model": "icbm_evo:block/reinforced_glass"
+    }
   }
 }

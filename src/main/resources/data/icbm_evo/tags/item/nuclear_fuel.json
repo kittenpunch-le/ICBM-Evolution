@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#c:ingots/uranium",
+      "required": false
+    },
+    {
+      "id": "#c:pellets/uranium_235",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cic",
+    "iri",
+    "cic"
+  ],
+  "key": {
+    "i": {
+      "item": "icbm_evo:incendiary_explosives"
+    },
+    "c": {
+      "item": "icbm_evo:chemical_explosives"
+    },
+    "r": {
+      "item": "icbm_evo:repulsive_explosives"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:thermobaric_explosives",
+    "count": 1
+  }
+}

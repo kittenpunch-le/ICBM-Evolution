@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "rer",
+    "sas",
+    "sss"
+  ],
+  "key": {
+    "a": {
+      "item": "icbm_evo:repulsive_explosives"
+    },
+    "e": {
+      "item": "icbm_evo:battery"
+    },
+    "r": {
+      "tag": "c:dusts/redstone"
+    },
+    "s": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:emp_explosives",
+    "count": 1
+  }
+}

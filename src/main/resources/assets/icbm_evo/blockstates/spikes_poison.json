@@ -1,5 +1,7 @@
 {
   "variants": {
-    "": { "model": "icbm_evo:block/spikes_poison" }
+    "": {
+      "model": "icbm_evo:block/spikes_poison"
+    }
   }
 }

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cwc",
+    "csc",
+    "cwc"
+  ],
+  "key": {
+    "c": {
+      "tag": "c:ingots/copper"
+    },
+    "s": {
+      "tag": "c:rods/wooden"
+    },
+    "w": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:wire_copper",
+    "count": 18
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "s",
+    "x"
+  ],
+  "key": {
+    "s": {
+      "tag": "c:strings"
+    },
+    "x": {
+      "item": "icbm_evo:condensed_explosives"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:condensed_grenade",
+    "count": 1
+  }
+}

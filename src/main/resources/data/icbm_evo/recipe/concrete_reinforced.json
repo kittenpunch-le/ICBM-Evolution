@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "coc",
+    "oco",
+    "coc"
+  ],
+  "key": {
+    "c": {
+      "item": "icbm_evo:concrete_compact"
+    },
+    "o": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:concrete_reinforced",
+    "count": 8
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cg",
+    "sw"
+  ],
+  "key": {
+    "g": {
+      "tag": "c:glass_blocks/colorless"
+    },
+    "c": {
+      "tag": "c:circuits/basic"
+    },
+    "w": {
+      "tag": "c:wires/copper"
+    },
+    "s": {
+      "tag": "c:ingots/steel"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:launcher_screen",
+    "count": 1
+  }
+}

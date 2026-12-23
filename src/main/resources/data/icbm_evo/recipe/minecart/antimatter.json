@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "a",
+    "c"
+  ],
+  "key": {
+    "a": {
+      "item": "icbm_evo:antimatter_explosives"
+    },
+    "c": {
+      "item": "minecraft:minecart"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:antimatter_minecart",
+    "count": 1
+  }
+}

@@ -1,5 +1,7 @@
 {
   "variants": {
-    "": { "model": "icbm_evo:block/concrete_reinforced" }
+    "": {
+      "model": "icbm_evo:block/concrete_reinforced"
+    }
   }
 }

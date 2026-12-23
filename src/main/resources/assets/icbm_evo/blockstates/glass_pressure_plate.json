@@ -1,5 +1,10 @@
 {
   "variants": {
-    "": { "model": "icbm_evo:block/glass_pressure_plate" }
+    "powered=false": {
+      "model": "icbm_evo:block/glass_pressure_plate"
+    },
+    "powered=true": {
+      "model": "icbm_evo:block/glass_pressure_plate_down"
+    }
   }
 }

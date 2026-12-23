@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "mx"
+  ],
+  "key": {
+    "m": {
+      "item": "icbm_evo:missile_module"
+    },
+    "x": {
+      "item": "icbm_evo:antimatter_explosives"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:antimatter_missile",
+    "count": 1
+  }
+}

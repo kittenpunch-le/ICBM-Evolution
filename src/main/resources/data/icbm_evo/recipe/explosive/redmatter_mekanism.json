@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "mekanism:alloy_atomic"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "nnn",
+    "nrn",
+    "nnn"
+  ],
+  "key": {
+    "r": {
+      "item": "icbm_evo:antimatter_explosives"
+    },
+    "n": {
+      "item": "mekanism:alloy_atomic"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:redmatter_explosives",
+    "count": 1
+  }
+}

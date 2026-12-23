@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "igi",
+    "gig",
+    "igi"
+  ],
+  "key": {
+    "g": {
+      "tag": "c:glass_blocks/colorless"
+    },
+    "i": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:reinforced_glass",
+    "count": 8
+  }
+}

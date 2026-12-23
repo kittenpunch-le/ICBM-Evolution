@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:item_exists",
+        "item": "mekanism:alloy_atomic"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "nnn",
+    "nrn",
+    "nnn"
+  ],
+  "key": {
+    "r": {
+      "item": "icbm_evo:nuclear_explosives"
+    },
+    "n": {
+      "tag": "c:nether_stars"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:antimatter_explosives",
+    "count": 1
+  }
+}

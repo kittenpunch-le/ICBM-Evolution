@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "icbm_evo:block/explosive/anti_gravitational",
+    "down": "icbm_evo:block/explosive/bottom_3",
+    "up": "icbm_evo:block/explosive/bottom_3",
+    "north": "icbm_evo:block/explosive/anti_gravitational",
+    "east": "icbm_evo:block/explosive/anti_gravitational",
+    "south": "icbm_evo:block/explosive/anti_gravitational",
+    "west": "icbm_evo:block/explosive/anti_gravitational"
+  }
+}

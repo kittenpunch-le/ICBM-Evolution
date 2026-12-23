@@ -1,3 +1,7 @@
 {
-    "parent": "icbm_evo:block/glass_button_inventory"
+  "parent": "minecraft:block/button_inventory",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "texture": "icbm_evo:block/glass_button"
+  }
 }

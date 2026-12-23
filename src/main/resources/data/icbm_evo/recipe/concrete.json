@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "sgs",
+    "gwg",
+    "sgs"
+  ],
+  "key": {
+    "s": {
+      "tag": "minecraft:sand"
+    },
+    "g": {
+      "tag": "c:gravels"
+    },
+    "w": {
+      "item": "minecraft:water_bucket"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:concrete",
+    "count": 8
+  }
+}

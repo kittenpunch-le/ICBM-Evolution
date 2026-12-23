@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "prp",
+    "ewe",
+    "prp"
+  ],
+  "key": {
+    "w": {
+      "tag": "c:wires/gold"
+    },
+    "p": {
+      "tag": "c:plates/steel"
+    },
+    "r": {
+      "tag": "c:dusts/redstone"
+    },
+    "e": {
+      "item": "icbm_evo:battery"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:emp_tower_extender",
+    "count": 1
+  }
+}

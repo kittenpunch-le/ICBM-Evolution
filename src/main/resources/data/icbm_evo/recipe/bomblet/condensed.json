@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "mx"
+  ],
+  "key": {
+    "m": {
+      "item": "icbm_evo:empty_bomblet"
+    },
+    "x": {
+      "item": "icbm_evo:condensed_explosives"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:condensed_bomblet",
+    "count": 1
+  }
+}

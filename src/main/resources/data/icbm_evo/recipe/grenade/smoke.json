@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "s",
+    "x"
+  ],
+  "key": {
+    "s": {
+      "tag": "c:strings"
+    },
+    "x": {
+      "item": "icbm_evo:smoke_explosives"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:smoke_grenade",
+    "count": 1
+  }
+}

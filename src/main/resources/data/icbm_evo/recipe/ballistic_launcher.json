@@ -1,1 +1,16 @@
-﻿{"type":"minecraft:crafting_shaped","pattern":["i","g","r"],"key":{"i":{"item":"minecraft:iron_ingot"},"g":{"item":"minecraft:gunpowder"},"r":{"item":"minecraft:redstone"}},"result":{"id":"icbm_evo:ballistic_launcher","count":1}}
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "icbm_evo:rocket_launcher"
+    },
+    {
+      "item": "icbm_evo:launcher_screen"
+    }
+  ],
+  "result": {
+    "id": "icbm_evo:ballistic_launcher",
+    "count": 1
+  }
+}

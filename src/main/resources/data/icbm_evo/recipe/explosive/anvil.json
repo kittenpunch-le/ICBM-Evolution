@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "ara",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:anvil"
+    },
+    "r": {
+      "item": "icbm_evo:repulsive_explosives"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:anvil_explosives",
+    "count": 10
+  }
+}

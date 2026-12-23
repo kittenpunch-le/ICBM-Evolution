@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ses",
+    "eae",
+    "ses"
+  ],
+  "key": {
+    "a": {
+      "item": "icbm_evo:attractive_explosives"
+    },
+    "e": {
+      "item": "minecraft:ender_eye"
+    },
+    "s": {
+      "item": "minecraft:end_stone"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:ender_explosives",
+    "count": 1
+  }
+}

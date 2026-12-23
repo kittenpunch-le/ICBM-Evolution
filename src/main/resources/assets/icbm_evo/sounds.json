@@ -1,0 +1,106 @@
+{
+  "antimatter": {
+    "subtitle": "subtitles.icbm_evo.antimatter",
+    "sounds": [
+      "icbm_evo:antimatter"
+    ]
+  },
+  "beamcharging": {
+    "subtitle": "subtitles.icbm_evo.beamcharging",
+    "sounds": [
+      "icbm_evo:beamcharging"
+    ]
+  },
+  "collapse": {
+    "subtitle": "subtitles.icbm_evo.collapse",
+    "sounds": [
+      "icbm_evo:collapse1",
+      "icbm_evo:collapse2",
+      "icbm_evo:collapse3",
+      "icbm_evo:collapse4",
+      "icbm_evo:collapse5",
+      "icbm_evo:collapse6",
+      "icbm_evo:collapse7",
+      "icbm_evo:collapse8"
+    ]
+  },
+  "debilitation": {
+    "subtitle": "subtitles.icbm_evo.debilitation",
+    "sounds": [
+      "icbm_evo:debilitation"
+    ]
+  },
+  "emp": {
+    "subtitle": "subtitles.icbm_evo.emp",
+    "sounds": [
+      "icbm_evo:emp"
+    ]
+  },
+  "explosion": {
+    "subtitle": "subtitles.icbm_evo.explosion",
+    "sounds": [
+      "icbm_evo:explosion1"
+    ]
+  },
+  "explosionfire": {
+    "subtitle": "subtitles.icbm_evo.explosionfire",
+    "sounds": [
+      "icbm_evo:explosionfire"
+    ]
+  },
+  "gasleak": {
+    "subtitle": "subtitles.icbm_evo.gasleak",
+    "sounds": [
+      "icbm_evo:gasleak"
+    ]
+  },
+  "machinehum": {
+    "subtitle": "subtitles.icbm_evo.machinehum",
+    "sounds": [
+      "icbm_evo:machinehum"
+    ]
+  },
+  "missileinair": {
+    "subtitle": "subtitles.icbm_evo.missileinair",
+    "sounds": [
+      "icbm_evo:missileinair_short"
+    ]
+  },
+  "missilelaunch": {
+    "subtitle": "subtitles.icbm_evo.missilelaunch",
+    "sounds": [
+      "icbm_evo:missilelaunch1",
+      "icbm_evo:missilelaunch2"
+    ]
+  },
+  "powerdown": {
+    "subtitle": "subtitles.icbm_evo.powerdown",
+    "sounds": [
+      "icbm_evo:powerdown"
+    ]
+  },
+  "redmatter": {
+    "subtitle": "subtitles.icbm_evo.redmatter",
+    "sounds": [
+      "icbm_evo:redmatter"
+    ]
+  },
+  "sonicwave": {
+    "subtitle": "subtitles.icbm_evo.sonicwave",
+    "sounds": [
+      "icbm_evo:sonicwave"
+    ]
+  },
+  "meep": {
+    "subtitle": "subtitles.icbm_evo.meep",
+    "sounds": [
+      "icbm_evo:meep"
+    ]
+  },
+  "radioactive_tick": {
+    "subtitle": "subtitles.icbm_evo.radioactive_tick",
+    "sounds": [
+      "icbm_evo:radioactive_tick"
+    ]
+  }
+}

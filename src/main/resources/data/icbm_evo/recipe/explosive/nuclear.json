@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "icbm_evo:nuclear_fuel"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "tit",
+    "iii",
+    "tit"
+  ],
+  "key": {
+    "t": {
+      "item": "icbm_evo:thermobaric_explosives"
+    },
+    "i": {
+      "tag": "icbm_evo:nuclear_fuel"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:nuclear_explosives",
+    "count": 1
+  }
+}

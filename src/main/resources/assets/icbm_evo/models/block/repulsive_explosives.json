@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "icbm_evo:block/explosive/repulsive",
+    "down": "icbm_evo:block/explosive/bottom_1",
+    "up": "icbm_evo:block/explosive/bottom_1",
+    "north": "icbm_evo:block/explosive/repulsive",
+    "east": "icbm_evo:block/explosive/repulsive",
+    "south": "icbm_evo:block/explosive/repulsive",
+    "west": "icbm_evo:block/explosive/repulsive"
+  }
+}

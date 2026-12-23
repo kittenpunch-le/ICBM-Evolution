@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "ara",
+    " a "
+  ],
+  "key": {
+    "a": {
+      "item": "icbm_evo:shrapnel_explosives"
+    },
+    "r": {
+      "item": "icbm_evo:incendiary_explosives"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:fragmentation_explosives",
+    "count": 1
+  }
+}

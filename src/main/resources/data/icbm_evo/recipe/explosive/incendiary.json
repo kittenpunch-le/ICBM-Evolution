@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "ara",
+    "ala"
+  ],
+  "key": {
+    "a": {
+      "tag": "c:dusts/sulfur"
+    },
+    "l": {
+      "item": "minecraft:lava_bucket"
+    },
+    "r": {
+      "item": "icbm_evo:shrapnel_explosives"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:incendiary_explosives",
+    "count": 1
+  }
+}

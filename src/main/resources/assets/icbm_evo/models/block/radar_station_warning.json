@@ -1,0 +1,6 @@
+{
+  "parent": "icbm_evo:block/radar_station",
+  "textures": {
+    "north": "icbm_evo:block/screen/radar_warning"
+  }
+}

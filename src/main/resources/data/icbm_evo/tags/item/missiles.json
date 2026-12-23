@@ -1,0 +1,30 @@
+{
+  "values": [
+    "icbm_evo:condensed_missile",
+    "icbm_evo:shrapnel_missile",
+    "icbm_evo:incendiary_missile",
+    "icbm_evo:debilitation_missile",
+    "icbm_evo:chemical_missile",
+    "icbm_evo:anvil_missile",
+    "icbm_evo:repulsive_missile",
+    "icbm_evo:attractive_missile",
+    "icbm_evo:colors_missile",
+    "icbm_evo:smoke_missile",
+    "icbm_evo:fragmentation_missile",
+    "icbm_evo:contagious_missile",
+    "icbm_evo:sonic_missile",
+    "icbm_evo:breaching_missile",
+    "icbm_evo:thermobaric_missile",
+    "icbm_evo:nuclear_missile",
+    "icbm_evo:emp_missile",
+    "icbm_evo:exothermic_missile",
+    "icbm_evo:endothermic_missile",
+    "icbm_evo:antigravitational_missile",
+    "icbm_evo:ender_missile",
+    "icbm_evo:antimatter_missile",
+    "icbm_evo:redmatter_missile",
+    "icbm_evo:surface_to_air_missile",
+    "icbm_evo:cluster_missile",
+    "icbm_evo:held_item_missile"
+  ]
+}

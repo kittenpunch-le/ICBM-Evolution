@@ -1,0 +1,140 @@
+{
+  "values": {
+    "minecraft:stone": {
+      "block": {
+        "Name": "icbm_evo:radioactive_stone"
+      },
+      "chance": 0.2
+    },
+    "minecraft:dirt": {
+      "block": {
+        "Name": "icbm_evo:radioactive_dirt"
+      },
+      "chance": 0.2
+    },
+    "minecraft:farmland": {
+      "block": {
+        "Name": "icbm_evo:radioactive_dirt"
+      },
+      "chance": 0.2
+    },
+    "minecraft:dirt_path": {
+      "block": {
+        "Name": "icbm_evo:radioactive_dirt"
+      },
+      "chance": 0.2
+    },
+    "minecraft:grass_block": {
+      "block": {
+        "Name": "icbm_evo:radioactive_dirt"
+      },
+      "chance": 0.2
+    },
+    "minecraft:mycelium": {
+      "block": {
+        "Name": "icbm_evo:radioactive_dirt"
+      },
+      "chance": 0.2
+    },
+    "#minecraft:leaves": {
+      "block": {
+        "Name": "minecraft:air"
+      }
+    },
+    "#minecraft:flowers": {
+      "block": {
+        "Name": "minecraft:air"
+      }
+    },
+    "#minecraft:saplings": {
+      "block": {
+        "Name": "minecraft:air"
+      }
+    },
+    "#minecraft:crops": {
+      "block": {
+        "Name": "minecraft:air"
+      }
+    },
+    "minecraft:short_grass": {
+      "block": {
+        "Name": "minecraft:air"
+      }
+    },
+    "minecraft:tall_grass": {
+      "block": {
+        "Name": "minecraft:air"
+      }
+    },
+    "minecraft:fern": {
+      "block": {
+        "Name": "minecraft:air"
+      }
+    },
+    "minecraft:large_fern": {
+      "block": {
+        "Name": "minecraft:air"
+      }
+    },
+    "minecraft:dead_bush": {
+      "block": {
+        "Name": "minecraft:air"
+      }
+    },
+    "minecraft:vine": {
+      "block": {
+        "Name": "minecraft:air"
+      }
+    },
+    "minecraft:glow_lichen": {
+      "block": {
+        "Name": "minecraft:air"
+      }
+    },
+    "minecraft:sweet_berry_bush": {
+      "block": {
+        "Name": "minecraft:air"
+      }
+    },
+    "minecraft:lily_pad": {
+      "block": {
+        "Name": "minecraft:air"
+      }
+    },
+    "minecraft:sugar_cane": {
+      "block": {
+        "Name": "minecraft:air"
+      }
+    },
+    "minecraft:brown_mushroom": {
+      "block": {
+        "Name": "minecraft:air"
+      }
+    },
+    "minecraft:red_mushroom": {
+      "block": {
+        "Name": "minecraft:air"
+      }
+    },
+    "minecraft:seagrass": {
+      "block": {
+        "Name": "minecraft:air"
+      }
+    },
+    "minecraft:tall_seagrass": {
+      "block": {
+        "Name": "minecraft:air"
+      }
+    },
+    "minecraft:kelp": {
+      "block": {
+        "Name": "minecraft:air"
+      }
+    },
+    "minecraft:kelp_plant": {
+      "block": {
+        "Name": "minecraft:air"
+      }
+    }
+  }
+}

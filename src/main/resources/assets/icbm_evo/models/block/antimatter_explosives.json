@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "icbm_evo:block/explosive/antimatter",
+    "down": "icbm_evo:block/explosive/redmatter_bottom",
+    "up": "icbm_evo:block/explosive/antimatter",
+    "north": "icbm_evo:block/explosive/antimatter",
+    "east": "icbm_evo:block/explosive/antimatter",
+    "south": "icbm_evo:block/explosive/antimatter",
+    "west": "icbm_evo:block/explosive/antimatter"
+  }
+}

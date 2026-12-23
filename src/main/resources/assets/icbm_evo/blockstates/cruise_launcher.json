@@ -1,5 +1,19 @@
 {
   "variants": {
-    "": { "model": "icbm_evo:block/cruise_launcher" }
+    "facing=north": {
+      "model": "icbm_evo:block/cruise_launcher"
+    },
+    "facing=south": {
+      "model": "icbm_evo:block/cruise_launcher",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "icbm_evo:block/cruise_launcher",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "icbm_evo:block/cruise_launcher",
+      "y": 270
+    }
   }
 }

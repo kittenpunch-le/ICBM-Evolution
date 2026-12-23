@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ppp",
+    "prp",
+    "ppp"
+  ],
+  "key": {
+    "p": {
+      "item": "icbm_evo:poison_powder"
+    },
+    "r": {
+      "item": "icbm_evo:debilitation_explosives"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:chemical_explosives",
+    "count": 1
+  }
+}

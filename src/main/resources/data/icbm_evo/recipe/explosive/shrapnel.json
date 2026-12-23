@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "ara",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "tag": "minecraft:arrows"
+    },
+    "r": {
+      "item": "icbm_evo:condensed_explosives"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:shrapnel_explosives",
+    "count": 1
+  }
+}

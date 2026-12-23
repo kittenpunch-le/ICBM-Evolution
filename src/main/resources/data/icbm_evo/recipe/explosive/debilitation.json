@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "wrw",
+    "sss"
+  ],
+  "key": {
+    "s": {
+      "tag": "c:dusts/sulfur"
+    },
+    "w": {
+      "item": "minecraft:water_bucket"
+    },
+    "r": {
+      "item": "icbm_evo:shrapnel_explosives"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:debilitation_explosives",
+    "count": 3
+  }
+}

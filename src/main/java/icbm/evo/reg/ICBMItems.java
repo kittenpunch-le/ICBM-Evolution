@@ -1,98 +1,83 @@
 package icbm.evo.reg;
 
-import icbm.evo.ICBMConstants;
-import icbm.evo.blast.WarheadType;
-import icbm.evo.content.entity.EntityMissileActionable;
-import icbm.evo.content.item.DetonatorItem;
-import icbm.evo.content.item.GrenadeItem;
-import icbm.evo.content.item.MissileItem;
+import icbm.evo.ICBMEvo;
+import icbm.evo.explosive.Explosive;
+import icbm.evo.item.*;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/**
- * All ICBM-Evo items, ported from icbm.classic.content.reg.ItemReg (1.12).
- * IDs use modern snake_case; subtype items (meta values in 1.12) are split
- * into individual items, matching the original texture names.
- */
-public final class ICBMItems
-{
-    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ICBMConstants.MODID);
+import java.util.Collection;
+import java.util.Collections;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 
-    // ---- explosives & projectiles ----
-    public static final DeferredItem<Item> GRENADE = ITEMS.register("grenade",
-            () -> new GrenadeItem(WarheadType.CONDENSED, 1.0F, 40, new Item.Properties()));
-    public static final DeferredItem<Item> BOMB_CART = ITEMS.register("bomb_cart", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> EXPLOSIVE_MISSILE = ITEMS.register("explosive_missile",
-            () -> new MissileItem(WarheadType.CONDENSED, () -> ICBMEntities.MISSILE_EXPLOSIVE.get(), 1.0F,
-                    EntityMissileActionable.FlightMode.DIRECT, 100, 1.2D, new Item.Properties()));
-    public static final DeferredItem<Item> SURFACE_TO_AIR_MISSILE = ITEMS.register("surface_to_air_missile",
-            () -> new MissileItem(WarheadType.FRAGMENTATION, () -> ICBMEntities.MISSILE_SAM.get(), 1.0F,
-                    EntityMissileActionable.FlightMode.HOMING, 140, 1.4D, new Item.Properties()));
-    public static final DeferredItem<Item> CLUSTER_MISSILE = ITEMS.register("cluster_missile",
-            () -> new MissileItem(WarheadType.CLUSTER, () -> ICBMEntities.MISSILE_GENERIC.get(), 1.0F,
-                    EntityMissileActionable.FlightMode.DIRECT, 100, 1.2D, new Item.Properties()));
-    public static final DeferredItem<Item> HELD_ITEM_MISSILE = ITEMS.register("held_item_missile",
-            () -> new MissileItem(WarheadType.CONDENSED, () -> ICBMEntities.MISSILE_HELD_ITEM.get(), 1.0F,
-                    EntityMissileActionable.FlightMode.DIRECT, 100, 1.2D, new Item.Properties()));
-    public static final DeferredItem<Item> EMPTY_BOMBLET = ITEMS.register("empty_bomblet", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> EXPLOSIVE_BOMBLET = ITEMS.register("explosive_bomblet", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> PARACHUTE = ITEMS.register("parachute", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> BALLOON = ITEMS.register("balloon", () -> new Item(new Item.Properties()));
+public final class ICBMItems {
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ICBMEvo.MOD_ID);
 
-    // ---- tools & devices ----
-    public static final DeferredItem<Item> ANTIDOTE = ITEMS.register("antidote", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> DEFUSER = ITEMS.register("defuser", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> RADAR_GUN = ITEMS.register("radar_gun", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> REMOTE_DETONATOR = ITEMS.register("remote_detonator",
-            () -> new DetonatorItem(128.0D, true, new Item.Properties()));
-    public static final DeferredItem<Item> LASER_DETONATOR = ITEMS.register("laser_detonator",
-            () -> new DetonatorItem(48.0D, false, new Item.Properties()));
-    public static final DeferredItem<Item> ROCKET_LAUNCHER = ITEMS.register("rocket_launcher", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> BALLISTIC_LAUNCHER = ITEMS.register("ballistic_launcher", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> BATTERY = ITEMS.register("battery", () -> new Item(new Item.Properties()));
+    // ---- explosives
+    public static final Map<Explosive, DeferredItem<ExplosiveBlockItem>> EXPLOSIVES = each("_explosives", List.of(Explosive.values()),
+        (e, p) -> new ExplosiveBlockItem(ICBMBlocks.EXPLOSIVES.get(e).get(), e, p));
+    public static final Map<Explosive, DeferredItem<ExplosiveMissileItem>> MISSILES = each("_missile", List.of(Explosive.values()), ExplosiveMissileItem::new);
+    public static final Map<Explosive, DeferredItem<GrenadeItem>> GRENADES = each("_grenade", Explosive.WITH_GRENADE, GrenadeItem::new);
+    public static final Map<Explosive, DeferredItem<BombCartItem>> CARTS = each("_minecart", List.of(Explosive.values()), BombCartItem::new);
+    public static final Map<Explosive, DeferredItem<BombletItem>> BOMBLETS = each("_bomblet", List.of(Explosive.values()), BombletItem::new);
 
-    // ---- raw materials ----
-    public static final DeferredItem<Item> POISON_POWDER = ITEMS.register("poison_powder", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> SULFUR_DUST = ITEMS.register("sulfur_dust", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> SALTPETER = ITEMS.register("saltpeter", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> SALTPETER_BALL = ITEMS.register("saltpeter_ball", () -> new Item(new Item.Properties()));
+    // ---- special missiles and cargo
+    public static final DeferredItem<SamMissileItem> SAM_MISSILE = item("surface_to_air_missile", SamMissileItem::new);
+    public static final DeferredItem<ClusterMissileItem> CLUSTER_MISSILE = item("cluster_missile", ClusterMissileItem::new);
+    public static final DeferredItem<HeldItemMissileItem> HELD_ITEM_MISSILE = item("held_item_missile", HeldItemMissileItem::new);
+    public static final DeferredItem<CargoItem> PARACHUTE = item("parachute", p -> new CargoItem(CargoItem.Kind.PARACHUTE, p));
+    public static final DeferredItem<CargoItem> BALLOON = item("balloon", p -> new CargoItem(CargoItem.Kind.BALLOON, p));
 
-    // ---- crafting resources (were meta-subtyped ItemCrafting in 1.12) ----
-    public static final DeferredItem<Item> INGOT_STEEL = ITEMS.register("ingot_steel", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> INGOT_COPPER = ITEMS.register("ingot_copper", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> CLUMP_STEEL = ITEMS.register("clump_steel", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> PLATE_STEEL = ITEMS.register("plate_steel", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> PLATE_IRON = ITEMS.register("plate_iron", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> CIRCUIT_BASIC = ITEMS.register("circuit_basic", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> CIRCUIT_ADVANCED = ITEMS.register("circuit_advanced", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> CIRCUIT_ELITE = ITEMS.register("circuit_elite", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> WIRE_COPPER = ITEMS.register("wire_copper", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> WIRE_GOLD = ITEMS.register("wire_gold", () -> new Item(new Item.Properties()));
+    // ---- tools
+    public static final DeferredItem<AntidoteItem> ANTIDOTE = item("antidote", AntidoteItem::new);
+    public static final DeferredItem<DefuserItem> DEFUSER = item("defuser", DefuserItem::new);
+    public static final DeferredItem<RadarGunItem> RADAR_GUN = item("radar_gun", RadarGunItem::new);
+    public static final DeferredItem<RemoteDetonatorItem> REMOTE_DETONATOR = item("remote_detonator", RemoteDetonatorItem::new);
+    public static final DeferredItem<LaserDetonatorItem> LASER_DETONATOR = item("laser_detonator", LaserDetonatorItem::new);
+    public static final DeferredItem<RocketLauncherItem> ROCKET_LAUNCHER = item("rocket_launcher", p -> new RocketLauncherItem(false, p));
+    public static final DeferredItem<RocketLauncherItem> BALLISTIC_LAUNCHER = item("ballistic_launcher", p -> new RocketLauncherItem(true, p));
+    public static final DeferredItem<BatteryItem> BATTERY = item("battery", BatteryItem::new);
 
-    // ---- block items ----
-    public static final DeferredItem<BlockItem> GLASS_PRESSURE_PLATE = ITEMS.registerSimpleBlockItem("glass_pressure_plate", ICBMBlocks.GLASS_PRESSURE_PLATE);
-    public static final DeferredItem<BlockItem> GLASS_BUTTON = ITEMS.registerSimpleBlockItem("glass_button", ICBMBlocks.GLASS_BUTTON);
-    public static final DeferredItem<BlockItem> SPIKES = ITEMS.registerSimpleBlockItem("spikes", ICBMBlocks.SPIKES);
-    public static final DeferredItem<BlockItem> SPIKES_POISON = ITEMS.registerSimpleBlockItem("spikes_poison", ICBMBlocks.SPIKES_POISON);
-    public static final DeferredItem<BlockItem> SPIKES_FIRE = ITEMS.registerSimpleBlockItem("spikes_fire", ICBMBlocks.SPIKES_FIRE);
-    public static final DeferredItem<BlockItem> CONCRETE = ITEMS.registerSimpleBlockItem("concrete", ICBMBlocks.CONCRETE);
-    public static final DeferredItem<BlockItem> CONCRETE_COMPACT = ITEMS.registerSimpleBlockItem("concrete_compact", ICBMBlocks.CONCRETE_COMPACT);
-    public static final DeferredItem<BlockItem> CONCRETE_REINFORCED = ITEMS.registerSimpleBlockItem("concrete_reinforced", ICBMBlocks.CONCRETE_REINFORCED);
-    public static final DeferredItem<BlockItem> REINFORCED_GLASS = ITEMS.registerSimpleBlockItem("reinforced_glass", ICBMBlocks.REINFORCED_GLASS);
-    public static final DeferredItem<BlockItem> EXPLOSIVES = ITEMS.registerSimpleBlockItem("explosives", ICBMBlocks.EXPLOSIVES);
-    public static final DeferredItem<BlockItem> EMP_TOWER = ITEMS.registerSimpleBlockItem("emp_tower", ICBMBlocks.EMP_TOWER);
-    public static final DeferredItem<BlockItem> RADAR_STATION = ITEMS.registerSimpleBlockItem("radar_station", ICBMBlocks.RADAR_STATION);
-    public static final DeferredItem<BlockItem> LAUNCHER_FRAME = ITEMS.registerSimpleBlockItem("launcher_frame", ICBMBlocks.LAUNCHER_FRAME);
-    public static final DeferredItem<BlockItem> LAUNCHER_CONNECTOR = ITEMS.registerSimpleBlockItem("launcher_connector", ICBMBlocks.LAUNCHER_CONNECTOR);
-    public static final DeferredItem<BlockItem> LAUNCHER_BASE = ITEMS.registerSimpleBlockItem("launcher_base", ICBMBlocks.LAUNCHER_BASE);
-    public static final DeferredItem<BlockItem> LAUNCHER_SCREEN = ITEMS.registerSimpleBlockItem("launcher_screen", ICBMBlocks.LAUNCHER_SCREEN);
-    public static final DeferredItem<BlockItem> CRUISE_LAUNCHER = ITEMS.registerSimpleBlockItem("cruise_launcher", ICBMBlocks.CRUISE_LAUNCHER);
-    public static final DeferredItem<BlockItem> RADIOACTIVE_DIRT = ITEMS.registerSimpleBlockItem("radioactive_dirt", ICBMBlocks.RADIOACTIVE_DIRT);
-    public static final DeferredItem<BlockItem> RADIOACTIVE_STONE = ITEMS.registerSimpleBlockItem("radioactive_stone", ICBMBlocks.RADIOACTIVE_STONE);
+    // ---- materials
+    public static final List<DeferredItem<Item>> MATERIALS = List.of(
+        ITEMS.registerSimpleItem("missile_module", new Item.Properties().stacksTo(1)), simple("empty_bomblet"), simple("poison_powder"), simple("sulfur_dust"), simple("saltpeter"), simple("saltpeter_ball"),
+        simple("ingot_steel"), simple("ingot_copper"), simple("clump_steel"), simple("plate_steel"), simple("plate_iron"),
+        simple("circuit_basic"), simple("circuit_advanced"), simple("circuit_elite"), simple("wire_copper"), simple("wire_gold"));
 
-    private ICBMItems()
-    {
+    // ---- blocks
+    public static final List<DeferredItem<BlockItem>> BUILDING = List.of(
+        block(ICBMBlocks.CONCRETE), block(ICBMBlocks.CONCRETE_COMPACT), block(ICBMBlocks.CONCRETE_REINFORCED),
+        block(ICBMBlocks.REINFORCED_GLASS), block(ICBMBlocks.GLASS_PRESSURE_PLATE), block(ICBMBlocks.GLASS_BUTTON),
+        block(ICBMBlocks.SPIKES), block(ICBMBlocks.SPIKES_POISON), block(ICBMBlocks.SPIKES_FIRE),
+        block(ICBMBlocks.RADIOACTIVE_DIRT), block(ICBMBlocks.RADIOACTIVE_STONE));
+
+    private static <T extends Item> Map<Explosive, DeferredItem<T>> each(String suffix, Collection<Explosive> explosives, BiFunction<Explosive, Item.Properties, T> factory) {
+        Map<Explosive, DeferredItem<T>> items = new EnumMap<>(Explosive.class);
+        for (Explosive explosive : explosives) {
+            items.put(explosive, item(explosive.getSerializedName() + suffix, p -> factory.apply(explosive, p)));
+        }
+        return Collections.unmodifiableMap(items);
+    }
+
+    private static <T extends Item> DeferredItem<T> item(String name, Function<Item.Properties, T> factory) {
+        return ITEMS.registerItem(name, factory);
+    }
+
+    private static DeferredItem<Item> simple(String name) {
+        return ITEMS.registerSimpleItem(name);
+    }
+
+    private static DeferredItem<BlockItem> block(DeferredBlock<?> block) {
+        return ITEMS.registerSimpleBlockItem(block);
+    }
+
+    private ICBMItems() {
     }
 }

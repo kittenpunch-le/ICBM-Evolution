@@ -1,3 +1,5 @@
 {
-  "parent": "minecraft:block/stone"
+  "parent": "block/cube_bottom_top",
+  "textures": {"side": "icbm_evo:block/silo_pad/side", "top": "icbm_evo:block/silo_pad/top", "bottom": "icbm_evo:block/silo_pad/bottom", "particle": "icbm_evo:block/silo_pad/side"},
+  "render_type": "minecraft:cutout"
 }

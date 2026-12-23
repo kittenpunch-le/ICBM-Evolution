@@ -1,35 +1,27 @@
 package icbm.evo.reg;
 
-import icbm.evo.ICBMConstants;
-import icbm.evo.content.block.TileEMPTower;
-import icbm.evo.content.block.TileLauncherBase;
-import icbm.evo.content.block.TileRadarStation;
+import icbm.evo.ICBMEvo;
+import icbm.evo.block.EnderExplosiveBlockEntity;
+import icbm.evo.explosive.Explosive;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/**
- * Block-entity types for ICBM-Evo machines (Phase 3).
- * Ported from the 1.12 tile entities: launcher base, radar station and EMP tower.
- */
-public final class ICBMBlockEntities
-{
-    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
-            DeferredRegister.create(net.minecraft.core.registries.Registries.BLOCK_ENTITY_TYPE, ICBMConstants.MODID);
+import java.util.function.Supplier;
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TileLauncherBase>> LAUNCHER_BASE =
-            BLOCK_ENTITIES.register("launcher_base",
-                    () -> BlockEntityType.Builder.of(TileLauncherBase::new, ICBMBlocks.LAUNCHER_BASE.get()).build(null));
+public final class ICBMBlockEntities {
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ICBMEvo.MOD_ID);
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TileRadarStation>> RADAR_STATION =
-            BLOCK_ENTITIES.register("radar_station",
-                    () -> BlockEntityType.Builder.of(TileRadarStation::new, ICBMBlocks.RADAR_STATION.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EnderExplosiveBlockEntity>> ENDER_EXPLOSIVES =
+        register("ender_explosives", EnderExplosiveBlockEntity::new, ICBMBlocks.EXPLOSIVES.get(Explosive.ENDER));
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TileEMPTower>> EMP_TOWER =
-            BLOCK_ENTITIES.register("emp_tower",
-                    () -> BlockEntityType.Builder.of(TileEMPTower::new, ICBMBlocks.EMP_TOWER.get()).build(null));
+    private static <T extends BlockEntity> DeferredHolder<BlockEntityType<?>, BlockEntityType<T>> register(String name, BlockEntityType.BlockEntitySupplier<T> factory, Supplier<? extends Block> block) {
+        return BLOCK_ENTITIES.register(name, () -> BlockEntityType.Builder.of(factory, block.get()).build(null));
+    }
 
-    private ICBMBlockEntities()
-    {
+    private ICBMBlockEntities() {
     }
 }

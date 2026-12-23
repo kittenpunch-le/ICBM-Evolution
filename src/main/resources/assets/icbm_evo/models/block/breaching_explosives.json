@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "icbm_evo:block/explosive/breaching_top",
+    "down": "icbm_evo:block/explosive/bottom_2",
+    "up": "icbm_evo:block/explosive/breaching_top",
+    "north": "icbm_evo:block/explosive/breaching_side",
+    "east": "icbm_evo:block/explosive/breaching_side",
+    "south": "icbm_evo:block/explosive/breaching_side",
+    "west": "icbm_evo:block/explosive/breaching_side"
+  }
+}

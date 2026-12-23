@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "c",
+    "c"
+  ],
+  "key": {
+    "c": {
+      "item": "icbm_evo:condensed_explosives"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:repulsive_explosives",
+    "count": 1
+  }
+}

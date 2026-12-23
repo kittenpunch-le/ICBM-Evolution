@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "coc",
+    "oco",
+    "coc"
+  ],
+  "key": {
+    "c": {
+      "item": "icbm_evo:concrete"
+    },
+    "o": {
+      "tag": "c:obsidians"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:concrete_compact",
+    "count": 8
+  }
+}

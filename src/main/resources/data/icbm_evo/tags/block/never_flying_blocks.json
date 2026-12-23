@@ -1,0 +1,11 @@
+{
+  "values": [
+    "#minecraft:fire",
+    "#minecraft:portals",
+    "minecraft:end_portal",
+    "minecraft:end_gateway",
+    "minecraft:nether_portal",
+    "minecraft:moving_piston",
+    "minecraft:piston_head"
+  ]
+}

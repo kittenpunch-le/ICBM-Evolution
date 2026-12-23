@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "rcr",
+    "iii",
+    "bbb"
+  ],
+  "key": {
+    "i": {
+      "tag": "c:ingots/copper"
+    },
+    "c": {
+      "item": "minecraft:clay_ball"
+    },
+    "r": {
+      "tag": "c:dusts/redstone"
+    },
+    "b": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:circuit_basic",
+    "count": 4
+  }
+}

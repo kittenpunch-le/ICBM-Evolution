@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ini",
+    "nrn",
+    "ini"
+  ],
+  "key": {
+    "r": {
+      "item": "icbm_evo:repulsive_explosives"
+    },
+    "n": {
+      "item": "minecraft:note_block"
+    },
+    "i": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:sonic_explosives",
+    "count": 1
+  }
+}

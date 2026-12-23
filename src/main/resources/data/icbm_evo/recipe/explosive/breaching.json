@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "grg",
+    "grg",
+    "grg"
+  ],
+  "key": {
+    "r": {
+      "item": "icbm_evo:condensed_explosives"
+    },
+    "g": {
+      "tag": "c:gunpowders"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:breaching_explosives",
+    "count": 2
+  }
+}

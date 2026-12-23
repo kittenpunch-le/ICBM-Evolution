@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "icbm_evo:block/explosive/incendiary",
+    "down": "icbm_evo:block/explosive/bottom_1",
+    "up": "icbm_evo:block/explosive/bottom_1",
+    "north": "icbm_evo:block/explosive/incendiary",
+    "east": "icbm_evo:block/explosive/incendiary",
+    "south": "icbm_evo:block/explosive/incendiary",
+    "west": "icbm_evo:block/explosive/incendiary"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "icbm_evo:block/fragmentation_explosives"
+    },
+    "facing=down": {
+      "model": "icbm_evo:block/fragmentation_explosives"
+    },
+    "facing=north": {
+      "model": "icbm_evo:block/fragmentation_explosives"
+    },
+    "facing=south": {
+      "model": "icbm_evo:block/fragmentation_explosives"
+    },
+    "facing=east": {
+      "model": "icbm_evo:block/fragmentation_explosives"
+    },
+    "facing=west": {
+      "model": "icbm_evo:block/fragmentation_explosives"
+    }
+  }
+}

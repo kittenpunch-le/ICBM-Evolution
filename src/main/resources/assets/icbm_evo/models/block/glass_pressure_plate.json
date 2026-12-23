@@ -1,3 +1,7 @@
 {
-  "parent": "minecraft:block/stone"
+  "parent": "minecraft:block/pressure_plate_up",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "texture": "icbm_evo:block/glass_pressure_plate"
+  }
 }

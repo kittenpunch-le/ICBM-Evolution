@@ -1,0 +1,27 @@
+{
+  "values": [
+    "icbm_evo:condensed_explosives",
+    "icbm_evo:shrapnel_explosives",
+    "icbm_evo:incendiary_explosives",
+    "icbm_evo:debilitation_explosives",
+    "icbm_evo:chemical_explosives",
+    "icbm_evo:anvil_explosives",
+    "icbm_evo:repulsive_explosives",
+    "icbm_evo:attractive_explosives",
+    "icbm_evo:colors_explosives",
+    "icbm_evo:smoke_explosives",
+    "icbm_evo:fragmentation_explosives",
+    "icbm_evo:contagious_explosives",
+    "icbm_evo:sonic_explosives",
+    "icbm_evo:breaching_explosives",
+    "icbm_evo:thermobaric_explosives",
+    "icbm_evo:nuclear_explosives",
+    "icbm_evo:emp_explosives",
+    "icbm_evo:exothermic_explosives",
+    "icbm_evo:endothermic_explosives",
+    "icbm_evo:antigravitational_explosives",
+    "icbm_evo:ender_explosives",
+    "icbm_evo:antimatter_explosives",
+    "icbm_evo:redmatter_explosives"
+  ]
+}
