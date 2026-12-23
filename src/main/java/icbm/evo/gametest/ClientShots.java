@@ -100,7 +100,7 @@ public final class ClientShots {
                 minecraft.createWorldOpenFlows().createFreshLevel("shots" + System.currentTimeMillis(),
                     new LevelSettings("shots", GameType.CREATIVE, false, Difficulty.NORMAL, true, rules, WorldDataConfiguration.DEFAULT),
                     new WorldOptions(1, false, false),
-                    r -> r.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions(), new TitleScreen());
+                    r -> r.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(FILTER.startsWith("save") ? WorldPresets.NORMAL : WorldPresets.FLAT).value().createWorldDimensions(), new TitleScreen());
                 addScenes();
             }
             return;
@@ -181,8 +181,164 @@ public final class ClientShots {
         return add(missile, pos);
     }
 
+    private static void listTravel(ServerLevel level, String when) {
+        listEntities(level, when);
+        ServerPlayer player = player();
+        LauncherBaseBlockEntity pad = level.getBlockEntity(SAVED) instanceof LauncherBaseBlockEntity base ? base : null;
+        ICBMEvo.LOGGER.info("SAVECHECK {}: player at {} on {}, {} far flights, pad {}", when, player.position(), player.getVehicle(), icbm.evo.missile.MissileTracker.get(level).size(),
+            pad == null ? null : pad.saveWithoutMetadata(level.registryAccess()));
+        for (Entity entity : level.getAllEntities()) {
+            if (EntityType.getKey(entity.getType()).getNamespace().equals(ICBMEvo.MOD_ID)) {
+                ICBMEvo.LOGGER.info("SAVECHECK   {} at {} moving {} carrying {}", entity, entity.position(), entity.getDeltaMovement(), entity.getPassengers());
+            }
+        }
+    }
+
+    /** The same with a riding player, missiles that fly outside of the world, a countdown, carts and cargo. */
+    private static void addTravelSaveCheck() {
+        onServer(5, level -> {
+            player().teleportTo(level, SAVED.getX(), SAVED.getY() + 3, SAVED.getZ() + 6, 180, 20);
+            player().getAbilities().flying = true;
+            player().onUpdateAbilities();
+        });
+        onServer(60, level -> {
+            LauncherBaseBlockEntity pad = place(SAVED, ICBMBlocks.LAUNCHER_BASE.get().defaultBlockState(), LauncherBaseBlockEntity.class);
+            pad.getInventory().setStackInSlot(0, missile(Explosive.CONDENSED));
+            pad.change(Setting.FIRING_DELAY, "200", null);
+            pad.launch(LaunchOrder.at(Vec3.atCenterOf(SAVED).add(300, -40, 0), null));
+            MissileEntity far = fly(missile(Explosive.CONDENSED), Vec3.atCenterOf(SAVED).add(20, 20, 0), new Vec3(0, 0.1, 0));
+            icbm.evo.missile.MissileTracker.get(level).add(far, new Vec3(3000, 64, 0));
+            BombCartEntity cart = add(new BombCartEntity(ICBMEntities.BOMB_CART.get(), level), Vec3.atCenterOf(SAVED).add(4, 5, 0));
+            cart.setStack(ICBMItems.CARTS.get(Explosive.ENDER).toStack());
+            CargoEntity cargo = add(new icbm.evo.entity.ParachuteEntity(ICBMEntities.PARACHUTE.get(), level), Vec3.atCenterOf(SAVED).add(-4, 10, 0));
+            Entity pig = EntityType.PIG.create(level);
+            pig.setPos(cargo.position());
+            level.addFreshEntity(pig);
+            pig.startRiding(cargo, true);
+            MissileEntity ridden = fly(missile(Explosive.CONDENSED), player().position().add(0, 10, 0), new Vec3(0, 0.05, 0.02));
+            player().startRiding(ridden, true);
+        });
+        onServer(20, level -> listTravel(level, "travel before"));
+        reopen(10);
+        onServer(3, level -> listTravel(level, "travel after"));
+        reopen(20);
+        onServer(3, level -> listTravel(level, "travel again"));
+        then(20, () -> Minecraft.getInstance().stop());
+    }
+
+    private static final BlockPos SAVED = new BlockPos(8, 120, 8);
+    private static final java.util.Map<BlockPos, String> TILES = new java.util.TreeMap<>();
+
+    private static void reopen(int delay) {
+        then(delay, () -> {
+            Minecraft minecraft = Minecraft.getInstance();
+            String name = minecraft.getSingleplayerServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).toAbsolutePath().normalize().getFileName().toString();
+            long start = System.currentTimeMillis();
+            minecraft.level.disconnect();
+            minecraft.disconnect(new TitleScreen());
+            ICBMEvo.LOGGER.info("SAVECHECK left {} in {} ms", name, System.currentTimeMillis() - start);
+            minecraft.createWorldOpenFlows().openWorld(name, () -> ICBMEvo.LOGGER.error("SAVECHECK world did not open"));
+        });
+    }
+
+    private static void listEntities(ServerLevel level, String when) {
+        java.util.Map<String, Integer> found = new java.util.TreeMap<>();
+        for (Entity entity : level.getAllEntities()) {
+            String id = EntityType.getKey(entity.getType()).toString();
+            if (id.startsWith(ICBMEvo.MOD_ID)) {
+                found.merge(id.substring(9), 1, Integer::sum);
+            }
+        }
+        ICBMEvo.LOGGER.info("SAVECHECK {}: {}", when, found);
+    }
+
+    /** Leaves a world with machines, missiles and blasts of all kinds in the middle of what they do, and opens it again. */
+    private static void addSaveCheck() {
+        if (FILTER.equals("save2")) {
+            addTravelSaveCheck();
+            return;
+        }
+        onServer(5, level -> {
+            level.getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(false, level.getServer());
+            player().getAbilities().flying = true;
+            player().onUpdateAbilities();
+            player().teleportTo(level, SAVED.getX(), SAVED.getY() + 3, SAVED.getZ() + 6, 180, 20);
+        });
+        onServer(60, level -> {
+            List<net.minecraft.world.level.block.Block> machines = new ArrayList<>(ICBMBlocks.BLOCKS.getEntries().stream().map(b -> (Block) b.get()).toList());
+            int i = 0;
+            for (Block block : machines) {
+                BlockPos pos = SAVED.offset(i % 8 * 2 - 8, 0, -i / 8 * 2);
+                i++;
+                Object tile = place(pos, block.defaultBlockState(), Object.class);
+                if (tile instanceof MachineBlockEntity machine) {
+                    ItemStack missile = missile(Explosive.NUCLEAR);
+                    if (machine.getInventory().isItemValid(0, missile)) {
+                        machine.getInventory().setStackInSlot(0, missile);
+                    }
+                    if (machine instanceof LauncherScreenBlockEntity screen) {
+                        screen.setTarget(new Vec3(1, 2, 3));
+                    } else if (machine instanceof CruiseLauncherBlockEntity cruise) {
+                        cruise.setTarget(new Vec3(100, 100, 3));
+                    }
+                }
+            }
+        });
+        onServer(60, level -> {
+            for (BlockPos pos : BlockPos.betweenClosed(SAVED.offset(-10, 0, -30), SAVED.offset(10, 0, 2))) {
+                if (level.getBlockEntity(pos) != null) {
+                    TILES.put(pos.immutable(), level.getBlockEntity(pos).saveWithFullMetadata(level.registryAccess()).toString());
+                }
+            }
+            ICBMEvo.LOGGER.info("SAVECHECK {} block entities", TILES.size());
+        });
+        reopen(5);
+        onServer(3, level -> TILES.forEach((pos, old) -> {
+            String now = level.getBlockEntity(pos) == null ? "nothing" : level.getBlockEntity(pos).saveWithFullMetadata(level.registryAccess()).toString();
+            if (!now.equals(old)) {
+                ICBMEvo.LOGGER.warn("SAVECHECK {} changed\n  from {}\n  to   {}", pos, old, now);
+            }
+        }));
+        onServer(20, level -> {
+            for (int i = 0; i < 6; i++) {
+                fly(missile(Explosive.CONDENSED), Vec3.atCenterOf(SAVED).add(i * 3, 40, 0), new Vec3(0, 0.05, 0));
+            }
+            for (BlastShrapnel.Kind kind : BlastShrapnel.Kind.values()) {
+                add(FragmentEntity.create(level, kind), Vec3.atCenterOf(SAVED).add(kind.ordinal(), 30, 0));
+            }
+            add(FlyingBlockEntity.of(level, Blocks.CHEST.defaultBlockState()), Vec3.atCenterOf(SAVED).add(-5, 30, 0));
+            int i = 0;
+            for (Explosive explosive : Explosive.values()) {
+                if (explosive != Explosive.REDMATTER && explosive != Explosive.ANTIMATTER && explosive != Explosive.ENDER) {
+                    BlockPos at = SAVED.offset(i % 5 * 25 - 50, -SAVED.getY() + level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, SAVED.getX() + i % 5 * 25 - 50, SAVED.getZ() + i / 5 * 25 - 50), i / 5 * 25 - 50);
+                    explosive.detonate(BlastContext.at(level, Vec3.atCenterOf(at)));
+                    i++;
+                }
+            }
+        });
+        onServer(15, level -> listEntities(level, "blasts before"));
+        reopen(10);
+        onServer(3, level -> listEntities(level, "blasts after"));
+        onServer(100, level -> listEntities(level, "blasts later"));
+        onServer(5, level -> Explosive.REDMATTER.detonate(BlastContext.at(level, new Vec3(60, 64, 60))));
+        onServer(100, level -> listEntities(level, "red matter before"));
+        reopen(10);
+        onServer(3, level -> listEntities(level, "red matter after"));
+        onServer(20, level -> Explosive.ANTIMATTER.detonate(BlastContext.at(level, new Vec3(0, 60, 0))));
+        onServer(25, level -> listEntities(level, "antimatter before"));
+        reopen(10);
+        onServer(3, level -> listEntities(level, "antimatter after"));
+        reopen(200);
+        onServer(20, level -> listEntities(level, "end"));
+        then(20, () -> Minecraft.getInstance().stop());
+    }
+
     private static void addScenes() {
         onServer(60, level -> level.setDayTime(6000));
+        if (FILTER.startsWith("save")) {
+            addSaveCheck();
+            return;
+        }
 
         scene("machines", new Vec3(5, 4, 10), new Vec3(6, 1, 0), 60, o -> {
             LauncherBaseBlockEntity pad = place(o, ICBMBlocks.LAUNCHER_BASE.get().defaultBlockState(), LauncherBaseBlockEntity.class);
