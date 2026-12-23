@@ -12,6 +12,37 @@ These are new and no longer come from ICBM-Classic. Their entries in the list be
 | textures/block/concrete_compact.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
 | textures/block/concrete_reinforced.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
 | textures/block/glass_reinforced.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/anti_gravitational.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/antimatter.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/anvil.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/attractive.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/bottom_1.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/bottom_2.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/bottom_3.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/breaching_side.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/breaching_top.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/chemical.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/colorful.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/condensed_side.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/condensed_top.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/contagious.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/debilitation.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/emp.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/ender.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/endothermic.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/exothermic.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/fragmentation.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/incendiary.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/nuclear.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/redmatter_bottom.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/redmatter_side.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/redmatter_top.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/repulsive.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/shrapnel_side.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/shrapnel_top.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/smoke.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/sonic.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/explosive/thermobaric.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
 
 ## The original list
 

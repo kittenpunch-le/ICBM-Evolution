@@ -441,10 +441,10 @@ public final class ClientShots {
                 }
             }
         });
-        scene("explosives", new Vec3(5, 6, 9), new Vec3(5, 0, 1), 20, o -> {
+        scene("explosives", new Vec3(6, 4, 10), new Vec3(5.5, 3, 0), 20, o -> {
             int i = 0;
             for (Explosive explosive : Explosive.values()) {
-                level().setBlockAndUpdate(o.offset(i % 6 * 2, 0, i / 6 * 2 - 3), ICBMBlocks.EXPLOSIVES.get(explosive).get().defaultBlockState());
+                level().setBlockAndUpdate(o.offset(i % 6 * 2, (3 - i / 6) * 2, i / 6 * 2 - 3), ICBMBlocks.EXPLOSIVES.get(explosive).get().defaultBlockState());
                 i++;
             }
         });
