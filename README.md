@@ -2,7 +2,7 @@
 
 Kittenpunch's ICBM Evolution brings intercontinental ballistic missiles to Minecraft 1.21.1, along with the explosives to put in them and the machines to launch them. It starts with slightly better TNT and ends with a black hole.
 
-It is an unofficial continuation of [ICBM-Classic](https://github.com/BuiltBrokenModding/ICBM-Classic), a mod for Minecraft 1.12.2, on NeoForge. It also fits into the modpack All the Mods 10.
+It is an unofficial continuation of [ICBM-Classic](https://github.com/BuiltBrokenModding/ICBM-Classic), a mod for Minecraft 1.12.2, on NeoForge. It also fits into the modpack All the Mods 10 as a drop in mod.
 
 > **Not an official release.** Kittenpunch's ICBM Evolution is based on ICBM-Classic by Built Broken Modding, but it is not made or endorsed by them. Please report problems [here](https://github.com/kittenpunch-le/ICBM-Evolution/issues) and not to the original team. See the [credits](#credits).
 
