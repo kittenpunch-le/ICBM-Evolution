@@ -6,12 +6,12 @@ Kittenpunch's ICBM Evolution is not made or endorsed by Built Broken Modding. It
 
 These are new and no longer come from ICBM-Classic. Their entries in the list below don't apply to this mod anymore. The paths are those of this mod.
 
-| File name | Added | Supplied by |
+| File name | Added | Source |
 |---|---|---|
-| textures/block/concrete.png | 2026-12-23 | kittenpunch-le |
-| textures/block/concrete_compact.png | 2026-12-23 | kittenpunch-le |
-| textures/block/concrete_reinforced.png | 2026-12-23 | kittenpunch-le |
-| textures/block/glass_reinforced.png | 2026-12-23 | kittenpunch-le |
+| textures/block/concrete.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/concrete_compact.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/concrete_reinforced.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/glass_reinforced.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
 
 ## The original list
 
