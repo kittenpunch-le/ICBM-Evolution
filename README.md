@@ -1,7 +1,7 @@
 # ICBM-Evolution
 An attempt to port over ICBM-Classic to 1.21.1 with full functionality. Below is the original README from the ICBM-Classic mod along with the credits for the original devs who created this masterpiece.
 
-**AI Usage Disclaimer:** This port project makes use of AI assistance, mainly Qwen4 and Claude Opus 5.6. All features are directed and tested by a human!
+**AI Usage Disclaimer:** This port project makes use of AI assistance - mainly Qwen4 and Claude Opus 5.6. All features are directed and tested by a human!
 
 ## Description
 
