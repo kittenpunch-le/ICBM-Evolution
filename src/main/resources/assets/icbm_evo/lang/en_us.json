@@ -1,5 +1,5 @@
 {
-  "itemGroup.icbm_evo": "ICBM Evolution",
+  "itemGroup.icbm_evo": "Kittenpunch's ICBM Evolution",
   "tier.icbm_evo.one": "One",
   "tier.icbm_evo.two": "Two",
   "tier.icbm_evo.three": "Three",
@@ -532,7 +532,7 @@
   "icbm_evo.configuration.tier_2_health": "Tier 2 health",
   "icbm_evo.configuration.tier_3_health": "Tier 3 health",
   "icbm_evo.configuration.tier_4_health": "Tier 4 health",
-  "icbm_evo.configuration.title": "ICBM Evolution",
+  "icbm_evo.configuration.title": "Kittenpunch's ICBM Evolution",
   "gui.icbm_evo.energy.input": "§bReceiving:§r %s FE/t",
   "icbm_evo.configuration.protect_claims": "Protect claims",
   "jade.icbm_evo.missiles": "Missiles in sight: %s, incoming: %s",

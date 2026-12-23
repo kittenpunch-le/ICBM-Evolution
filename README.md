@@ -1,10 +1,10 @@
-# ICBM Evo
+# Kittenpunch's ICBM Evolution
 
-ICBM Evo brings intercontinental ballistic missiles to Minecraft 1.21.1, along with the explosives to put in them and the machines to launch them. It starts with slightly better TNT and ends with a black hole.
+Kittenpunch's ICBM Evolution brings intercontinental ballistic missiles to Minecraft 1.21.1, along with the explosives to put in them and the machines to launch them. It starts with slightly better TNT and ends with a black hole.
 
 It is an unofficial continuation of [ICBM-Classic](https://github.com/BuiltBrokenModding/ICBM-Classic), a mod for Minecraft 1.12.2, on NeoForge. It also fits into the modpack All the Mods 10.
 
-> **Not an official release.** ICBM Evo is based on ICBM-Classic by Built Broken Modding, but it is not made or endorsed by them. Please report problems [here](https://github.com/kittenpunch-le/ICBM-Evolution/issues) and not to the original team. See the [credits](#credits).
+> **Not an official release.** Kittenpunch's ICBM Evolution is based on ICBM-Classic by Built Broken Modding, but it is not made or endorsed by them. Please report problems [here](https://github.com/kittenpunch-le/ICBM-Evolution/issues) and not to the original team. See the [credits](#credits).
 
 **AI Usage Disclaimer:** This port project makes use of AI assistance - mainly Qwen4 and Claude Opus 5.6. All features are directed and tested by a human!
 
@@ -48,9 +48,9 @@ You can also ride a missile. That is not a recommendation.
 ## Install
 
 1. Install [NeoForge](https://neoforged.net/) 21.1 for Minecraft 1.21.1.
-2. Put the ICBM Evo jar into the `mods` folder. For multiplayer, the server and every player need it.
+2. Put the jar of the mod into the `mods` folder. For multiplayer, the server and every player need it.
 
-There is no download page yet. To build the jar yourself, install Java 21 and run `gradlew jar`. The jar is in `build/libs` after that.
+There is no download page yet.
 
 No other mods are needed. With JEI installed you can look up all recipes, including how to fill and empty missiles.
 
@@ -79,7 +79,7 @@ Operators can use `/icbm blast trigger <explosive> <scale>` to set off a blast, 
 
 ## All the Mods 10
 
-ICBM Evo works like a part of the modpack, for personal use. It is not part of the official pack. Everything below is in the jar, apart from the quests.
+The mod works like a part of the modpack, for personal use. It is not part of the official pack. Everything below is in the jar, apart from the quests.
 
 - **Claims:** blasts, red matter, EMPs and missiles leave land alone that a claim mod protects from explosions, such as FTB Chunks and MineColonies. Turn it off with `protect_claims` in `config/icbm_evo-common.toml`. Blocks in the tag `icbm_evo:blast_proof` can never be destroyed.
 - **Materials:** where other mods have steel, plates, wires and circuits, those are used, and the mod's own are hidden and can't be crafted.
@@ -130,10 +130,3 @@ See the git history of ICBM-Classic for the complete list. The following list is
 The code of ICBM-Classic is under the MIT License, Copyright (c) 2023 Built Broken Modding. The code of this port is under the MIT License as well, see [LICENSE](LICENSE).
 
 The textures, models and sounds are **not** under the MIT License. They belong to their authors, see [ASSET_CREDITS.md](ASSET_CREDITS.md) and the [asset license of ICBM-Classic](https://github.com/BuiltBrokenModding/ICBM-Classic/blob/prod/1.12/src/main/resources/assets/icbmclassic/LICENSE.md).
-
-## Development
-
-- `gradlew runGameTestServer` runs the automatic in-game tests. Add `-Pwith_mekanism` to also test missiles in Mekanism's teleporters, or `-Pwith_atm10` to test together with the pack's versions of Mekanism, FTB Chunks, Powah, ComputerCraft and others.
-- `gradlew runClient` with the environment variable `ICBM_SHOTS` set to an empty text takes pictures of everything the mod draws and saves them in `runs/client/screenshots`. Set it to the name of a scene, such as `machines` or `gui`, to only take those.
-- The scenes `save` and `save2` leave and reopen a world while machines, missiles and blasts are busy, and log what changed as `SAVECHECK`.
-- `gradlew jar` builds the mod into `build/libs`. The tests and the picture tool are left out.
