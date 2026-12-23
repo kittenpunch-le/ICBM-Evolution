@@ -8,6 +8,7 @@ import icbm.evo.reg.ICBMTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
+import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
@@ -335,6 +336,20 @@ public abstract class ICBMProjectile extends Projectile {
 
     public int getTicksInAir() {
         return ticksInAir;
+    }
+
+    /** Starts out turned the right way, instead of swinging there from lying flat. */
+    @Override
+    public void recreateFromPacket(ClientboundAddEntityPacket packet) {
+        super.recreateFromPacket(packet);
+        yRotO = getYRot();
+        xRotO = getXRot();
+    }
+
+    /** Others turn towards their first motion here, but a missile stands on its pad for a while without any. The server sends the rotation. */
+    @Override
+    public void lerpMotion(double x, double y, double z) {
+        setDeltaMovement(x, y, z);
     }
 
     @Override

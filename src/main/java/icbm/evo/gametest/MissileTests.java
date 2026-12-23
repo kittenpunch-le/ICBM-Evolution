@@ -6,6 +6,7 @@ import java.util.UUID;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.fml.ModList;
+import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
@@ -387,6 +388,19 @@ public class MissileTests {
             helper.assertTrue(!missile[0].isRemoved() && way.y > 15 && way.z > 5, "Missile at " + way + ", removed: " + missile[0].isRemoved());
             site.done();
         });
+    }
+
+    /** Goes through what a client does when a missile appears that has not started to move. Angles are sent in steps of 1.4 degrees. */
+    @GameTest(template = "room")
+    public static void missilesAppearUpright(GameTestHelper helper) {
+        ItemStack stack = ICBMItems.MISSILES.get(Explosive.CONDENSED).toStack();
+        MissileEntity missile = ((MissileItem) stack.getItem()).createMissile(helper.getLevel(), stack);
+        missile.faceTowards(new Vec3(0, 1, 0));
+        MissileEntity seen = ((MissileItem) stack.getItem()).createMissile(helper.getLevel(), stack);
+        seen.recreateFromPacket(new ClientboundAddEntityPacket(missile, 0, BlockPos.ZERO));
+        seen.lerpMotion(0, 0, 0);
+        helper.assertTrue(seen.getXRot() > 88 && seen.xRotO > 88, "Tilted to " + seen.getXRot() + ", before " + seen.xRotO);
+        helper.succeed();
     }
 
     @GameTest(template = "room")
