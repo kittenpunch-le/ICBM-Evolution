@@ -221,7 +221,12 @@ public class MachineTests {
             seen[1] |= !site.entities(SamMissileEntity.class, 100).isEmpty();
         });
         helper.runAfterDelay(5, () -> helper.assertTrue(radar.getBlockState().getValue(RadarStationBlock.STATUS) == RadarStationBlock.Status.OFF, "Works without power"));
-        helper.runAfterDelay(6, () -> helper.onEachTick(() -> charge(radar)));
+        long start = helper.getTick();
+        helper.onEachTick(() -> {
+            if (helper.getTick() >= start + 6) {
+                charge(radar);
+            }
+        });
         helper.succeedWhen(() -> {
             helper.assertTrue(seen[0] && seen[1], "Radar " + seen[0] + ", SAM " + seen[1]);
             helper.assertTrue(threat.isRemoved() && threat.position().distanceTo(site.center()) > 20, "Threat at " + threat.position().subtract(site.center()));

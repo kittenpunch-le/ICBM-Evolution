@@ -1,5 +1,7 @@
 package icbm.evo.item;
 
+import icbm.evo.explosive.ExplosiveItem;
+import icbm.evo.explosive.Explosive;
 import icbm.evo.reg.ICBMComponents;
 import icbm.evo.util.GpsData;
 import net.minecraft.ChatFormatting;
@@ -77,6 +79,22 @@ public class RadarGunItem extends Item {
             }
         }
         return InteractionResult.sidedSuccess(context.getLevel().isClientSide);
+    }
+
+    /** Sets the destination of an ender explosive that is part of an entity. Returns true if there was something to set. */
+    public static boolean transferTo(ItemStack target, Player player, InteractionHand hand, Consumer<ItemStack> changed) {
+        ItemStack gun = player.getItemInHand(hand);
+        if (!(gun.getItem() instanceof RadarGunItem) || ExplosiveItem.of(target) != Explosive.ENDER) {
+            return false;
+        }
+        if (!player.level().isClientSide) {
+            transfer(gun, player, gps -> {
+                ItemStack copy = target.copy();
+                copy.set(ICBMComponents.GPS, gps);
+                changed.accept(copy);
+            });
+        }
+        return true;
     }
 
     private static void store(ItemStack stack, Level level, Vec3 pos, Player player) {

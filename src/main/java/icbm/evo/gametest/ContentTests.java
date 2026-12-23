@@ -1,5 +1,8 @@
 package icbm.evo.gametest;
 
+import icbm.evo.missile.MissileItem;
+import icbm.evo.entity.MissileEntity;
+import net.minecraft.commands.CommandSourceStack;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -173,5 +176,38 @@ public class ContentTests {
         helper.setBlock(4, 1, 4, Blocks.STONE);
         helper.assertTrue(ICBMBlocks.SPIKES.get().defaultBlockState().canSurvive(helper.getLevel(), helper.absolutePos(new net.minecraft.core.BlockPos(4, 2, 4))), "Spikes do not stand");
         helper.succeed();
+    }
+
+    private static int run(TestSite site, String command) {
+        int[] result = {-1};
+        CommandSourceStack source = site.level.getServer().createCommandSourceStack().withLevel(site.level).withPosition(site.center())
+            .withCallback((success, value) -> result[0] = success ? value : -1);
+        site.level.getServer().getCommands().performPrefixedCommand(source, command);
+        return result[0];
+    }
+
+    @GameTest(template = "room")
+    public static void commandsWork(GameTestHelper helper) {
+        TestSite site = new TestSite(helper, 1).ground(8, 4, Blocks.STONE);
+        String at = " %d %d %d".formatted(site.origin.getX(), site.origin.getY(), site.origin.getZ());
+        helper.assertTrue(run(site, "icbm") > 0 && run(site, "icbm help") > 0, "Help");
+        helper.assertTrue(run(site, "icbm blast list") == Explosive.values().length, "List");
+        helper.assertTrue(run(site, "icbm blast trigger nonsense 1") == -1, "Unknown explosive");
+        helper.assertTrue(run(site, "icbm blast trigger condensed 1" + at) == 1, "Trigger");
+        helper.assertTrue(run(site, "icbm blast trigger condensed 1" + at + " minecraft:overworld") == 1, "Trigger in dimension");
+        helper.assertTrue(run(site, "icbm blast spread 1 3 smoke 1" + at) == 9, "Spread");
+        ItemStack stack = ICBMItems.MISSILES.get(Explosive.CONDENSED).toStack();
+        for (int i = 0; i < 2; i++) {
+            MissileEntity missile = ((MissileItem) stack.getItem()).createMissile(site.level, stack);
+            missile.setPos(site.center().add(0, 2 + i * 4, 0));
+            missile.setNoGravity(true);
+            site.level.addFreshEntity(missile);
+        }
+        helper.assertTrue(run(site, "icbm remove missiles 3") == 1, "Remove nearby missiles");
+        helper.assertTrue(run(site, "icbm lag 20") >= 1, "Remove the rest");
+        helper.runAfterDelay(2, () -> {
+            helper.assertTrue(site.entities(MissileEntity.class, 20).isEmpty(), "Missiles left");
+            site.done();
+        });
     }
 }

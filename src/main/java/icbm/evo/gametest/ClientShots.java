@@ -32,6 +32,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -332,6 +333,15 @@ public final class ClientShots {
                     }
                 });
             }
+        }
+        if ("jei".contains(FILTER)) {
+            then(5, () -> Minecraft.getInstance().setScreen(new InventoryScreen(Minecraft.getInstance().player)));
+            then(5, () -> JeiShots.open(ICBMItems.PARACHUTE.toStack(), true));
+            shot(5, "jei0");
+            then(5, () -> JeiShots.open(ICBMItems.CLUSTER_MISSILE.toStack(), true));
+            shot(5, "jei1");
+            then(5, () -> JeiShots.open(ICBMItems.EXPLOSIVES.get(Explosive.NUCLEAR).toStack(), false));
+            shot(5, "jei2");
         }
         then(20, () -> Minecraft.getInstance().stop());
     }

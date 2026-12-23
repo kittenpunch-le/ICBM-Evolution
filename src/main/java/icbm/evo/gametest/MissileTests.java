@@ -1,5 +1,7 @@
 package icbm.evo.gametest;
 
+import net.minecraft.world.level.block.entity.TheEndGatewayBlockEntity;
+import icbm.evo.reg.ICBMEntities;
 import icbm.evo.ICBMEvo;
 import icbm.evo.crafting.ICBMRecipes;
 import icbm.evo.entity.BombCartEntity;
@@ -283,6 +285,66 @@ public class MissileTests {
         helper.assertTrue(fuel.is(ICBMBlocks.EXPLOSIVES.get(Explosive.CONDENSED).asItem()) && fuel.getCount() == 3, "Condensed explosives");
         helper.assertTrue(ICBMRecipes.COPY_GPS.isBound(), "Serializer");
         helper.succeed();
+    }
+
+    private static MissileEntity shoot(TestSite site, Vec3 offset, Vec3 motion) {
+        ItemStack stack = ICBMItems.MISSILES.get(Explosive.CONDENSED).toStack();
+        MissileEntity missile = ((MissileItem) stack.getItem()).createMissile(site.level, stack);
+        missile.setPos(site.center().add(offset));
+        missile.setFlightLogic(new FlightLogic.Coast(1000));
+        missile.setDeltaMovement(motion);
+        missile.launch();
+        site.level.addFreshEntity(missile);
+        return missile;
+    }
+
+    @GameTest(template = "room")
+    public static void missilesBreakLeavesAndGlass(GameTestHelper helper) {
+        TestSite site = new TestSite(helper, 2);
+        site.fill(0, -2, -2, 0, 2, 2, Blocks.OAK_LEAVES).fill(3, -2, -2, 3, 2, 2, Blocks.GLASS).fill(6, -2, -2, 6, 2, 2, Blocks.GLASS_PANE);
+        site.fill(12, -2, -2, 12, 2, 2, ICBMBlocks.REINFORCED_GLASS.get());
+        MissileEntity missile = shoot(site, new Vec3(-6, 0, 0), new Vec3(0.8, 0, 0));
+        double[] farthest = {0};
+        helper.onEachTick(() -> farthest[0] = Math.max(farthest[0], missile.getX() - site.center().x));
+        helper.succeedWhen(() -> {
+            helper.assertTrue(missile.isRemoved(), "Still flying at " + missile.position().subtract(site.center()));
+            helper.assertTrue(farthest[0] > 8, "Stopped at " + farthest[0]);
+            site.done();
+        });
+    }
+
+    @GameTest(template = "room")
+    public static void fastMissilesUsePortals(GameTestHelper helper) {
+        TestSite site = new TestSite(helper, 3).fill(0, -1, -1, 0, 1, 1, Blocks.END_GATEWAY);
+        for (BlockPos pos : BlockPos.betweenClosed(site.origin.offset(0, -1, -1), site.origin.offset(0, 1, 1))) {
+            ((TheEndGatewayBlockEntity) site.level.getBlockEntity(pos)).setExitPosition(site.origin.offset(-20, 20, 0), true);
+        }
+        shoot(site, new Vec3(-10, 0, 0), new Vec3(3.5, 0, 0));
+        helper.succeedWhen(() -> {
+            helper.assertTrue(site.entities(MissileEntity.class, 40).stream().anyMatch(m -> m.getY() > site.origin.getY() + 15), "Did not go through");
+            site.done();
+        });
+    }
+
+    @GameTest(template = "room")
+    public static void radarGunSetsEnderTarget(GameTestHelper helper) {
+        TestSite site = new TestSite(helper, 1);
+        GpsData gps = GpsData.of(site.level, new Vec3(5, 60, 5));
+        ItemStack gun = ICBMItems.RADAR_GUN.toStack();
+        gun.set(ICBMComponents.GPS, gps);
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, gun);
+
+        BombCartEntity cart = new BombCartEntity(ICBMEntities.BOMB_CART.get(), site.level);
+        cart.setStack(ICBMItems.CARTS.get(Explosive.ENDER).toStack());
+        cart.interact(player, InteractionHand.MAIN_HAND);
+        helper.assertTrue(gps.equals(cart.getStack().get(ICBMComponents.GPS)), "Cart has no target");
+
+        ItemStack stack = ICBMItems.MISSILES.get(Explosive.ENDER).toStack();
+        MissileEntity missile = ((MissileItem) stack.getItem()).createMissile(site.level, stack);
+        missile.interact(player, InteractionHand.MAIN_HAND);
+        helper.assertTrue(gps.equals(missile.getStack().get(ICBMComponents.GPS)) && !player.isPassenger(), "Missile has no target");
+        site.done();
     }
 
     @GameTest(template = "room")

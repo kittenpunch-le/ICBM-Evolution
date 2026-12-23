@@ -14,6 +14,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.Portal;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -249,8 +251,23 @@ public abstract class ICBMProjectile extends Projectile {
             turnTowardsMotion();
         }
         slowDown();
+        if (!level().isClientSide) {
+            enterPortals(position(), next);
+        }
         setPos(next);
         checkInsideBlocks();
+    }
+
+    /** A fast projectile can jump right over a portal within a tick. */
+    private void enterPortals(Vec3 from, Vec3 to) {
+        BlockGetter.traverseBlocks(from, to, this, (projectile, pos) -> {
+            BlockState state = level().getBlockState(pos);
+            if (state.getBlock() instanceof Portal) {
+                state.entityInside(level(), pos.immutable(), this);
+                return this;
+            }
+            return null;
+        }, projectile -> null);
     }
 
     protected boolean shouldAlignWithMotion() {

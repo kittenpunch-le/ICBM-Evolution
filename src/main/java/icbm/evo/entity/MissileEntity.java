@@ -1,5 +1,6 @@
 package icbm.evo.entity;
 
+import icbm.evo.item.RadarGunItem;
 import icbm.evo.ICBMConfig;
 import icbm.evo.blast.BlastEmp;
 import icbm.evo.blast.EmpReceiver;
@@ -300,6 +301,9 @@ public abstract class MissileEntity extends ICBMProjectile implements EmpReceive
 
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
+        if (RadarGunItem.transferTo(getStack(), player, hand, stack -> entityData.set(STACK, stack))) {
+            return InteractionResult.sidedSuccess(level().isClientSide);
+        }
         if (player.isSecondaryUseActive() || isPassenger()) {
             return InteractionResult.PASS;
         }

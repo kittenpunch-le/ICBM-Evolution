@@ -245,7 +245,7 @@ public final class ICBMConfig {
     public static final ModConfigSpec SPEC = B.build();
 
     // ---- client only
-    public static final BooleanValue ENGINE_SMOKE, LAUNCH_SMOKE, COLORED_BEAMS;
+    public static final BooleanValue ENGINE_SMOKE, LAUNCH_SMOKE, COLORED_BEAMS, JEI_PAYLOADS;
     public static final DoubleValue REDMATTER_RENDER_SCALE;
     public static final ModConfigSpec CLIENT_SPEC;
 
@@ -255,6 +255,7 @@ public final class ICBMConfig {
         LAUNCH_SMOKE = c.comment("Launch pads fill with smoke before launch").define("missile_launch_smoke", true);
         COLORED_BEAMS = c.comment("Red matter shines in random colours").define("redmatter_colored_beams", true);
         REDMATTER_RENDER_SCALE = c.comment("Size of the red matter sphere compared to its blast size").defineInRange("redmatter_render_scale", 0.05, 0.001, 1);
+        JEI_PAYLOADS = c.comment("Show how to fill and empty missiles, parachutes and balloons in JEI, for every item. Needs a reload").define("jei_payload_recipes", true);
         CLIENT_SPEC = c.build();
     }
 

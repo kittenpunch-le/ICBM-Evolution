@@ -1,5 +1,6 @@
 package icbm.evo.entity;
 
+import icbm.evo.item.RadarGunItem;
 import icbm.evo.block.ExplosiveBlock;
 import icbm.evo.explosive.BlastContext;
 import icbm.evo.explosive.Explosive;
@@ -16,9 +17,12 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -76,6 +80,14 @@ public class BombCartEntity extends AbstractMinecart {
                 level().playSound(null, getX(), getY(), getZ(), SoundEvents.TNT_PRIMED, SoundSource.BLOCKS, 1, 1);
             }
         }
+    }
+
+    @Override
+    public InteractionResult interact(Player player, InteractionHand hand) {
+        if (RadarGunItem.transferTo(getStack(), player, hand, this::setStack)) {
+            return InteractionResult.sidedSuccess(level().isClientSide);
+        }
+        return super.interact(player, hand);
     }
 
     @Override

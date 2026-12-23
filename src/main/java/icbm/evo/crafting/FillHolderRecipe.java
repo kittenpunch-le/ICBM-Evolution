@@ -24,7 +24,7 @@ public class FillHolderRecipe extends CustomRecipe {
         return stack.getItem() instanceof HeldItemMissileItem || stack.getItem() instanceof CargoItem;
     }
 
-    private static boolean accepts(ItemStack holder, ItemStack item) {
+    public static boolean accepts(ItemStack holder, ItemStack item) {
         return isHolder(holder) && HeldContents.get(holder).isEmpty()
             && !item.is(holder.getItem() instanceof CargoItem ? ICBMTags.CARGO_BANNED : ICBMTags.HELD_ITEM_BANNED);
     }

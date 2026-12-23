@@ -367,6 +367,7 @@
   "commands.icbm_evo.blast.blocked": "Something blocked the blast",
   "commands.icbm_evo.blast.spread": "Triggered %1$s blasts of %2$s with scale %3$s",
   "gui.icbm_evo.emp_tower.range": "Range:\n   Radius in blocks the blast will reach. Extenders raise the limit.",
+  "icbm_evo.configuration.jei_payload_recipes": "Jei payload recipes",
   "commands.icbm_evo.blast.unknown": "There is no explosive called %1$s",
   "commands.icbm_evo.blast.list": "Explosives: %1$s",
   "commands.icbm_evo.removed.all": "Removed %1$s entities",
