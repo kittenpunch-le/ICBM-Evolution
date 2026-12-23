@@ -1,5 +1,14 @@
 package icbm.evo.gametest;
 
+import java.lang.reflect.Method;
+import net.neoforged.neoforge.common.UsernameCache;
+import java.util.UUID;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.fml.ModList;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.TheEndGatewayBlockEntity;
 import icbm.evo.reg.ICBMEntities;
 import icbm.evo.ICBMEvo;
@@ -322,6 +331,60 @@ public class MissileTests {
         shoot(site, new Vec3(-10, 0, 0), new Vec3(3.5, 0, 0));
         helper.succeedWhen(() -> {
             helper.assertTrue(site.entities(MissileEntity.class, 40).stream().anyMatch(m -> m.getY() > site.origin.getY() + 15), "Did not go through");
+            site.done();
+        });
+    }
+
+    private static Block mekanism(String name) {
+        return BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("mekanism", name));
+    }
+
+    /** A standing frame around the given spot, with a charged teleporter below it. The way through is along x or z. */
+    private static void buildTeleporter(TestSite site, BlockPos inside, boolean alongX) throws ReflectiveOperationException {
+        for (int side = -1; side <= 1; side++) {
+            for (int y = -1; y <= 2; y++) {
+                if (side != 0 || y == -1 || y == 2) {
+                    site.level.setBlockAndUpdate(inside.offset(alongX ? 0 : side, y, alongX ? side : 0), mekanism(side == 0 && y == -1 ? "teleporter" : "teleporter_frame").defaultBlockState());
+                }
+            }
+        }
+        BlockPos pos = inside.below();
+        for (Direction side : Direction.values()) {
+            IEnergyStorage energy = site.level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, side);
+            for (int i = 0; energy != null && i < 100; i++) {
+                energy.receiveEnergy(Integer.MAX_VALUE, false);
+            }
+        }
+        // Everything that says which teleporters belong together is internal to Mekanism
+        Object tile = site.level.getBlockEntity(pos);
+        Class<?> typeClass = Class.forName("mekanism.common.lib.frequency.FrequencyType"), identityClass = Class.forName("mekanism.common.lib.frequency.Frequency$FrequencyIdentity"),
+            securityClass = Class.forName("mekanism.api.security.SecurityMode");
+        UUID owner = new UUID(1, 2);
+        // Test servers have no player profiles, and Mekanism wants to know the name of the owner
+        Method setUsername = UsernameCache.class.getDeclaredMethod("setUsername", UUID.class, String.class);
+        setUsername.setAccessible(true);
+        setUsername.invoke(null, owner, "tester");
+        Object identity = identityClass.getConstructor(Object.class, securityClass, UUID.class).newInstance("test", securityClass.getEnumConstants()[0], owner);
+        Class.forName("mekanism.common.lib.frequency.IFrequencyHandler").getMethod("setFrequency", typeClass, identityClass, UUID.class)
+            .invoke(tile, typeClass.getField("TELEPORTER").get(null), identity, owner);
+    }
+
+    /** Does nothing without Mekanism, see build.gradle. */
+    @GameTest(template = "room")
+    public static void missilesUseMekanismTeleporters(GameTestHelper helper) throws ReflectiveOperationException {
+        if (!ModList.get().isLoaded("mekanism")) {
+            helper.succeed();
+            return;
+        }
+        TestSite site = new TestSite(helper, 3);
+        buildTeleporter(site, site.origin, true);
+        buildTeleporter(site, site.origin.offset(-20, 20, 0), false);
+        MissileEntity[] missile = {null};
+        helper.runAfterDelay(10, () -> missile[0] = shoot(site, new Vec3(-10, 0, 0), new Vec3(3.5, 0, 0)));
+        helper.succeedWhen(() -> {
+            helper.assertTrue(missile[0] != null, "Not fired yet");
+            Vec3 way = missile[0].position().subtract(site.center());
+            helper.assertTrue(!missile[0].isRemoved() && way.y > 15 && way.z > 5, "Missile at " + way + ", removed: " + missile[0].isRemoved());
             site.done();
         });
     }

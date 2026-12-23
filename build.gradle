@@ -21,6 +21,11 @@ group = mod_group_id
 repositories {
     mavenLocal()
     maven {
+        name = 'ModMaven'
+        url = 'https://modmaven.dev/'
+        content { includeGroup 'mekanism' }
+    }
+    maven {
         name = 'BlameJared'
         url = 'https://maven.blamejared.com/'
         content { includeGroup 'mezz.jei' }
@@ -108,6 +113,11 @@ dependencies {
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     // For the dev runs, and not published as a dependency
     localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+
+    // Only to test missiles in Mekanism's teleporters: gradlew runGameTestServer -Pwith_mekanism
+    if (project.hasProperty('with_mekanism')) {
+        localRuntime "mekanism:Mekanism:${minecraft_version}-${mekanism_version}"
+    }
 
     // Example mod dependency using a mod jar from ./libs with a flat dir repository
     // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar

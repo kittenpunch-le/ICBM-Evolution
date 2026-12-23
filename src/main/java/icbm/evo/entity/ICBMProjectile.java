@@ -1,5 +1,7 @@
 package icbm.evo.entity;
 
+import icbm.evo.util.VecCodecs;
+import icbm.evo.compat.MekanismPortals;
 import icbm.evo.reg.ICBMDamage;
 import icbm.evo.reg.ICBMTags;
 import net.minecraft.core.BlockPos;
@@ -44,6 +46,10 @@ public abstract class ICBMProjectile extends Projectile {
     protected BlockPos groundPos;
     @Nullable
     protected BlockState groundState;
+
+    /** Where it waits for a teleporter of another mod. */
+    @Nullable
+    private Vec3 portalStop;
 
     private int lerpSteps;
     private double lerpX, lerpY, lerpZ, lerpYaw, lerpPitch;
@@ -99,7 +105,13 @@ public abstract class ICBMProjectile extends Projectile {
             expire();
             return;
         }
+        leavePortal();
         HitResult hit = findHit();
+        portalStop = MekanismPortals.findEntry(level(), position(), hit == null ? position().add(getDeltaMovement()) : hit.getLocation());
+        if (portalStop != null) {
+            setPos(portalStop);
+            return;
+        }
         if (hit != null && !ignoresImpact(hit) && !EventHooks.onProjectileImpact(this, hit)) {
             if (hit instanceof EntityHitResult entityHit) {
                 hitEntity(entityHit);
@@ -110,6 +122,15 @@ public abstract class ICBMProjectile extends Projectile {
         if (!isRemoved()) {
             move();
         }
+    }
+
+    /** If the last stop has moved it somewhere else, then it is in the frame at the other end now. */
+    private void leavePortal() {
+        if (portalStop != null && portalStop.distanceToSqr(position()) > 1) {
+            setDeltaMovement(MekanismPortals.turnToExit(level(), position(), getDeltaMovement()));
+            faceTowards(getDeltaMovement());
+        }
+        portalStop = null;
     }
 
     protected void checkInGround() {
@@ -361,6 +382,7 @@ public abstract class ICBMProjectile extends Projectile {
         super.addAdditionalSaveData(tag);
         tag.putInt("ticks_in_air", ticksInAir);
         tag.putInt("ticks_in_ground", ticksInGround);
+        VecCodecs.put(tag, "portal_stop", portalStop);
         if (groundPos != null && groundState != null) {
             tag.put("ground_pos", NbtUtils.writeBlockPos(groundPos));
             tag.put("ground_state", NbtUtils.writeBlockState(groundState));
@@ -372,6 +394,7 @@ public abstract class ICBMProjectile extends Projectile {
         super.readAdditionalSaveData(tag);
         ticksInAir = tag.getInt("ticks_in_air");
         ticksInGround = tag.getInt("ticks_in_ground");
+        portalStop = VecCodecs.get(tag, "portal_stop");
         NbtUtils.readBlockPos(tag, "ground_pos").ifPresent(pos -> {
             groundPos = pos;
             groundState = NbtUtils.readBlockState(level().holderLookup(net.minecraft.core.registries.Registries.BLOCK), tag.getCompound("ground_state"));
