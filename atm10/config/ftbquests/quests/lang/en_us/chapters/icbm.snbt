@@ -14,7 +14,7 @@
 	quest.15771F90EDC071B5.title: "&bRepulsive&r and &dAttractive"
 	quest.16A4E7DF79165A28.quest_desc: ["Sucks in players, mobs and items and drops them somewhere else. Save a place with the &eLaser Range Finder&r and craft the two together to choose where. The Range Finder isn't used up."]
 	quest.16A4E7DF79165A28.title: "&5Ender"
-	quest.174A97F3FFF9DBFF.quest_desc: ["Now it gets serious. You need &aPlutonium Pellets&r and an &5Ultimate Control Circuit&r from Mekanism, so build a fission reactor first.\\n\\nThe blast reaches 50 blocks. The land around stays &aradioactive&r and hurts everyone who walks over it."]
+	quest.174A97F3FFF9DBFF.quest_desc: ["Now it gets serious. You need &aPlutonium Pellets&r and an &5Ultimate Control Circuit&r from Mekanism, so build a fission reactor first.\\n\\nThe blast reaches 50 blocks. It leaves &aradiation&r behind, the same kind as a broken reactor. Bring a &eHazmat Suit&r, and keep in mind that claims don't stop radiation."]
 	quest.174A97F3FFF9DBFF.title: "&a&lNuclear"
 	quest.18FAB6D38364B58C.quest_desc: ["Shows missiles up to 500 blocks away. It turns red if one is coming for you, and can give a redstone signal for it.\\n\\nIt is hungry: &c1,000 FE per tick&r. Give it a good cable."]
 	quest.18FAB6D38364B58C.title: "&aRadar Station"
@@ -38,7 +38,7 @@
 	quest.33C43BE55F5D0F19.title: "&6Exothermic"
 	quest.35827FD9E81BFFA1.quest_desc: ["The controls. Put it next to the pad, open it and enter a target, or use the &eLaser Range Finder&r on it. If something is missing, the screen tells you what.\\n\\nOne screen fires every pad it is connected to. Redstone presses the button too.\\n\\nMissiles land a few blocks off, and more so over a long distance or with many pads."]
 	quest.35827FD9E81BFFA1.title: "&cLauncher Screen"
-	quest.3796B59790222785.quest_desc: ["A black hole. It needs an &5Unobtainium-Vibranium Alloy&r and more antimatter.\\n\\nIt eats the world around it, pulls in everything that isn't nailed down, and it does &cnot&r stop until there is nothing left in reach. An &dantimatter&r blast is the way to get rid of it.\\n\\nReally, not near your base."]
+	quest.3796B59790222785.quest_desc: ["A black hole. It needs an &eATM Star&r, &5Unobtainium-Vibranium Alloy&r and more antimatter.\\n\\nIt eats the world around it, pulls in everything that isn't nailed down, and it does &cnot&r stop until there is nothing left in reach. An &dantimatter&r blast is the way to get rid of it.\\n\\nReally, not near your base."]
 	quest.3796B59790222785.title: "&4&lRed Matter"
 	quest.3BAAE2CB0F0610B9.quest_desc: ["All launcher parts that touch each other are one launcher. &7Frames&r and &7Connectors&r link pads and screens that are apart, and they pass on power and missiles.\\n\\nSo one cable and one pipe are enough for a whole battery of pads."]
 	quest.3BAAE2CB0F0610B9.title: "&7Frames and Connectors"
@@ -98,7 +98,7 @@
 	quest.77E86F4A1D914ED9.title: "&eRemote Detonator"
 	quest.793367B3CBBAD018.quest_desc: ["Put any explosive on top of a minecart. Good for deliveries, and there is one for every explosive, even for &4Red Matter&r."]
 	quest.793367B3CBBAD018.title: "&eExplosive Minecarts"
-	quest.7A28EAF3317979EA.quest_desc: ["&6Vibranium&r and &dAntimatter Pellets&r around a nuclear charge. You need the SPS from Mekanism for the pellets.\\n\\nWhat is left is a perfectly round hole, 55 blocks in every direction. &cEven bedrock is gone.&r The fuse gives you 15 seconds."]
+	quest.7A28EAF3317979EA.quest_desc: ["&6Vibranium&r and &dAntimatter Pellets&r around a nuclear charge. You need the SPS from Mekanism for the pellets.\\n\\nWhat is left is a perfectly round hole, 55 blocks in every direction. Only &7bedrock&r survives. The fuse gives you 15 seconds."]
 	quest.7A28EAF3317979EA.title: "&d&lAntimatter"
 	quest.7BBBDDC89763E89A.quest_desc: ["A cloud that confuses and weakens everyone in it, without doing real damage."]
 	quest.7BBBDDC89763E89A.title: "&2Debilitation"

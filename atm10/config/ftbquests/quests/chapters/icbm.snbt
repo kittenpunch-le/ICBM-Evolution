@@ -675,13 +675,18 @@
 			size: 2.5d
 			tasks: [
 				{
-					count: 4L
 					id: "3D9191173A3F1F6F"
+					item: { count: 1, id: "allthetweaks:atm_star" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "74143AE1688116CF"
 					item: { count: 1, id: "allthemodium:unobtainium_vibranium_alloy_ingot" }
 					type: "item"
 				}
 				{
-					id: "74143AE1688116CF"
+					id: "3A87F7E136AC68FF"
 					item: { count: 1, id: "icbm_evo:redmatter_explosives" }
 					type: "item"
 				}

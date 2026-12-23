@@ -127,6 +127,7 @@ dependencies {
     // Also optional: the versions from the modpack All the Mods 10
     compileOnly "maven.modrinth:nvQzSEkH:${jade_version}"
     compileOnly "maven.modrinth:gu7yAYhd:${computercraft_version}"
+    compileOnly "mekanism:Mekanism:${minecraft_version}-${mekanism_version}:api"
 
     // To test together with the mods of All the Mods 10 that matter here: gradlew runGameTestServer -Pwith_atm10
     if (project.hasProperty('with_atm10')) {

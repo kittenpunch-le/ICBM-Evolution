@@ -2,6 +2,7 @@ package icbm.evo.gametest;
 
 import icbm.evo.ICBMEvo;
 import icbm.evo.block.ExplosiveBlock;
+import icbm.evo.compat.MekanismRadiation;
 import icbm.evo.entity.BlastEntity;
 import icbm.evo.entity.FragmentEntity;
 import icbm.evo.entity.FlyingBlockEntity;
@@ -190,7 +191,13 @@ public class BlastTests {
             check(site, site.entities(BlastEntity.class, 60).isEmpty(), "Still going");
             int fallout = site.count(70, ICBMBlocks.RADIOACTIVE_STONE.get());
             check(site, site.isAir(0, -6, 0), "No crater");
-            check(site, fallout > 100, "Only " + fallout + " radioactive blocks");
+            if (MekanismRadiation.isUsed()) {
+                double near = MekanismRadiation.measure(site.level, BlockPos.containing(site.center())), far = MekanismRadiation.measure(site.level, BlockPos.containing(site.center()).east(60));
+                check(site, fallout == 0, fallout + " radioactive blocks");
+                check(site, near > 500 && far > 0.1 && far < 1, "Radiation is " + near + " Sv/h, and " + far + " further out");
+            } else {
+                check(site, fallout > 100, "Only " + fallout + " radioactive blocks");
+            }
             ICBMEvo.LOGGER.info("Nuclear blast took {} ms, slowest tick {} ms, {} radioactive blocks", (System.nanoTime() - start) / 1_000_000, worst[0] / 1_000_000, fallout);
             site.done();
         });
@@ -264,7 +271,8 @@ public class BlastTests {
         detonate(site, Explosive.ANTIMATTER);
         helper.succeedWhen(() -> {
             check(site, site.entities(BlastEntity.class, 60).isEmpty(), "Still going");
-            check(site, site.isAir(0, -10, 0) && site.isAir(30, -5, 0), "Something is left");
+            check(site, site.isAir(0, -9, 0) && site.isAir(0, -11, 0) && site.isAir(30, -5, 0), "Something is left");
+            check(site, site.count(12, Blocks.BEDROCK) == 49, "Bedrock is gone");
             check(site, !site.isAir(60, -1, 0), "Too big");
             site.done();
         });

@@ -30,9 +30,9 @@ public final class ICBMConfig {
     public static final IntValue BREACHING_DEPTH, BREACHING_WIDTH;
     public static final DoubleValue BREACHING_DAMAGE, BREACHING_ENERGY, BREACHING_ENERGY_SPREAD, BREACHING_ENERGY_AIR;
     public static final DoubleValue THERMOBARIC_SIZE, THERMOBARIC_ENERGY, THERMOBARIC_DAMAGE_RADIUS, THERMOBARIC_DAMAGE_MULTIPLIER;
-    public static final DoubleValue NUCLEAR_SIZE, NUCLEAR_ENERGY, NUCLEAR_ROT, NUCLEAR_MUTATION, NUCLEAR_DAMAGE_RADIUS, NUCLEAR_DAMAGE_MULTIPLIER;
+    public static final DoubleValue NUCLEAR_SIZE, NUCLEAR_ENERGY, NUCLEAR_ROT, NUCLEAR_MEKANISM_RADIATION, NUCLEAR_MUTATION, NUCLEAR_DAMAGE_RADIUS, NUCLEAR_DAMAGE_MULTIPLIER;
     public static final DoubleValue ANTIMATTER_SIZE;
-    public static final BooleanValue ANTIMATTER_BREAKS_UNBREAKABLE, ANTIMATTER_DAMAGE_ON_REDMATTER_KILL;
+    public static final BooleanValue ANTIMATTER_BREAKS_BEDROCK, ANTIMATTER_DAMAGE_ON_REDMATTER_KILL;
 
     // ---- red matter
     public static final DoubleValue RED_DAMAGE, RED_MAX_SIZE, RED_START_SIZE, RED_MIN_SIZE, RED_KILL_SCALE, RED_GRAVITY_SCALE, RED_STARVE_SCALE, RED_FLYING_BLOCK_CHANCE;
@@ -126,6 +126,8 @@ public final class ICBMConfig {
         NUCLEAR_SIZE = num("nuclear_size", 50, 1, 200);
         NUCLEAR_ENERGY = num("nuclear_energy", 80, 1, MAX);
         NUCLEAR_ROT = num("nuclear_radiation_size", 80, 0, 200);
+        NUCLEAR_MEKANISM_RADIATION = B.comment("Only in All the Mods 10: strength, in Sv/h, of the Mekanism radiation that a nuclear blast leaves behind instead of radioactive blocks")
+            .defineInRange("nuclear_mekanism_radiation", 1000.0, 0, 1_000_000);
         NUCLEAR_MUTATION = num("nuclear_mutation_size", 80, 0, 500);
         NUCLEAR_DAMAGE_RADIUS = num("nuclear_damage_radius", 50, 1, 500);
         NUCLEAR_DAMAGE_MULTIPLIER = num("nuclear_damage_multiplier", 1000, 0, MAX);
@@ -134,7 +136,7 @@ public final class ICBMConfig {
         ANTIGRAVITY_SIZE = num("antigravitational_size", 30, 1, 200);
         ENDER_SIZE = num("ender_size", 20, 1, 200);
         ANTIMATTER_SIZE = num("antimatter_size", 55, 1, 200);
-        ANTIMATTER_BREAKS_UNBREAKABLE = flag("antimatter_breaks_unbreakable", true, "Antimatter removes blocks like bedrock");
+        ANTIMATTER_BREAKS_BEDROCK = flag("antimatter_breaks_bedrock", false, "Antimatter also removes bedrock and other unbreakable blocks");
         ANTIMATTER_DAMAGE_ON_REDMATTER_KILL = flag("antimatter_damage_on_redmatter_kill", false, "Antimatter still hurts entities when it cancels out a red matter blast");
 
         B.push("redmatter");

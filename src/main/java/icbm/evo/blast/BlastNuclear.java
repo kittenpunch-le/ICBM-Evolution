@@ -2,6 +2,7 @@ package icbm.evo.blast;
 
 import icbm.evo.util.Protection;
 import icbm.evo.ICBMConfig;
+import icbm.evo.compat.MekanismRadiation;
 import icbm.evo.explosive.BlastContext;
 import icbm.evo.network.BlastEffectPayload;
 import icbm.evo.reg.ICBMDataMaps;
@@ -100,6 +101,11 @@ public class BlastNuclear extends TickingBlast {
     }
 
     private void startFallout() {
+        if (MekanismRadiation.isUsed()) {
+            MekanismRadiation.release(level, blockPos, ICBMConfig.NUCLEAR_MEKANISM_RADIATION.get() * context.scale());
+            phase = Phase.DONE;
+            return;
+        }
         phase = Phase.FALLOUT_SCAN;
         fallout = new BlockScan(blockPos, ICBMConfig.NUCLEAR_ROT.get() * context.scale(), at -> {
             if (!level.isInWorldBounds(at) || !level.isLoaded(at)) {

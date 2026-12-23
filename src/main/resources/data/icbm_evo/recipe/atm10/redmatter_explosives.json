@@ -16,13 +16,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "upu",
+    "usu",
     "pap",
     "upu"
   ],
   "key": {
     "u": {
       "item": "allthemodium:unobtainium_vibranium_alloy_ingot"
+    },
+    "s": {
+      "item": "allthetweaks:atm_star"
     },
     "p": {
       "tag": "c:pellets/antimatter"

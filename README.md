@@ -5,7 +5,8 @@ An attempt to port over ICBM-Classic to 1.21.1 with full functionality.
 Works like a part of the modpack, for personal use. It is not part of the official pack. Everything below is in the jar, apart from the quests.
 - **Claims:** blasts, red matter, EMPs and missiles leave land alone that a claim mod protects from explosions, such as FTB Chunks and MineColonies. Turn it off with `protect_claims` in `config/icbm_evo-common.toml`. Blocks in the tag `icbm_evo:blast_proof` can never be destroyed.
 - **Materials:** where other mods have steel, plates, wires and circuits, those are used, and the mod's own are hidden and can't be crafted.
-- **Recipes:** nuclear explosives need plutonium pellets and an ultimate control circuit, antimatter needs vibranium, and red matter needs unobtainium-vibranium alloy. Only with Allthemodium, AllTheTweaks and Mekanism installed.
+- **Radiation:** nuclear blasts leave Mekanism's radiation behind instead of radioactive blocks. Set its strength with `nuclear_mekanism_radiation`. It ignores claims, the same as radiation from a reactor.
+- **Recipes:** nuclear explosives need plutonium pellets and an ultimate control circuit, antimatter needs vibranium, and red matter needs unobtainium-vibranium alloy and an ATM Star. Only with Allthemodium, AllTheTweaks and Mekanism installed.
 - **Power:** machines take Forge Energy from any side, and their screens show how much comes in. The front of a Mekanism energy cube has to face the machine.
 - **Jade** shows what machines are doing.
 - **ComputerCraft:** the peripherals are `icbm_launcher_screen`, `icbm_cruise_launcher`, `icbm_radar` and `icbm_emp_tower`. For example `peripheral.find("icbm_radar").getMissiles()`.

@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.Arrays;
 import java.util.List;
 
-/** Erases everything in a sphere, bedrock included. Also the only cure for red matter. */
+/** Erases everything in a sphere, except for bedrock unless the config allows it. Also the only cure for red matter. */
 public class BlastAntimatter extends TickingBlast {
     private BlockScan scan;
     private BlockQueue queue;
@@ -70,7 +70,7 @@ public class BlastAntimatter extends TickingBlast {
 
     private void erase(BlockPos at) {
         BlockState state = level.getBlockState(at);
-        if (state.isAir() || !state.liquid() && state.getDestroySpeed(level, at) < 0 && !ICBMConfig.ANTIMATTER_BREAKS_UNBREAKABLE.get()
+        if (state.isAir() || !state.liquid() && state.getDestroySpeed(level, at) < 0 && !ICBMConfig.ANTIMATTER_BREAKS_BEDROCK.get()
             || !Protection.canChange(level, at)) {
             return;
         }
