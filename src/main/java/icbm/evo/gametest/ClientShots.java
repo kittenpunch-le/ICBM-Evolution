@@ -426,6 +426,14 @@ public final class ClientShots {
                 level().setBlockAndUpdate(o.offset(4, y, 0), ICBMBlocks.LAUNCHER_FRAME.get().defaultBlockState());
             }
         });
+        scene("connector", new Vec3(1.5, 2, 4), new Vec3(1.5, 0.5, 0), 20, o -> {
+            level().setDayTime(18000);
+            level().setBlockAndUpdate(o.west(), ICBMBlocks.LAUNCHER_CONNECTOR.get().defaultBlockState());
+            place(o.east(), ICBMBlocks.LAUNCHER_BASE.get().defaultBlockState(), LauncherBaseBlockEntity.class);
+            level().setBlockAndUpdate(o.east(2), ICBMBlocks.LAUNCHER_CONNECTOR.get().defaultBlockState());
+            level().setBlockAndUpdate(o.east(3), ICBMBlocks.LAUNCHER_CONNECTOR.get().defaultBlockState());
+            place(o.east(4), ICBMBlocks.LAUNCHER_SCREEN.get().defaultBlockState(), Object.class);
+        });
         scene("pads", new Vec3(-1, 4, 9), new Vec3(-1, 3, 0), 40, o -> {
             int x = -10;
             for (Direction direction : Direction.values()) {

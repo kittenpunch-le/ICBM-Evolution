@@ -1,4 +1,5 @@
 {
+  "parent": "block/block",
   "render_type": "minecraft:cutout",
   "textures": {
     "side": "icbm_evo:block/silo_connector/connected",
@@ -16,10 +17,33 @@
         16,
         16
       ],
+      "neoforge_data": {
+        "block_light": 10
+      },
       "faces": {
         "north": {
           "texture": "#side",
           "cullface": "north"
+        },
+        "east": {
+          "texture": "#side",
+          "cullface": "east"
+        },
+        "south": {
+          "texture": "#side",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#side",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#side",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#side",
+          "cullface": "down"
         }
       }
     }
