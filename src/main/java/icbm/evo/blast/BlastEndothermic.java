@@ -67,7 +67,7 @@ public class BlastEndothermic extends BlastBeam {
     @Override
     protected void onFinish() {
         super.onFinish();
-        for (Mob mob : level.getEntitiesOfClass(Mob.class, area(radius))) {
+        for (Mob mob : level.getEntitiesOfClass(Mob.class, area(radius), mob -> !Protection.isSheltered(mob))) {
             mob.addEffect(new MobEffectInstance(MobEffects.POISON, 10 * 20, 2));
             mob.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 120 * 20, 2));
             mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120 * 20, 4));

@@ -56,6 +56,7 @@ import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 
@@ -75,6 +76,8 @@ public final class ClientShots {
     private static final boolean ENABLED = System.getenv("ICBM_SHOTS") != null;
     private static final String FILTER = System.getenv().getOrDefault("ICBM_SHOTS", "");
     private static final int GROUND = -60;
+    /** The chapter in atm10/config. */
+    private static final long CHAPTER = 0x360B0252487F7191L;
 
     private static final List<Step> STEPS = new ArrayList<>();
     private static boolean started;
@@ -223,6 +226,32 @@ public final class ClientShots {
         onServer(3, level -> listTravel(level, "travel after"));
         reopen(20);
         onServer(3, level -> listTravel(level, "travel again"));
+        if ("jade".contains(FILTER) && ModList.get().isLoaded("jade")) {
+            for (int i = 0; i < 2; i++) {
+                int index = i;
+                BlockPos at = new BlockPos(-900 - i * 50, GROUND, 0);
+                onServer(5, level -> player().teleportTo(level, at.getX() + 0.5, GROUND, at.getZ() + 3.5, 180, 25));
+                then(1, () -> {
+                    Minecraft.getInstance().setScreen(null);
+                    Minecraft.getInstance().options.hideGui = false;
+                });
+                onServer(40, level -> {
+                    if (index == 0) {
+                        CruiseLauncherBlockEntity cruise = place(at, ICBMBlocks.CRUISE_LAUNCHER.get().defaultBlockState(), CruiseLauncherBlockEntity.class);
+                        cruise.setTarget(new Vec3(100, 64, 100));
+                    } else {
+                        place(at, ICBMBlocks.RADAR_STATION.get().defaultBlockState(), Object.class);
+                        fly(missile(Explosive.CONDENSED), Vec3.atCenterOf(at).add(60, 30, -30), new Vec3(-0.01, 0, 0));
+                    }
+                });
+                shot(40, "jade" + i);
+            }
+        }
+        // Needs the files of atm10/config in the config folder of the client
+        if ("quests".contains(FILTER) && ModList.get().isLoaded("ftbquests")) {
+            then(40, () -> openQuests(CHAPTER));
+            shot(20, "quests");
+        }
         then(20, () -> Minecraft.getInstance().stop());
     }
 
@@ -330,6 +359,32 @@ public final class ClientShots {
         onServer(3, level -> listEntities(level, "antimatter after"));
         reopen(200);
         onServer(20, level -> listEntities(level, "end"));
+        if ("jade".contains(FILTER) && ModList.get().isLoaded("jade")) {
+            for (int i = 0; i < 2; i++) {
+                int index = i;
+                BlockPos at = new BlockPos(-900 - i * 50, GROUND, 0);
+                onServer(5, level -> player().teleportTo(level, at.getX() + 0.5, GROUND, at.getZ() + 3.5, 180, 25));
+                then(1, () -> {
+                    Minecraft.getInstance().setScreen(null);
+                    Minecraft.getInstance().options.hideGui = false;
+                });
+                onServer(40, level -> {
+                    if (index == 0) {
+                        CruiseLauncherBlockEntity cruise = place(at, ICBMBlocks.CRUISE_LAUNCHER.get().defaultBlockState(), CruiseLauncherBlockEntity.class);
+                        cruise.setTarget(new Vec3(100, 64, 100));
+                    } else {
+                        place(at, ICBMBlocks.RADAR_STATION.get().defaultBlockState(), Object.class);
+                        fly(missile(Explosive.CONDENSED), Vec3.atCenterOf(at).add(60, 30, -30), new Vec3(-0.01, 0, 0));
+                    }
+                });
+                shot(40, "jade" + i);
+            }
+        }
+        // Needs the files of atm10/config in the config folder of the client
+        if ("quests".contains(FILTER) && ModList.get().isLoaded("ftbquests")) {
+            then(40, () -> openQuests(CHAPTER));
+            shot(20, "quests");
+        }
         then(20, () -> Minecraft.getInstance().stop());
     }
 
@@ -499,7 +554,41 @@ public final class ClientShots {
             then(5, () -> JeiShots.open(ICBMItems.EXPLOSIVES.get(Explosive.NUCLEAR).toStack(), false));
             shot(5, "jei2");
         }
+        if ("jade".contains(FILTER) && ModList.get().isLoaded("jade")) {
+            for (int i = 0; i < 2; i++) {
+                int index = i;
+                BlockPos at = new BlockPos(-900 - i * 50, GROUND, 0);
+                onServer(5, level -> player().teleportTo(level, at.getX() + 0.5, GROUND, at.getZ() + 3.5, 180, 25));
+                then(1, () -> {
+                    Minecraft.getInstance().setScreen(null);
+                    Minecraft.getInstance().options.hideGui = false;
+                });
+                onServer(40, level -> {
+                    if (index == 0) {
+                        CruiseLauncherBlockEntity cruise = place(at, ICBMBlocks.CRUISE_LAUNCHER.get().defaultBlockState(), CruiseLauncherBlockEntity.class);
+                        cruise.setTarget(new Vec3(100, 64, 100));
+                    } else {
+                        place(at, ICBMBlocks.RADAR_STATION.get().defaultBlockState(), Object.class);
+                        fly(missile(Explosive.CONDENSED), Vec3.atCenterOf(at).add(60, 30, -30), new Vec3(-0.01, 0, 0));
+                    }
+                });
+                shot(40, "jade" + i);
+            }
+        }
+        // Needs the files of atm10/config in the config folder of the client
+        if ("quests".contains(FILTER) && ModList.get().isLoaded("ftbquests")) {
+            then(40, () -> openQuests(CHAPTER));
+            shot(20, "quests");
+        }
         then(20, () -> Minecraft.getInstance().stop());
+    }
+
+    private static void openQuests(long id) {
+        try {
+            Class.forName("dev.ftb.mods.ftbquests.client.ClientQuestFile").getMethod("openBookToQuestObject", long.class).invoke(null, id);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     private static void blast(String name, Explosive explosive, Vec3 camera, Vec3 lookAt, int delay) {

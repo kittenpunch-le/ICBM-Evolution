@@ -44,6 +44,15 @@ import net.neoforged.neoforge.event.level.ExplosionEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+import icbm.evo.entity.FlyingBlockEntity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.RandomizableContainer;
+import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -208,6 +217,41 @@ public class IntegrationTests {
         site.done();
     }
 
+    /** Flying blocks carry their contents, which may neither get lost nor doubled. */
+    @GameTest(template = "room")
+    public static void flyingContainersKeepContents(GameTestHelper helper) {
+        TestSite site = new TestSite(helper, 1);
+        Block[] blocks = {Blocks.SHULKER_BOX, Blocks.CHEST, Blocks.BARREL};
+        for (int i = 0; i < blocks.length; i++) {
+            BlockPos pos = site.origin.offset(i * 5, 0, 0);
+            BaseContainerBlockEntity box = machine(site, pos, blocks[i], BaseContainerBlockEntity.class);
+            if (i == 2) {
+                ((RandomizableContainer) box).setLootTable(BuiltInLootTables.SPAWN_BONUS_CHEST);
+            } else {
+                box.setItem(3, new ItemStack(Items.DIAMOND, 7));
+            }
+            FlyingBlockEntity flying = FlyingBlockEntity.launch(site.level, pos, null);
+            helper.assertTrue(flying != null && site.entities(ItemEntity.class, 15).isEmpty(), blocks[i] + " spilled");
+            flying.setPos(Vec3.atCenterOf(pos));
+            flying.setAirLifetime(1);
+        }
+        // Nowhere to land
+        for (int x = 0; x <= 1; x++) {
+            CLAIMED.add(ChunkPos.asLong((site.origin.getX() >> 4) + x, site.origin.getZ() >> 4));
+        }
+        Protection.forget();
+        helper.runAfterDelay(30, () -> {
+            int diamonds = 0;
+            for (ItemEntity item : site.entities(ItemEntity.class, 30)) {
+                ItemStack stack = item.getItem();
+                diamonds += stack.is(Items.DIAMOND) ? stack.getCount() : 0;
+                diamonds += stack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).nonEmptyStream().filter(s -> s.is(Items.DIAMOND)).mapToInt(ItemStack::getCount).sum();
+            }
+            helper.assertTrue(diamonds == 14, "Of 14 diamonds there are " + diamonds);
+            site.done();
+        });
+    }
+
     // ---- materials and recipes
 
     @GameTest(template = "room")
@@ -216,8 +260,8 @@ public class IntegrationTests {
             boolean other = ModList.get().isLoaded(entry[1]);
             Item item = ICBMItems.get(entry[0]);
             helper.assertTrue(Materials.isDuplicate(item) == other, entry[0] + " counts as " + (other ? "the only one" : "a duplicate"));
-            String recipe = entry[0].equals("ingot_steel") ? "ingot_steel_from_smelting" : entry[0];
-            helper.assertTrue(helper.getLevel().getRecipeManager().byKey(ICBMEvo.id(recipe)).isPresent() != other, "Recipe of " + entry[0] + (other ? " is still there" : " is missing"));
+            // Clumps from before the other mod was added can still be smelted
+            helper.assertTrue(entry[0].equals("ingot_steel") || helper.getLevel().getRecipeManager().byKey(ICBMEvo.id(entry[0])).isPresent() != other, "Recipe of " + entry[0] + (other ? " is still there" : " is missing"));
             ItemStack drop = Materials.replace(new ItemStack(item, 3));
             helper.assertTrue(drop.is(item) != other || entry[0].equals("clump_steel"), entry[0] + " drops as " + drop);
             helper.assertTrue(drop.getCount() == 3, "Wrong amount: " + drop);

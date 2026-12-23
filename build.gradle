@@ -122,7 +122,7 @@ dependencies {
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     // For the dev runs, and not published as a dependency
-    localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+    localRuntime project.hasProperty('with_atm10') ? "maven.modrinth:u6dRKJwZ:Eynzc0hl" : "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 
     // Also optional: the versions from the modpack All the Mods 10
     compileOnly "maven.modrinth:nvQzSEkH:${jade_version}"
@@ -133,6 +133,7 @@ dependencies {
         localRuntime "maven.modrinth:nvQzSEkH:${jade_version}"
         localRuntime "maven.modrinth:gu7yAYhd:${computercraft_version}"
         localRuntime "mekanism:Mekanism:${minecraft_version}-${mekanism_version}"
+        localRuntime "maven.modrinth:7tEfOcA7:sCHar43R" // MezzConfig, for JEI
         localRuntime "maven.modrinth:KZO4S4DO:1prWLuga" // Powah 6.2.10
         localRuntime "maven.modrinth:9s6osm5g:hKRoaPL6" // Cloth Config
         localRuntime "maven.modrinth:Ck4E7v7R:QeYKsstN" // GuideME
@@ -143,6 +144,7 @@ dependencies {
         localRuntime("dev.ftb.mods:ftb-library-neoforge:2101.1.41") { transitive = false }
         localRuntime("dev.ftb.mods:ftb-teams-neoforge:2101.1.12") { transitive = false }
         localRuntime("dev.ftb.mods:ftb-chunks-neoforge:2101.1.25") { transitive = false }
+        localRuntime("dev.ftb.mods:ftb-quests-neoforge:2101.1.42") { transitive = false }
     }
 
     // Only to test missiles in Mekanism's teleporters: gradlew runGameTestServer -Pwith_mekanism

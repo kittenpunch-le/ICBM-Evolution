@@ -74,7 +74,7 @@ public abstract class Blast {
     }
 
     protected List<Entity> entitiesWithin(double range) {
-        return level.getEntities(context.source(), area(range), e -> e.isAlive() && !(e instanceof icbm.evo.entity.BlastEntity));
+        return level.getEntities(context.source(), area(range), e -> e.isAlive() && !(e instanceof icbm.evo.entity.BlastEntity) && !Protection.isSheltered(e));
     }
 
     /** Hurts and throws back everything near the blast, less so with distance and behind cover. */

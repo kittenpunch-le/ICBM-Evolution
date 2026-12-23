@@ -1,5 +1,8 @@
 package icbm.evo.entity;
 
+import net.minecraft.world.Containers;
+import net.minecraft.world.Container;
+import net.minecraft.world.RandomizableContainer;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import icbm.evo.util.Protection;
 import icbm.evo.ICBMConfig;
@@ -71,11 +74,15 @@ public class FlyingBlockEntity extends ICBMProjectile implements IEntityWithComp
         FlyingBlockEntity entity = new FlyingBlockEntity(ICBMEntities.FLYING_BLOCK.get(), level);
         entity.state = state;
         BlockEntity tile = level.getBlockEntity(pos);
-        if (tile != null && !(tile instanceof Clearable) && level.getCapability(Capabilities.ItemHandler.BLOCK, pos, state, tile, null) != null) {
+        if (tile != null && !(tile instanceof Clearable) && hasItems(level, pos, state, tile)) {
             // It cannot be emptied, so its contents would both fly off and spill
             return null;
         }
         if (tile != null) {
+            if (tile instanceof RandomizableContainer loot) {
+                // Otherwise the loot would be rolled here and again after landing
+                loot.unpackLootTable(null);
+            }
             entity.blockEntityData = tile.saveWithFullMetadata(level.registryAccess());
             // The contents travel with the entity, so nothing may spill here
             Clearable.tryClear(tile);
@@ -87,6 +94,15 @@ public class FlyingBlockEntity extends ICBMProjectile implements IEntityWithComp
         level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
         level.addFreshEntity(entity);
         return entity;
+    }
+
+    private static boolean hasItems(ServerLevel level, BlockPos pos, BlockState state, BlockEntity tile) {
+        for (Direction side : Direction.values()) {
+            if (level.getCapability(Capabilities.ItemHandler.BLOCK, pos, state, tile, side) != null) {
+                return true;
+            }
+        }
+        return level.getCapability(Capabilities.ItemHandler.BLOCK, pos, state, tile, null) != null;
     }
 
     /** A loose block that did not come out of the world. */
@@ -217,10 +233,12 @@ public class FlyingBlockEntity extends ICBMProjectile implements IEntityWithComp
     private void dropAsItem() {
         if (level() instanceof ServerLevel level && level.getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS)) {
             BlockEntity tile = blockEntityData == null ? null : BlockEntity.loadStatic(blockPosition(), state, blockEntityData, level.registryAccess());
-            Block.getDrops(state, level, blockPosition(), tile).forEach(this::spawnAtLocation);
-            if (tile instanceof net.minecraft.world.Container container) {
-                net.minecraft.world.Containers.dropContents(level, blockPosition(), container);
+            if (tile instanceof Container container) {
+                // First, because shulker boxes and such would drop with the same items inside
+                Containers.dropContents(level, blockPosition(), container);
+                container.clearContent();
             }
+            Block.getDrops(state, level, blockPosition(), tile).forEach(this::spawnAtLocation);
         }
     }
 

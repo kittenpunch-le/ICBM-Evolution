@@ -103,7 +103,7 @@ public class BlastEmp extends Blast {
     }
 
     private void hitEntities() {
-        for (Entity entity : level.getEntities(context.source(), area(radius), Entity::isAlive)) {
+        for (Entity entity : level.getEntities(context.source(), area(radius), e -> e.isAlive() && !Protection.isSheltered(e))) {
             boolean items = true;
             if (entity instanceof EmpReceiver receiver) {
                 receiver.onEmp(this, entity.position());

@@ -62,6 +62,9 @@ public class HeldItemMissileEntity extends MissileEntity {
 
     @Override
     protected void onImpactBlock(BlockHitResult hit) {
+        if (!Protection.canChange(level(), hit.getBlockPos())) {
+            return;
+        }
         use(hit.getLocation().add(Vec3.atLowerCornerOf(hit.getDirection().getNormal())),
             player -> strikeBlock(player, hit.getBlockPos()),
             player -> useOnBlock(player, hit));
@@ -69,7 +72,7 @@ public class HeldItemMissileEntity extends MissileEntity {
 
     @Override
     protected void onImpactEntity(EntityHitResult hit) {
-        if (hit.getEntity() instanceof LivingEntity target) {
+        if (hit.getEntity() instanceof LivingEntity target && !Protection.isSheltered(target)) {
             float speed = (float) getDeltaMovement().length();
             use(hit.getLocation(), player -> strikeEntity(player, target, speed), player -> useOnEntity(player, target));
         }

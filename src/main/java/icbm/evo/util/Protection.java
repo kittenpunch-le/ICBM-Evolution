@@ -21,8 +21,10 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.EventHooks;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.WeakHashMap;
 
 /**
@@ -63,6 +65,12 @@ public final class Protection {
         return !(entity instanceof Player || entity instanceof Enemy || entity instanceof Projectile) && isClaimed(entity.level(), entity.blockPosition());
     }
 
+    /** Would something that spreads this far, such as lava or fire, get onto protected land? */
+    public static boolean isNearClaim(Level level, BlockPos pos, int distance) {
+        return isClaimed(level, pos.offset(distance, 0, distance)) || isClaimed(level, pos.offset(-distance, 0, distance))
+            || isClaimed(level, pos.offset(distance, 0, -distance)) || isClaimed(level, pos.offset(-distance, 0, -distance));
+    }
+
     private static boolean ask(ServerLevel level, BlockPos pos) {
         Vec3 at = Vec3.atCenterOf(pos);
         // Some claim mods only look at explosions that somebody or something caused
@@ -71,7 +79,9 @@ public final class Protection {
         Explosion explosion = new Explosion(level, source, null, null, at.x, at.y, at.z, 0, false,
             Explosion.BlockInteraction.DESTROY, ParticleTypes.EXPLOSION, ParticleTypes.EXPLOSION_EMITTER, SoundEvents.GENERIC_EXPLODE);
         List<Entity> nobody = new ArrayList<>();
-        explosion.getToBlow().add(pos.immutable());
+        // Three heights, because some mods only save certain blocks, such as graves, and that says nothing about the chunk
+        Set<BlockPos> asked = new HashSet<>(List.of(pos.immutable(), pos.atY(level.getMinBuildHeight()), pos.atY(level.getMaxBuildHeight() - 1)));
+        explosion.getToBlow().addAll(asked);
         EventHooks.onExplosionDetonate(level, explosion, nobody, 0);
         return explosion.getToBlow().isEmpty();
     }

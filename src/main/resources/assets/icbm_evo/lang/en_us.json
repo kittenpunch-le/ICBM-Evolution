@@ -539,6 +539,5 @@
   "jade.icbm_evo.target": "Target: %s",
   "jade.icbm_evo.launchers": "Connected launchers: %s",
   "jade.icbm_evo.range": "Range: %s blocks",
-  "jade.icbm_evo.channel": "Radio channel: %s",
   "config.jade.plugin_icbm_evo.machine": "ICBM machines"
 }

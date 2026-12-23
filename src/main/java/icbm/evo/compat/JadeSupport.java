@@ -8,7 +8,6 @@ import icbm.evo.machine.block.EmpTowerBlock;
 import icbm.evo.machine.block.MachineBlock;
 import icbm.evo.machine.launcher.LauncherNetwork;
 import icbm.evo.machine.launcher.ScreenStatus;
-import icbm.evo.radio.RadioDevice;
 import icbm.evo.reg.ICBMEntities;
 import icbm.evo.util.GpsData;
 import net.minecraft.ChatFormatting;
@@ -27,7 +26,7 @@ import snownee.jade.api.IWailaPlugin;
 import snownee.jade.api.WailaPlugin;
 import snownee.jade.api.config.IPluginConfig;
 
-/** Shows in Jade's tooltip what a machine is doing. Jade itself adds power and contents. Only loaded when Jade is there. */
+/** Shows in Jade's tooltip what a machine is doing. Not its radio channel, as whoever knows that can fire it. Jade itself adds power and contents. Only loaded when Jade is there. */
 @WailaPlugin
 public class JadeSupport implements IWailaPlugin {
     private static final ResourceLocation MACHINE = ICBMEvo.id("machine");
@@ -86,9 +85,6 @@ public class JadeSupport implements IWailaPlugin {
                 data.putInt("incoming", radar.getIncoming().size());
                 data.putInt("detected", radar.getDetected().size());
             }
-            if (machine instanceof RadioDevice device && !device.getRadio().isDisabled()) {
-                data.putString("channel", device.getRadio().getChannel());
-            }
             tag.put(MACHINE.toString(), data);
         }
     }
@@ -128,9 +124,6 @@ public class JadeSupport implements IWailaPlugin {
             }
             if (data.contains("range")) {
                 tooltip.add(Component.translatable("jade.icbm_evo.range", data.getInt("range")));
-            }
-            if (accessor.getPlayer().isShiftKeyDown() && data.contains("channel")) {
-                tooltip.add(Component.translatable("jade.icbm_evo.channel", data.getString("channel")));
             }
         }
     }

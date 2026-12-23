@@ -1,5 +1,6 @@
 package icbm.evo.blast;
 
+import icbm.evo.util.Protection;
 import icbm.evo.ICBMConfig;
 import icbm.evo.entity.FlyingBlockEntity;
 import icbm.evo.explosive.BlastContext;
@@ -46,7 +47,7 @@ public class BlastAntiGravity extends TickingBlast {
             liftNextBlock();
         }
         AABB sky = new AABB(x - radius, y - radius, z - radius, x + radius, y + Math.max(radius, 100), z + radius);
-        for (Entity entity : level.getEntities((Entity) null, sky, e -> !(e instanceof FlyingBlockEntity) && !isUntouchable(e))) {
+        for (Entity entity : level.getEntities((Entity) null, sky, e -> !(e instanceof FlyingBlockEntity) && !isUntouchable(e) && !Protection.isSheltered(e))) {
             if (entity.getDeltaMovement().y < 0.4) {
                 push(entity, new Vec3(0, 0.15, 0));
             }

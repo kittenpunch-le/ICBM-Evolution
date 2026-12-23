@@ -1,5 +1,6 @@
 package icbm.evo.blast;
 
+import icbm.evo.util.Protection;
 import icbm.evo.ICBMConfig;
 import icbm.evo.explosive.BlastContext;
 import icbm.evo.network.GasPayload;
@@ -90,7 +91,7 @@ public class BlastGas extends TickingBlast {
     }
 
     private boolean isExposed(LivingEntity entity) {
-        return entity.isAlive() && !isUntouchable(entity)
+        return entity.isAlive() && !isUntouchable(entity) && !Protection.isSheltered(entity)
             && (cloud.contains(entity.blockPosition().asLong()) || cloud.contains(BlockPos.containing(entity.getEyePosition()).asLong()));
     }
 

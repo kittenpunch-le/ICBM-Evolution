@@ -1,5 +1,7 @@
 package icbm.evo.blast;
 
+import net.minecraft.world.entity.item.PrimedTnt;
+import net.minecraft.world.entity.Entity;
 import icbm.evo.util.Protection;
 import icbm.evo.ICBMConfig;
 import icbm.evo.entity.FlyingBlockEntity;
@@ -33,7 +35,7 @@ public abstract class BlastBeam extends TickingBlast {
     protected void onStart(boolean resumed) {
         if (!resumed) {
             ICBMSounds.play(level, x, y, z, ICBMSounds.BEAM_CHARGING, 4, 0.8F);
-            level.explode(context.source(), x, y, z, 4, true, Level.ExplosionInteraction.TNT);
+            level.explode(context.source() == null ? beamSource() : context.source(), x, y, z, 4, true, Level.ExplosionInteraction.TNT);
         }
         beam = new LightBeamEntity(ICBMEntities.LIGHT_BEAM.get(), level);
         beam.setPos(pos);
@@ -43,6 +45,11 @@ public abstract class BlastBeam extends TickingBlast {
         if (!lifted) {
             scan = new BlockScan(blockPos, Math.max(5, radius / 10), this::canChange);
         }
+    }
+
+    /** Some claim mods ignore explosions without a source. */
+    private Entity beamSource() {
+        return new PrimedTnt(level, x, y, z, null);
     }
 
     private boolean canChange(BlockPos at) {

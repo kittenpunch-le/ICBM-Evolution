@@ -174,7 +174,8 @@ public class BlastTests {
         });
     }
 
-    @GameTest(template = "room", timeoutTicks = 4000)
+    /** Alone in its batch, so that the time it logs is its own. */
+    @GameTest(template = "room", timeoutTicks = 4000, batch = "nuclear")
     public static void nuclearLeavesFallout(GameTestHelper helper) {
         TestSite site = new TestSite(helper, 6).ground(70, 10, Blocks.STONE);
         long start = System.nanoTime();

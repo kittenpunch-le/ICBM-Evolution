@@ -12,6 +12,9 @@ import net.minecraft.world.phys.Vec3;
 
 /** Sets the surroundings alight and melts ice. */
 public class BlastFire extends Blast {
+    /** How far fire is kept from claims, as it goes on burning by itself. */
+    static final int SPREAD = 4;
+
     public BlastFire(BlastContext context, double size) {
         super(context, size);
     }
@@ -53,7 +56,7 @@ public class BlastFire extends Blast {
                 if (state.is(BlockTags.ICE)) {
                     level.setBlockAndUpdate(at, Blocks.WATER.defaultBlockState());
                 } else if (state.canBeReplaced() && state.getFluidState().isEmpty() && !state.is(BlockTags.FIRE)
-                    && BaseFireBlock.getState(level, at).canSurvive(level, at)) {
+                    && BaseFireBlock.getState(level, at).canSurvive(level, at) && !Protection.isNearClaim(level, at, SPREAD)) {
                     level.setBlockAndUpdate(at, BaseFireBlock.getState(level, at));
                 }
             }

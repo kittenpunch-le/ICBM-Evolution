@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** Turns the land into the nether. */
 public class BlastExothermic extends BlastBeam {
+    private static final int LAVA_SPREAD = 8;
     public BlastExothermic(BlastContext context) {
         super(context, ICBMConfig.EXOTHERMIC_SIZE.get(), 0xB34D00);
     }
@@ -32,7 +33,7 @@ public class BlastExothermic extends BlastBeam {
             tryFire(at);
         } else if (state.is(ICBMTags.BEAM_ROCK)) {
             if (random.nextFloat() > 0.9) {
-                set(at, Blocks.LAVA);
+                set(at, Protection.isNearClaim(level, at, LAVA_SPREAD) ? Blocks.MAGMA_BLOCK : Blocks.LAVA);
             } else if (random.nextBoolean()) {
                 setIfSolid(at.below(), Blocks.MAGMA_BLOCK);
             } else if (random.nextBoolean() || distance <= Math.max(1, radius * 0.1)) {
@@ -74,7 +75,7 @@ public class BlastExothermic extends BlastBeam {
 
     private void tryFire(BlockPos at) {
         BlockState state = level.getBlockState(at);
-        if (state.canBeReplaced() && state.getFluidState().isEmpty() && BaseFireBlock.getState(level, at).canSurvive(level, at) && Protection.canChange(level, at)) {
+        if (state.canBeReplaced() && state.getFluidState().isEmpty() && BaseFireBlock.getState(level, at).canSurvive(level, at) && Protection.canChange(level, at) && !Protection.isNearClaim(level, at, BlastFire.SPREAD)) {
             level.setBlockAndUpdate(at, BaseFireBlock.getState(level, at));
         }
     }
