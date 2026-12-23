@@ -185,6 +185,7 @@ tasks.withType(ProcessResources).configureEach {
             mod_license            : mod_license,
             mod_version            : mod_version,
             mod_authors            : mod_authors,
+            mod_credits            : mod_credits,
             mod_description        : mod_description
     ]
     inputs.properties replaceProperties
@@ -197,6 +198,8 @@ tasks.withType(ProcessResources).configureEach {
 // The game tests are for development only
 tasks.named('jar', Jar).configure {
     exclude 'icbm/evo/gametest/**', 'data/icbm_evo/structure/room.nbt'
+    // The licenses ask for the notices to come with every copy
+    from('LICENSE', 'ASSET_CREDITS.md')
 }
 
 // Example configuration to allow publishing using the maven-publish plugin

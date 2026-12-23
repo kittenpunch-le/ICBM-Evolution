@@ -2,7 +2,9 @@
 
 ICBM Evo brings intercontinental ballistic missiles to Minecraft 1.21.1, along with the explosives to put in them and the machines to launch them. It starts with slightly better TNT and ends with a black hole.
 
-It is a port of [ICBM-Classic](https://github.com/BuiltBrokenModding/ICBM-Classic), a mod for Minecraft 1.12.2, to NeoForge. It also fits into the modpack All the Mods 10.
+It is an unofficial continuation of [ICBM-Classic](https://github.com/BuiltBrokenModding/ICBM-Classic), a mod for Minecraft 1.12.2, on NeoForge. It also fits into the modpack All the Mods 10.
+
+> **Not an official release.** ICBM Evo is based on ICBM-Classic by Built Broken Modding, but it is not made or endorsed by them. Please report problems [here](https://github.com/kittenpunch-le/ICBM-Evolution/issues) and not to the original team. See the [credits](#credits).
 
 **AI Usage Disclaimer:** This port project makes use of AI assistance - mainly Qwen4 and Claude Opus 5.6. All features are directed and tested by a human!
 
@@ -100,7 +102,7 @@ This project is built on the work of the people who made ICBM and ICBM-Classic. 
 - Original downloads, for older versions of Minecraft: [Modrinth](https://modrinth.com/mod/icbm) and [CurseForge](https://www.curseforge.com/minecraft/mc-mods/icbm)
 - Assets: [ASSET_CREDITS.md](ASSET_CREDITS.md) is the original list of who made which file. Its paths are those of ICBM-Classic.
 
-### Team
+### Team of ICBM-Classic
 
 | Name        | Github                           | Role                                                     |
 |-------------|----------------------------------|----------------------------------------------------------|
@@ -109,7 +111,7 @@ This project is built on the work of the people who made ICBM and ICBM-Classic. 
 | GHXX        |                                  | BBM Staff, Supporting dev                                |
 | Dmod        |                                  | BBM Staff, DevOps                                        |
 
-### Contributors
+### Contributors to ICBM and ICBM-Classic
 
 See the git history of ICBM-Classic for the complete list. The following list is more specific contributions for visibility.
 

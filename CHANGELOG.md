@@ -2,6 +2,11 @@
 
 How ICBM Evo got from ICBM-Classic for Minecraft 1.12.2 to version 1.0.0 for Minecraft 1.21.1. The first part lists what is different. The second part lists the steps in the order they were done.
 
+## Unreleased
+
+- The mod list and the README now make clear that this is not a release of Built Broken Modding. They are named in the credits instead of as authors.
+- The license file has the copyright notice of ICBM-Classic. It and the asset credits come with the jar.
+
 ## 1.0.0 (2026-12-23)
 
 The first full version. It was called 7.0.0 while it was in development.
