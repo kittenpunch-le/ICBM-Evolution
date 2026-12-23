@@ -6,6 +6,10 @@
     "minecraft:end_gateway",
     "minecraft:nether_portal",
     "minecraft:moving_piston",
-    "minecraft:piston_head"
+    "minecraft:piston_head",
+    {
+      "id": "#c:relocation_not_supported",
+      "required": false
+    }
   ]
 }

@@ -7,12 +7,16 @@ import icbm.evo.item.HeldContents;
 import icbm.evo.missile.ClusterContents;
 import icbm.evo.reg.ICBMComponents;
 import icbm.evo.reg.ICBMItems;
+import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.ingredients.ITypedIngredient;
+import mezz.jei.api.recipe.advanced.ISimpleRecipeManagerPlugin;
+import mezz.jei.api.registration.IAdvancedRegistration;
+import mezz.jei.api.runtime.IJeiRuntime;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
 import mezz.jei.api.ingredients.subtypes.UidContext;
-import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -93,31 +97,93 @@ public class JeiSupport implements IModPlugin {
         }
     }
 
-    /** The recipes are special ones without a fixed result, so every item gets an example. */
+    /** Items that another mod has too can still be used, but there is no need to see them. */
     @Override
-    public void registerRecipes(IRecipeRegistration registration) {
-        if (!ICBMConfig.JEI_PAYLOADS.get()) {
+    public void onRuntimeAvailable(IJeiRuntime runtime) {
+        List<ItemStack> shown = runtime.getIngredientManager().getAllItemStacks().stream().filter(item -> ICBMItems.MATERIALS.stream().anyMatch(item::is) && Materials.isDuplicate(item.getItem())).toList();
+        if (!shown.isEmpty()) {
+            runtime.getIngredientManager().removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, shown);
+        }
+    }
+
+    @Override
+    public void registerAdvanced(IAdvancedRegistration registration) {
+        registration.addTypedRecipeManagerPlugin(RecipeTypes.CRAFTING, new PayloadRecipes());
+    }
+
+    /**
+     * The recipes are special ones without a fixed result, and nearly every item can go into them. In a big modpack that would be
+     * hundreds of thousands, so they are only made for the item somebody looks at.
+     */
+    private static class PayloadRecipes implements ISimpleRecipeManagerPlugin<RecipeHolder<CraftingRecipe>> {
+        private static ItemStack read(ITypedIngredient<?> ingredient) {
+            return ICBMConfig.JEI_PAYLOADS.get() ? ingredient.getItemStack().orElse(ItemStack.EMPTY).copyWithCount(1) : ItemStack.EMPTY;
+        }
+
+        private static boolean isFilled(ItemStack stack) {
+            return holders().stream().anyMatch(stack::is) && !HeldContents.get(stack).isEmpty();
+        }
+
+        @Override
+        public boolean isHandledInput(ITypedIngredient<?> input) {
+            return !read(input).isEmpty();
+        }
+
+        @Override
+        public boolean isHandledOutput(ITypedIngredient<?> output) {
+            ItemStack stack = read(output);
+            return isFilled(stack) || stack.is(ICBMItems.CLUSTER_MISSILE) && !ClusterContents.get(stack).isEmpty();
+        }
+
+        /** What the item can be put into, and what comes out if it is a full one. */
+        @Override
+        public List<RecipeHolder<CraftingRecipe>> getRecipesForInput(ITypedIngredient<?> input) {
+            List<RecipeHolder<CraftingRecipe>> recipes = new ArrayList<>();
+            ItemStack item = read(input);
+            for (Item type : holders()) {
+                addFill(recipes, type, item);
+            }
+            addCluster(recipes, item);
+            if (isFilled(item)) {
+                add(recipes, "empty", HeldContents.get(item).copyWithCount(1), exactly(item));
+            }
+            return recipes;
+        }
+
+        @Override
+        public List<RecipeHolder<CraftingRecipe>> getRecipesForOutput(ITypedIngredient<?> output) {
+            List<RecipeHolder<CraftingRecipe>> recipes = new ArrayList<>();
+            ItemStack item = read(output);
+            if (isFilled(item)) {
+                addFill(recipes, item.getItem(), HeldContents.get(item));
+            } else if (item.is(ICBMItems.CLUSTER_MISSILE) && !ClusterContents.get(item).isEmpty()) {
+                addCluster(recipes, ClusterContents.get(item).getFirst());
+            }
+            return recipes;
+        }
+
+        @Override
+        public List<RecipeHolder<CraftingRecipe>> getAllRecipes() {
+            return List.of();
+        }
+    }
+
+    private static void addFill(List<RecipeHolder<CraftingRecipe>> recipes, Item type, ItemStack item) {
+        ItemStack empty = new ItemStack(type);
+        if (item.is(type) || !FillHolderRecipe.accepts(empty, item)) {
             return;
         }
-        List<RecipeHolder<CraftingRecipe>> recipes = new ArrayList<>();
-        for (ItemStack item : registration.getIngredientManager().getAllItemStacks()) {
-            for (Item type : holders()) {
-                ItemStack empty = new ItemStack(type);
-                if (item.is(type) || !FillHolderRecipe.accepts(empty, item)) {
-                    continue;
-                }
-                ItemStack filled = empty.copy();
-                HeldContents.set(filled, item);
-                add(recipes, "fill", filled, Ingredient.of(empty), exactly(item));
-                add(recipes, "empty", item.copyWithCount(1), exactly(filled));
-            }
-            if (ClusterContents.isAllowed(item) && ClusterContents.fits(List.of(item))) {
-                ItemStack filled = ICBMItems.CLUSTER_MISSILE.toStack();
-                ClusterContents.set(filled, List.of(item.copyWithCount(1)));
-                add(recipes, "cluster", filled, Ingredient.of(ICBMItems.CLUSTER_MISSILE), exactly(item));
-            }
+        ItemStack filled = empty.copy();
+        HeldContents.set(filled, item);
+        add(recipes, "fill", filled, Ingredient.of(empty), exactly(item));
+    }
+
+    private static void addCluster(List<RecipeHolder<CraftingRecipe>> recipes, ItemStack item) {
+        if (ClusterContents.isAllowed(item) && ClusterContents.fits(List.of(item))) {
+            ItemStack filled = ICBMItems.CLUSTER_MISSILE.toStack();
+            ClusterContents.set(filled, List.of(item.copyWithCount(1)));
+            add(recipes, "cluster", filled, Ingredient.of(ICBMItems.CLUSTER_MISSILE), exactly(item));
         }
-        registration.addRecipes(RecipeTypes.CRAFTING, recipes);
     }
 
     private static Ingredient exactly(ItemStack stack) {
@@ -125,7 +191,7 @@ public class JeiSupport implements IModPlugin {
     }
 
     private static void add(List<RecipeHolder<CraftingRecipe>> recipes, String kind, ItemStack result, Ingredient... ingredients) {
-        recipes.add(new RecipeHolder<>(ICBMEvo.id("jei/" + kind + "/" + recipes.size()),
+        recipes.add(new RecipeHolder<>(ICBMEvo.id("jei/" + kind + "/" + Integer.toHexString(ItemStack.hashItemAndComponents(result))),
             new ShapelessRecipe("", CraftingBookCategory.MISC, result, NonNullList.of(Ingredient.EMPTY, ingredients))));
     }
 }

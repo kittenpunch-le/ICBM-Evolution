@@ -2,12 +2,14 @@ package icbm.evo;
 
 import com.mojang.logging.LogUtils;
 import icbm.evo.command.ICBMCommands;
+import icbm.evo.compat.ComputerSupport;
 import icbm.evo.crafting.ICBMRecipes;
 import icbm.evo.network.ICBMNetwork;
 import icbm.evo.reg.*;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.fml.config.ModConfig;
@@ -29,9 +31,15 @@ public class ICBMEvo {
         ICBMTabs.TABS.register(modBus);
         ICBMMenus.MENUS.register(modBus);
         ICBMRecipes.SERIALIZERS.register(modBus);
+        ICBMLoot.FUNCTIONS.register(modBus);
+        ICBMLoot.CONDITIONS.register(modBus);
         modBus.addListener(ICBMNetwork::register);
         modBus.addListener(ICBMDataMaps::register);
         modBus.addListener(ICBMBlockEntities::registerCapabilities);
+
+        if (ModList.get().isLoaded("computercraft")) {
+            ComputerSupport.register();
+        }
 
         NeoForge.EVENT_BUS.addListener(ICBMCommands::register);
 

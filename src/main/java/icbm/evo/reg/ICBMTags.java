@@ -9,6 +9,8 @@ import net.minecraft.world.level.block.Block;
 
 public final class ICBMTags {
     /** Blocks that blasts never throw as entities. */
+    /** Blocks nothing in the mod destroys, not even antimatter. */
+    public static final TagKey<Block> BLAST_PROOF = block("blast_proof");
     public static final TagKey<Block> NEVER_FLYING = block("never_flying_blocks");
     /** Blocks a missile smashes through without exploding. */
     public static final TagKey<Block> MISSILE_BREAKS = block("missiles_break");

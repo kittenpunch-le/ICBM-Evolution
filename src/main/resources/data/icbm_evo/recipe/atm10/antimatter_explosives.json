@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "allthemodium"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "allthetweaks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "vpv",
+    "pnp",
+    "vpv"
+  ],
+  "key": {
+    "v": {
+      "tag": "c:ingots/vibranium"
+    },
+    "p": {
+      "tag": "c:pellets/antimatter"
+    },
+    "n": {
+      "item": "icbm_evo:nuclear_explosives"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:antimatter_explosives",
+    "count": 1
+  }
+}

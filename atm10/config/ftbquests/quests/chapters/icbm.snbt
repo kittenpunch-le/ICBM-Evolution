@@ -1,0 +1,1410 @@
+{
+	autofocus_id: "125D69127F58FDE2"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "icbm"
+	group: "2B51AC12041E3F89"
+	icon: {
+		id: "icbm_evo:nuclear_missile"
+	}
+	id: "360B0252487F7191"
+	order_index: 11
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "icbm_evo:condensed_explosives"
+			}
+			id: "125D69127F58FDE2"
+			rewards: [
+				{
+					count: 16
+					id: "3528146941D8A7F3"
+					item: {
+						count: 1
+						id: "minecraft:gunpowder"
+					}
+					type: "item"
+				}
+				{
+					id: "5DEA3FD1C2892014"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "126D64DC9D197044"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [{
+				id: "77ED149CA5ACF720"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["125D69127F58FDE2"]
+			icon: {
+				id: "minecraft:shield"
+			}
+			id: "3E6D6D06B6994AD5"
+			rewards: [
+				{
+					id: "3E8A5E3398E9490B"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "57DB777DDACD88F8"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			tasks: [{
+				id: "50733988A123F8F2"
+				type: "checkmark"
+			}]
+			x: -2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3E6D6D06B6994AD5"]
+			id: "52044DC0E0657116"
+			optional: true
+			rewards: [
+				{
+					id: "3586C3E9F506CFD6"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "160A9E9A01473D45"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			tasks: [{
+				count: 8L
+				id: "1519E6155F3934D4"
+				item: { count: 1, id: "icbm_evo:concrete_reinforced" }
+				type: "item"
+			}]
+			x: -4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["125D69127F58FDE2"]
+			id: "10EC692F12DF01FB"
+			rewards: [
+				{
+					count: 4
+					id: "5BFBCC63B35B26D5"
+					item: {
+						count: 1
+						id: "minecraft:tnt"
+					}
+					type: "item"
+				}
+				{
+					id: "36DB9A4A1C4F8AF3"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "77C31F047E4B2714"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "36F9166E7A16E637"
+				item: { count: 1, id: "icbm_evo:condensed_explosives" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["10EC692F12DF01FB"]
+			id: "1E1FD849B211D014"
+			rewards: [
+				{
+					id: "595288773C25E9FD"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "7DD455CCD872DB4D"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			tasks: [{
+				id: "5140E8EF0A8D0EAB"
+				item: { count: 1, id: "icbm_evo:shrapnel_explosives" }
+				type: "item"
+			}]
+			x: -2.0d
+			y: -3.5d
+		}
+		{
+			dependencies: ["1E1FD849B211D014"]
+			id: "15718A23074713C1"
+			rewards: [
+				{
+					id: "392CD7AAE2826294"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "5F49C524BFEEFB5D"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			tasks: [{
+				id: "5C7115DB61D0FD5C"
+				item: { count: 1, id: "icbm_evo:incendiary_explosives" }
+				type: "item"
+			}]
+			x: -2.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["1E1FD849B211D014"]
+			id: "7BBBDDC89763E89A"
+			rewards: [
+				{
+					id: "33A171D01E372A79"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "31183BFC29353958"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			tasks: [{
+				id: "313C0BF6BF00234C"
+				item: { count: 1, id: "icbm_evo:debilitation_explosives" }
+				type: "item"
+			}]
+			x: -4.0d
+			y: -3.5d
+		}
+		{
+			dependencies: ["7BBBDDC89763E89A"]
+			id: "1C856AA42BEB799A"
+			rewards: [
+				{
+					id: "5613507BB8CA1E39"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "3D67B2994526875F"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			tasks: [{
+				id: "73665D6A869C3CED"
+				item: { count: 1, id: "icbm_evo:chemical_explosives" }
+				type: "item"
+			}]
+			x: -4.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["7BBBDDC89763E89A"]
+			id: "5EF74576B740E100"
+			optional: true
+			rewards: [
+				{
+					id: "1D37BB49B011B150"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "353DF8FFD022D285"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			tasks: [{
+				id: "78B9EF0FB50BF654"
+				item: { count: 1, id: "icbm_evo:antidote" }
+				type: "item"
+			}]
+			x: -6.0d
+			y: -3.5d
+		}
+		{
+			dependencies: ["10EC692F12DF01FB"]
+			icon: {
+				id: "icbm_evo:attractive_explosives"
+			}
+			id: "15771F90EDC071B5"
+			rewards: [
+				{
+					id: "52185ADEADD330EC"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "757EA6F11E49D5CC"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "7F91A6F81E045487"
+					item: { count: 1, id: "icbm_evo:repulsive_explosives" }
+					type: "item"
+				}
+				{
+					id: "15D12BC34359C563"
+					item: { count: 1, id: "icbm_evo:attractive_explosives" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -3.5d
+		}
+		{
+			dependencies: ["15771F90EDC071B5"]
+			id: "75B76D9D0C8FC4E8"
+			rewards: [
+				{
+					id: "72A1791BFE2C2969"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "538368424EDE995D"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			tasks: [{
+				id: "13166FDBE60A8B85"
+				item: { count: 1, id: "icbm_evo:smoke_explosives" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["15771F90EDC071B5"]
+			id: "5E2DAA197DC074BA"
+			optional: true
+			rewards: [
+				{
+					id: "7014CD7FB93B70C2"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "7AD08706C31FF1D6"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			tasks: [{
+				id: "31EAE5A854E91970"
+				item: { count: 1, id: "icbm_evo:anvil_explosives" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -3.5d
+		}
+		{
+			dependencies: ["10EC692F12DF01FB"]
+			id: "1DAD99F6E522C113"
+			rewards: [
+				{
+					id: "7F303A47A9E12C77"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "560ECD22D1A6D4A4"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			tasks: [{
+				id: "3C89558B246E1417"
+				item: { count: 1, id: "icbm_evo:breaching_explosives" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["15718A23074713C1"]
+			id: "73EA8DE3CC85D094"
+			rewards: [
+				{
+					id: "1E6F6AC93F989351"
+					type: "xp"
+					xp: 75
+				}
+				{
+					id: "7AD833B86A9A2265"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "3E05E02233D147E3"
+				item: { count: 1, id: "icbm_evo:fragmentation_explosives" }
+				type: "item"
+			}]
+			x: -2.0d
+			y: -7.0d
+		}
+		{
+			dependencies: ["1C856AA42BEB799A"]
+			id: "51BE735218F0DE81"
+			rewards: [
+				{
+					id: "79CDBE2E4F8701ED"
+					type: "xp"
+					xp: 75
+				}
+				{
+					id: "59238A19C615C013"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "1E3D5A6E9184FF34"
+				item: { count: 1, id: "icbm_evo:contagious_explosives" }
+				type: "item"
+			}]
+			x: -4.0d
+			y: -7.0d
+		}
+		{
+			dependencies: ["15771F90EDC071B5"]
+			id: "7626EAC08321E03E"
+			rewards: [
+				{
+					id: "1DBC0A2AB45A61D6"
+					type: "xp"
+					xp: 75
+				}
+				{
+					id: "1BBFB13996417BCA"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "3A59AF14E4E7F2B6"
+				item: { count: 1, id: "icbm_evo:sonic_explosives" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -7.0d
+		}
+		{
+			dependencies: [
+				"15718A23074713C1"
+				"1C856AA42BEB799A"
+				"15771F90EDC071B5"
+			]
+			id: "551300EAA7154D79"
+			rewards: [
+				{
+					id: "7B722ED63ED5CDB7"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "71996DF813151298"
+					table_id: 4196188979167302596L
+					type: "random"
+				}
+			]
+			shape: "square"
+			size: 1.5d
+			tasks: [{
+				id: "33D44DD3D64084EE"
+				item: { count: 1, id: "icbm_evo:thermobaric_explosives" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -7.0d
+		}
+		{
+			dependencies: ["15718A23074713C1"]
+			id: "33C43BE55F5D0F19"
+			rewards: [
+				{
+					id: "5D90D9E64582D51A"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "37A470C4217C928A"
+					table_id: 4196188979167302596L
+					type: "random"
+				}
+			]
+			shape: "octagon"
+			tasks: [{
+				id: "7BF296A88010C7D7"
+				item: { count: 1, id: "icbm_evo:exothermic_explosives" }
+				type: "item"
+			}]
+			x: -4.0d
+			y: -9.0d
+		}
+		{
+			dependencies: ["15771F90EDC071B5"]
+			id: "53DD0E019BD5AAD5"
+			rewards: [
+				{
+					id: "11B5949700BDBDB7"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "7BE257E9253FEFA1"
+					table_id: 4196188979167302596L
+					type: "random"
+				}
+			]
+			shape: "octagon"
+			tasks: [{
+				id: "5431FACE8A190945"
+				item: { count: 1, id: "icbm_evo:endothermic_explosives" }
+				type: "item"
+			}]
+			x: -2.0d
+			y: -9.0d
+		}
+		{
+			dependencies: ["1E1FD849B211D014"]
+			id: "197BB216013E00AC"
+			rewards: [
+				{
+					id: "1F99FDDF3133D263"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "5436A140E004D0CF"
+					table_id: 4196188979167302596L
+					type: "random"
+				}
+			]
+			shape: "octagon"
+			tasks: [{
+				id: "18E7DE387A6634F7"
+				item: { count: 1, id: "icbm_evo:antigravitational_explosives" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -9.0d
+		}
+		{
+			dependencies: ["15771F90EDC071B5"]
+			id: "16A4E7DF79165A28"
+			rewards: [
+				{
+					id: "1703DBEDF5BD55B5"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "7A3B782AEF4DBC25"
+					table_id: 4196188979167302596L
+					type: "random"
+				}
+			]
+			shape: "octagon"
+			tasks: [{
+				id: "52AB147B60CDAEAD"
+				item: { count: 1, id: "icbm_evo:ender_explosives" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -9.0d
+		}
+		{
+			dependencies: ["15771F90EDC071B5"]
+			id: "13D7724433C6B0E4"
+			rewards: [
+				{
+					id: "7CE9F064DD37B883"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "3141BDCCC6A9A575"
+					table_id: 4196188979167302596L
+					type: "random"
+				}
+			]
+			shape: "octagon"
+			tasks: [{
+				id: "3CE6E2A29A73CE0B"
+				item: { count: 1, id: "icbm_evo:emp_explosives" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -7.0d
+		}
+		{
+			dependencies: ["551300EAA7154D79"]
+			icon: {
+				id: "icbm_evo:nuclear_explosives"
+			}
+			id: "174A97F3FFF9DBFF"
+			rewards: [
+				{
+					id: "17F3C5DCC2C7BD4B"
+					type: "xp"
+					xp: 250
+				}
+				{
+					id: "73D162254BE7A4B6"
+					table_id: 5564196992594175882L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					count: 4L
+					id: "1552AF3F7F8A0D4A"
+					item: { count: 1, id: "mekanism:pellet_plutonium" }
+					type: "item"
+				}
+				{
+					id: "76C8F04D8C5F8873"
+					item: { count: 1, id: "icbm_evo:nuclear_explosives" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -11.0d
+		}
+		{
+			dependencies: ["174A97F3FFF9DBFF"]
+			icon: {
+				id: "icbm_evo:antimatter_explosives"
+			}
+			id: "7A28EAF3317979EA"
+			rewards: [
+				{
+					id: "702913CA2F8D5220"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "5598ECCBF35B0E8F"
+					table_id: 7025454341029952768L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					count: 4L
+					id: "5E8AC9645C8EE6F6"
+					item: { count: 1, id: "mekanism:pellet_antimatter" }
+					type: "item"
+				}
+				{
+					id: "182EFA703EBCD36A"
+					item: { count: 1, id: "icbm_evo:antimatter_explosives" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -13.5d
+		}
+		{
+			dependencies: ["7A28EAF3317979EA"]
+			icon: {
+				id: "icbm_evo:redmatter_explosives"
+			}
+			id: "3796B59790222785"
+			rewards: [
+				{
+					id: "155B4DE4B5120FAF"
+					type: "xp"
+					xp: 1000
+				}
+				{
+					id: "351A2A82CAE2E62C"
+					table_id: 5196609362437981520L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 2.5d
+			tasks: [
+				{
+					count: 4L
+					id: "3D9191173A3F1F6F"
+					item: { count: 1, id: "allthemodium:unobtainium_vibranium_alloy_ingot" }
+					type: "item"
+				}
+				{
+					id: "74143AE1688116CF"
+					item: { count: 1, id: "icbm_evo:redmatter_explosives" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -16.0d
+		}
+		{
+			dependencies: ["125D69127F58FDE2"]
+			id: "759C1950956234A1"
+			rewards: [
+				{
+					id: "5A6A3AC1F4E5FF8F"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "3EBEA0B061262F75"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			tasks: [{
+				icon: {
+					id: "icbm_evo:condensed_grenade"
+				}
+				id: "3E33416278E50C8E"
+				item: { components: { "ftbfiltersystem:filter": "or(item(icbm_evo:condensed_grenade)item(icbm_evo:shrapnel_grenade)item(icbm_evo:incendiary_grenade)item(icbm_evo:debilitation_grenade)item(icbm_evo:chemical_grenade)item(icbm_evo:anvil_grenade)item(icbm_evo:repulsive_grenade)item(icbm_evo:attractive_grenade)item(icbm_evo:colors_grenade)item(icbm_evo:smoke_grenade))" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+				type: "item"
+			}]
+			x: -2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["759C1950956234A1"]
+			id: "793367B3CBBAD018"
+			optional: true
+			rewards: [
+				{
+					id: "5253B46E474CD81D"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "1D7B37E325F961DD"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			tasks: [{
+				id: "3577750C77E90D28"
+				item: { count: 1, id: "icbm_evo:condensed_minecart" }
+				type: "item"
+			}]
+			x: -4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["759C1950956234A1"]
+			id: "3D300BC5131E0533"
+			rewards: [
+				{
+					id: "74BF82B446108C35"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "569911D887579E28"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			tasks: [{
+				id: "18D56ACA47DB6870"
+				item: { count: 1, id: "icbm_evo:defuser" }
+				type: "item"
+			}]
+			x: -2.0d
+			y: 3.5d
+		}
+		{
+			dependencies: ["125D69127F58FDE2"]
+			id: "712881060BCEC827"
+			rewards: [
+				{
+					id: "10AAC35CF2D7FE91"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "15768F5987499AE2"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			tasks: [{
+				id: "303946DB8A34E20D"
+				item: { count: 1, id: "icbm_evo:battery" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["125D69127F58FDE2"]
+			icon: {
+				id: "alltheores:steel_ingot"
+			}
+			id: "5C8208676D32C3E5"
+			rewards: [
+				{
+					count: 8
+					id: "742F307F8B73D828"
+					item: {
+						count: 1
+						id: "alltheores:steel_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "78F38EEEFED15CB6"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "73E7DD63CBA2C6B0"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "square"
+			tasks: [
+				{
+					count: 8L
+					icon: {
+						id: "alltheores:steel_ingot"
+					}
+					id: "7E7F602BB8E96473"
+					item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:item_tag(c:ingots/steel)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+					type: "item"
+				}
+				{
+					count: 3L
+					icon: {
+						id: "alltheores:steel_plate"
+					}
+					id: "128808F4455DFAE8"
+					item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:item_tag(c:plates/steel)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+					type: "item"
+				}
+				{
+					count: 2L
+					icon: {
+						id: "mekanism:basic_control_circuit"
+					}
+					id: "5F5B82029B6A0540"
+					item: { components: { "ftbfiltersystem:filter": "ftbfiltersystem:item_tag(c:circuits/basic)" }, count: 1, id: "ftbfiltersystem:smart_filter" }
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5C8208676D32C3E5"]
+			id: "5134005330DC8E40"
+			rewards: [
+				{
+					id: "50F591925094B95C"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "1E377FBCEDF3320D"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "16192F633D9B8FD4"
+				item: { count: 1, id: "icbm_evo:missile_module" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5134005330DC8E40"
+				"10EC692F12DF01FB"
+			]
+			id: "772F256C1492FCEA"
+			rewards: [
+				{
+					id: "33ED22C5DB4496E6"
+					type: "xp"
+					xp: 75
+				}
+				{
+					id: "3534FD2A9DB6F7BC"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "1F192A3A98396803"
+				item: { count: 1, id: "icbm_evo:condensed_missile" }
+				type: "item"
+			}]
+			x: 6.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5C8208676D32C3E5"]
+			id: "138940B6E21AD323"
+			rewards: [
+				{
+					id: "30440833E31B7946"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "78A38D5A39D411E6"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			tasks: [{
+				id: "39E536C21FDE136D"
+				item: { count: 1, id: "icbm_evo:radar_gun" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"772F256C1492FCEA"
+				"138940B6E21AD323"
+			]
+			id: "3DDE95E96EA30183"
+			rewards: [
+				{
+					id: "71AB5A304FCD356D"
+					type: "xp"
+					xp: 75
+				}
+				{
+					id: "70767BC354262ED5"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			tasks: [{
+				id: "3DB572228C620F64"
+				item: { count: 1, id: "icbm_evo:rocket_launcher" }
+				type: "item"
+			}]
+			x: 6.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3DDE95E96EA30183"]
+			id: "1DABE75990308AFB"
+			rewards: [
+				{
+					id: "3419AF2C6DF7509A"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "7FC81CB611667C06"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			tasks: [{
+				id: "5B67610929C31850"
+				item: { count: 1, id: "icbm_evo:ballistic_launcher" }
+				type: "item"
+			}]
+			x: 6.5d
+			y: 3.5d
+		}
+		{
+			dependencies: ["772F256C1492FCEA"]
+			id: "598E5D8A02307AE9"
+			rewards: [
+				{
+					id: "599AEE63DA35164F"
+					type: "xp"
+					xp: 75
+				}
+				{
+					id: "50A7EFC28EDFBC89"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "square"
+			size: 1.25d
+			tasks: [{
+				id: "5E1B3517AD190931"
+				item: { count: 1, id: "icbm_evo:launcher_base" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["598E5D8A02307AE9"]
+			id: "35827FD9E81BFFA1"
+			rewards: [
+				{
+					id: "5C07F25AF99A6161"
+					type: "xp"
+					xp: 75
+				}
+				{
+					id: "3F533E2FDC9AA929"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "square"
+			size: 1.25d
+			tasks: [{
+				id: "7F7C6294724B70FE"
+				item: { count: 1, id: "icbm_evo:launcher_screen" }
+				type: "item"
+			}]
+			x: 11.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["35827FD9E81BFFA1"]
+			icon: {
+				id: "icbm_evo:launcher_connector"
+			}
+			id: "3BAAE2CB0F0610B9"
+			optional: true
+			rewards: [
+				{
+					id: "1A56D862B7BF28C4"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "3909CBA632B14535"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 4L
+					id: "1D90923CFD561384"
+					item: { count: 1, id: "icbm_evo:launcher_frame" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "7F2C009ACF6ECA51"
+					item: { count: 1, id: "icbm_evo:launcher_connector" }
+					type: "item"
+				}
+			]
+			x: 11.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["35827FD9E81BFFA1"]
+			id: "3D1C58BE883B9119"
+			rewards: [
+				{
+					id: "301CB4B60F02729C"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "73A93EBBE4984A5B"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "706A06F4428977AF"
+				item: { count: 1, id: "mekanism:basic_energy_cube" }
+				type: "item"
+			}]
+			x: 13.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3D1C58BE883B9119"]
+			icon: {
+				id: "icbm_evo:condensed_missile"
+			}
+			id: "563EC3AEAE27C4A2"
+			rewards: [
+				{
+					id: "1BF19974C0753AA8"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "3270E82932EDAAF9"
+					table_id: 4196188979167302596L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.75d
+			tasks: [{
+				id: "5670F0A74C09CA9A"
+				type: "checkmark"
+			}]
+			x: 15.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3D1C58BE883B9119"]
+			id: "7042FD8AE8421E60"
+			rewards: [
+				{
+					id: "5A60D78A3E850EF0"
+					type: "xp"
+					xp: 75
+				}
+				{
+					id: "7A602FECB08276C5"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "1A8AD64F28C4B024"
+				item: { count: 1, id: "icbm_evo:cruise_launcher" }
+				type: "item"
+			}]
+			x: 13.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["35827FD9E81BFFA1"]
+			id: "77E86F4A1D914ED9"
+			rewards: [
+				{
+					id: "32F57C3751C1D30B"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "7EDB70066A347191"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			tasks: [{
+				id: "1B55D2A3203C87B3"
+				item: { count: 1, id: "icbm_evo:remote_detonator" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"77E86F4A1D914ED9"
+				"138940B6E21AD323"
+			]
+			id: "3FB7241BD1C52E0C"
+			rewards: [
+				{
+					id: "7D380E34D6749860"
+					type: "xp"
+					xp: 75
+				}
+				{
+					id: "5BEB14EB3D136FFE"
+					table_id: 4196188979167302596L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			tasks: [{
+				id: "14CBE6CE69A7BFC3"
+				item: { count: 1, id: "icbm_evo:laser_detonator" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 3.5d
+		}
+		{
+			dependencies: ["563EC3AEAE27C4A2"]
+			id: "18FAB6D38364B58C"
+			rewards: [
+				{
+					id: "130E91F70F347B16"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "55091376C7616BFA"
+					table_id: 4196188979167302596L
+					type: "random"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "57B433BB75249FF2"
+				item: { count: 1, id: "icbm_evo:radar_station" }
+				type: "item"
+			}]
+			x: 17.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["18FAB6D38364B58C"]
+			id: "56B10205F69814FA"
+			rewards: [
+				{
+					id: "728135B9BEF0F765"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "705395B5B391F88A"
+					table_id: 4196188979167302596L
+					type: "random"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "3CA1C0EFE27B4864"
+				item: { count: 1, id: "icbm_evo:surface_to_air_missile" }
+				type: "item"
+			}]
+			x: 17.0d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"563EC3AEAE27C4A2"
+				"13D7724433C6B0E4"
+			]
+			id: "705190A746CAF02B"
+			rewards: [
+				{
+					id: "7458569EF5E0608B"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "7C23DB04130B55A8"
+					table_id: 4196188979167302596L
+					type: "random"
+				}
+			]
+			shape: "square"
+			tasks: [{
+				id: "5ED6DB9815111C0F"
+				item: { count: 1, id: "icbm_evo:emp_tower" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["705190A746CAF02B"]
+			id: "1C959AD35A821DE6"
+			rewards: [
+				{
+					id: "52AB74AEA7AD4D1B"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "77A9AFA4F877DBB1"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			tasks: [{
+				id: "176734AAF287705E"
+				item: { count: 1, id: "icbm_evo:emp_tower_extender" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: 3.5d
+		}
+		{
+			dependencies: ["7042FD8AE8421E60"]
+			id: "3CCDFE0813381BAC"
+			optional: true
+			rewards: [
+				{
+					id: "59DA3BD6FF28EFA2"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "31915D72BC7FE8C6"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			tasks: [{
+				id: "55FF7474DEA4BA05"
+				item: { count: 1, id: "computercraft:computer_advanced" }
+				type: "item"
+			}]
+			x: 13.0d
+			y: 3.5d
+		}
+		{
+			dependencies: ["772F256C1492FCEA"]
+			id: "551B91C6DA51CEA5"
+			rewards: [
+				{
+					id: "19EF2FE582B5CF38"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "15BB0D3BA14256F6"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			tasks: [{
+				id: "5BC0F6D551A8E59A"
+				item: { count: 1, id: "icbm_evo:held_item_missile" }
+				type: "item"
+			}]
+			x: 6.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["772F256C1492FCEA"]
+			icon: {
+				id: "icbm_evo:condensed_bomblet"
+			}
+			id: "1E447B37F1CA25FD"
+			rewards: [
+				{
+					id: "5FF535C1566527D9"
+					type: "xp"
+					xp: 75
+				}
+				{
+					id: "5406845FB4196383"
+					table_id: 4196188979167302596L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "11922857BD4D2485"
+					item: { count: 1, id: "icbm_evo:cluster_missile" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "7E1C5BD9DE58575C"
+					item: { count: 1, id: "icbm_evo:condensed_bomblet" }
+					type: "item"
+				}
+			]
+			x: 8.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["1E447B37F1CA25FD"]
+			icon: {
+				id: "icbm_evo:balloon"
+			}
+			id: "19CAC0F9F788D0A4"
+			rewards: [
+				{
+					id: "3F7AC56E6CEA9C35"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "1A8D3721BC3C9CF1"
+					table_id: 487623848494439020L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "308372743E63FF7F"
+					item: { count: 1, id: "icbm_evo:parachute" }
+					type: "item"
+				}
+				{
+					id: "3B784B109E3A0C42"
+					item: { count: 1, id: "icbm_evo:balloon" }
+					type: "item"
+				}
+			]
+			x: 8.5d
+			y: -3.5d
+		}
+	]
+}

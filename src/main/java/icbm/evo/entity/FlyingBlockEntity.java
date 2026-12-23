@@ -1,5 +1,7 @@
 package icbm.evo.entity;
 
+import net.neoforged.neoforge.capabilities.Capabilities;
+import icbm.evo.util.Protection;
 import icbm.evo.ICBMConfig;
 import icbm.evo.reg.ICBMEntities;
 import icbm.evo.reg.ICBMTags;
@@ -63,12 +65,16 @@ public class FlyingBlockEntity extends ICBMProjectile implements IEntityWithComp
     @Nullable
     public static FlyingBlockEntity launch(ServerLevel level, BlockPos pos, @Nullable Consumer<FlyingBlockEntity> setup) {
         BlockState state = level.getBlockState(pos);
-        if (!canLaunch(level, pos, state)) {
+        if (!canLaunch(level, pos, state) || !Protection.canChange(level, pos)) {
             return null;
         }
         FlyingBlockEntity entity = new FlyingBlockEntity(ICBMEntities.FLYING_BLOCK.get(), level);
         entity.state = state;
         BlockEntity tile = level.getBlockEntity(pos);
+        if (tile != null && !(tile instanceof Clearable) && level.getCapability(Capabilities.ItemHandler.BLOCK, pos, state, tile, null) != null) {
+            // It cannot be emptied, so its contents would both fly off and spill
+            return null;
+        }
         if (tile != null) {
             entity.blockEntityData = tile.saveWithFullMetadata(level.registryAccess());
             // The contents travel with the entity, so nothing may spill here
@@ -181,7 +187,7 @@ public class FlyingBlockEntity extends ICBMProjectile implements IEntityWithComp
 
     private boolean tryPlace(ServerLevel level, BlockHitResult hit) {
         BlockPos at = level.getBlockState(hit.getBlockPos()).canBeReplaced() ? hit.getBlockPos() : hit.getBlockPos().relative(hit.getDirection());
-        if (!level.isInWorldBounds(at) || !level.getBlockState(at).canBeReplaced() || !mayInteract(level, at)) {
+        if (!level.isInWorldBounds(at) || !level.getBlockState(at).canBeReplaced() || !mayInteract(level, at) || !Protection.canChange(level, at)) {
             return false;
         }
         ItemStack stack = new ItemStack(state.getBlock());

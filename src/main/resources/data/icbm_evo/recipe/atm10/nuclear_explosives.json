@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "allthemodium"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "allthetweaks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "tpt",
+    "pcp",
+    "tpt"
+  ],
+  "key": {
+    "t": {
+      "item": "icbm_evo:thermobaric_explosives"
+    },
+    "p": {
+      "tag": "c:pellets/plutonium"
+    },
+    "c": {
+      "tag": "c:circuits/ultimate"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:nuclear_explosives",
+    "count": 1
+  }
+}

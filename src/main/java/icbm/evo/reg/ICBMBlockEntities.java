@@ -55,6 +55,9 @@ public final class ICBMBlockEntities {
             event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, type.get(), (machine, side) -> ICBMConfig.REQUIRES_POWER.get() ? ((MachineBlockEntity) machine).getEnergy() : null);
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type.get(), (machine, side) -> ((MachineBlockEntity) machine).getInventory());
         }
+        // Extenders pass power and items on to the tower they stand on
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, EMP_TOWER_EXTENDER.get(), (part, side) -> ICBMConfig.REQUIRES_POWER.get() ? part : null);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, EMP_TOWER_EXTENDER.get(), (part, side) -> part);
         for (var type : List.of(LAUNCHER_PART, LAUNCHER_SCREEN)) {
             event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, type.get(), (part, side) -> new LauncherNetwork.Energy(((LauncherNetwork.Part) part).getLink()));
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type.get(), (part, side) -> new LauncherNetwork.Items(((LauncherNetwork.Part) part).getLink()));

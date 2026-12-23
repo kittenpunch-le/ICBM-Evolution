@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "icbm_evo:no_other_source",
+      "tag": "c:circuits/elite"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [

@@ -12,6 +12,8 @@ public class MachineEnergy implements IEnergyStorage {
     private final IntSupplier capacity;
     private final Runnable onChange;
     private int stored;
+    private long received;
+    private int input;
 
     public MachineEnergy(IntSupplier capacity, Runnable onChange) {
         this.capacity = capacity;
@@ -69,9 +71,20 @@ public class MachineEnergy implements IEnergyStorage {
     public int receiveEnergy(int max, boolean simulate) {
         int added = canReceive() ? Math.clamp(getMaxEnergyStored() - (long) stored, 0, Math.max(0, max)) : 0;
         if (!simulate && added > 0) {
+            received += added;
             set(stored + added);
         }
         return added;
+    }
+
+    /** Power that came in per tick, on average over the last interval. */
+    public int getInput() {
+        return input;
+    }
+
+    void measureInput(int interval) {
+        input = (int) Math.min(Integer.MAX_VALUE, (received + interval - 1) / interval);
+        received = 0;
     }
 
     @Override

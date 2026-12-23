@@ -97,6 +97,11 @@ public final class LauncherNetwork {
         return level.isLoaded(pos) && level.getBlockEntity(pos) instanceof BlockEntity tile && tile instanceof Part && !tile.isRemoved() ? tile : null;
     }
 
+    /** Power that comes in per tick, all launchers together. */
+    public int getInput() {
+        return machines.stream().mapToInt(MachineBlockEntity::getInput).sum();
+    }
+
     public List<Launcher> getLaunchers() {
         return launchers;
     }

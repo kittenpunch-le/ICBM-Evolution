@@ -1,0 +1,105 @@
+{
+	chapter.360B0252487F7191.title: "&cICBM"
+	quest.10EC692F12DF01FB.quest_desc: ["TNT with redstone packed around it, and a bit stronger. It is the base for nearly everything else here.\\n\\nLight it with Flint and Steel or a redstone signal, then you have five seconds."]
+	quest.10EC692F12DF01FB.title: "&cCondensed Explosives"
+	quest.125D69127F58FDE2.quest_desc: ["&cICBM&r is about explosives, missiles and the machines that launch them. It starts with slightly better TNT and ends with a hole where a mountain used to be.\\n\\nNearly every explosive comes as a block, a minecart and a missile. The simple ones can be thrown as grenades too.\\n\\nTest things far away from home. You were told!"]
+	quest.125D69127F58FDE2.title: "&c&lICBM&r: Things That Go Boom"
+	quest.138940B6E21AD323.quest_desc: ["Right-click to save the position you look at, up to 200 blocks away. Sneak and right-click to clear it.\\n\\nUse it on a Launcher Screen or Cruise Launcher to hand the target over. That beats typing coordinates."]
+	quest.138940B6E21AD323.title: "&eLaser Range Finder"
+	quest.13D7724433C6B0E4.quest_desc: ["No crater at all. It empties the power of machines and items within 50 blocks, even of items that are stored or carried.\\n\\nIt also knocks missiles out of the sky and charges creepers. You win some, you lose some."]
+	quest.13D7724433C6B0E4.title: "&9EMP Explosives"
+	quest.15718A23074713C1.quest_desc: ["Sulfur and a bucket of lava. Sets everything around on fire."]
+	quest.15718A23074713C1.title: "&6Incendiary"
+	quest.15771F90EDC071B5.quest_desc: ["Two Condensed Explosives on top of each other push everything away. Two side by side pull everything in.\\n\\nBoth do little damage, but they are needed for a lot of the bigger ones."]
+	quest.15771F90EDC071B5.title: "&bRepulsive&r and &dAttractive"
+	quest.16A4E7DF79165A28.quest_desc: ["Sucks in players, mobs and items and drops them somewhere else. Save a place with the &eLaser Range Finder&r and craft the two together to choose where. The Range Finder isn't used up."]
+	quest.16A4E7DF79165A28.title: "&5Ender"
+	quest.174A97F3FFF9DBFF.quest_desc: ["Now it gets serious. You need &aPlutonium Pellets&r and an &5Ultimate Control Circuit&r from Mekanism, so build a fission reactor first.\\n\\nThe blast reaches 50 blocks. The land around stays &aradioactive&r and hurts everyone who walks over it."]
+	quest.174A97F3FFF9DBFF.title: "&a&lNuclear"
+	quest.18FAB6D38364B58C.quest_desc: ["Shows missiles up to 500 blocks away. It turns red if one is coming for you, and can give a redstone signal for it.\\n\\nIt is hungry: &c1,000 FE per tick&r. Give it a good cable."]
+	quest.18FAB6D38364B58C.title: "&aRadar Station"
+	quest.197BB216013E00AC.quest_desc: ["The ground and everybody on it floats away. What goes up comes down again two minutes later."]
+	quest.197BB216013E00AC.title: "&dAnti-Gravitational"
+	quest.19CAC0F9F788D0A4.quest_desc: ["Craft a &fParachute&r or &fBalloon&r together with a block, an item or a spawn egg, and it sinks to the ground gently. They fit into a Cluster Missile.\\n\\nAir drops for friends, or creepers for everyone else."]
+	quest.19CAC0F9F788D0A4.title: "&fSpecial Delivery"
+	quest.1C856AA42BEB799A.quest_desc: ["Poison gas. It gets worse the longer you stay in it.\\n\\n&2Poison Powder&r is made from a spider eye and rotten flesh."]
+	quest.1C856AA42BEB799A.title: "&2Chemical"
+	quest.1C959AD35A821DE6.quest_desc: ["Stack them on the tower. Each one adds 20 blocks to the largest range, which is 150 without any.\\n\\nYou can connect your cables to them as well."]
+	quest.1C959AD35A821DE6.title: "&9Tower Extender"
+	quest.1DABE75990308AFB.quest_desc: ["Add a Launcher Screen to the Rocket Launcher and missiles fly in an arc to the block you look at. It has to be at least 20 blocks away."]
+	quest.1DABE75990308AFB.title: "&6Ballistic Launcher"
+	quest.1DAD99F6E522C113.quest_desc: ["A charge for walls. It drills several blocks deep into whatever you place it on, and it has &cno fuse&r. Better set it off from a distance."]
+	quest.1DAD99F6E522C113.title: "&eBreaching"
+	quest.1E1FD849B211D014.quest_desc: ["Wrap it in arrows and it throws 30 sharp pieces in all directions. The hole is small, the mess is not."]
+	quest.1E1FD849B211D014.title: "&7Shrapnel"
+	quest.1E447B37F1CA25FD.quest_desc: ["Opens above the target and drops what is inside. Craft it together with bomblets, grenades or other items to fill it.\\n\\n&3Droplets&r are the empty shells: combine one with Condensed Explosives for a bomblet. How much fits depends on how big the things are."]
+	quest.1E447B37F1CA25FD.title: "&3Cluster Missile"
+	quest.33C43BE55F5D0F19.quest_desc: ["Turns 30 blocks in every direction into something like the Nether, with fire, lava and all. It also turns night into day."]
+	quest.33C43BE55F5D0F19.title: "&6Exothermic"
+	quest.35827FD9E81BFFA1.quest_desc: ["The controls. Put it next to the pad, open it and enter a target, or use the &eLaser Range Finder&r on it. If something is missing, the screen tells you what.\\n\\nOne screen fires every pad it is connected to. Redstone presses the button too.\\n\\nMissiles land a few blocks off, and more so over a long distance or with many pads."]
+	quest.35827FD9E81BFFA1.title: "&cLauncher Screen"
+	quest.3796B59790222785.quest_desc: ["A black hole. It needs an &5Unobtainium-Vibranium Alloy&r and more antimatter.\\n\\nIt eats the world around it, pulls in everything that isn't nailed down, and it does &cnot&r stop until there is nothing left in reach. An &dantimatter&r blast is the way to get rid of it.\\n\\nReally, not near your base."]
+	quest.3796B59790222785.title: "&4&lRed Matter"
+	quest.3BAAE2CB0F0610B9.quest_desc: ["All launcher parts that touch each other are one launcher. &7Frames&r and &7Connectors&r link pads and screens that are apart, and they pass on power and missiles.\\n\\nSo one cable and one pipe are enough for a whole battery of pads."]
+	quest.3BAAE2CB0F0610B9.title: "&7Frames and Connectors"
+	quest.3CCDFE0813381BAC.quest_desc: ["Machines next to a &eComputerCraft&r computer, or connected with a Wired Modem, are peripherals:\\n\\n&aicbm_launcher_screen&r and &aicbm_cruise_launcher&r have &7setTarget(x, y, z)&r, &7getStatus()&r and &7launch()&r.\\n\\n&aicbm_radar&r has &7getMissiles()&r.\\n\\n&aicbm_emp_tower&r has &7setRange(blocks)&r, &7isReady()&r and &7fire()&r.\\n\\nWhat could go wrong?"]
+	quest.3CCDFE0813381BAC.title: "&eComputers in Control"
+	quest.3D1C58BE883B9119.quest_desc: ["Each launch takes 1,200 FE. Any cable of the pack that carries FE will do, and so will a charged battery in the slot.\\n\\nUsing a Mekanism &bEnergy Cube&r directly? Only its &efront&r gives power by default, so turn the front to the machine or change its sides with a Configurator.\\n\\nHover over the power bar in the machine to see how much comes in."]
+	quest.3D1C58BE883B9119.title: "&bPower It"
+	quest.3D300BC5131E0533.quest_desc: ["Hit something that is about to blow up, and you get it back as an item. Works with lit explosives, grenades, minecarts and plain TNT.\\n\\nYou have five seconds for most of them."]
+	quest.3D300BC5131E0533.title: "&aDefuse Kit"
+	quest.3DDE95E96EA30183.quest_desc: ["Fires the first missile in your inventory in a straight line. Hold right-click and let go.\\n\\nSneak while you fire and you will &nride&r the missile. We can't recommend it. We can't stop you either."]
+	quest.3DDE95E96EA30183.title: "&6Rocket Launcher"
+	quest.3E6D6D06B6994AD5.quest_desc: ["Yes, if it is &aclaimed&r. Blasts, EMPs, red matter and missiles leave the blocks in claimed chunks alone. That goes for your own claims as well, so nothing happens if you blow up a mountain inside of your claim.\\n\\nThis is on by default. The server can turn it off with &eprotect_claims&r in the ICBM config.\\n\\nPlayers and monsters are not sheltered by a claim. Keep your distance anyway."]
+	quest.3E6D6D06B6994AD5.title: "&aIs My Base Safe?"
+	quest.3FB7241BD1C52E0C.quest_desc: ["Look at something within 200 blocks and click. Every launcher on its frequency aims there and fires.\\n\\nPoint. Click. Wait. Run."]
+	quest.3FB7241BD1C52E0C.title: "&eLaser Designator"
+	quest.5134005330DC8E40.quest_desc: ["The rocket without anything in it. Craft it together with an explosive block to get a missile."]
+	quest.5134005330DC8E40.title: "&cMissile Module"
+	quest.51BE735218F0DE81.quest_desc: ["The plague in a box. Animals and people in the cloud catch it."]
+	quest.51BE735218F0DE81.title: "&2Contagious"
+	quest.52044DC0E0657116.quest_desc: ["Something that takes a hit. Mix &7Concrete&r from sand, gravel and water, press it with obsidian to &7Compact Concrete&r, and add iron for the &7Reinforced&r one. Each step resists ten times as much as the one before.\\n\\n&bReinforced Glass&r is there if you want to watch."]
+	quest.52044DC0E0657116.title: "&7Reinforced Concrete"
+	quest.53DD0E019BD5AAD5.quest_desc: ["The opposite: everything around freezes, and day turns into night."]
+	quest.53DD0E019BD5AAD5.title: "&bEndothermic"
+	quest.551300EAA7154D79.quest_desc: ["The biggest bang without radiation. It reaches up to 30 blocks in every direction, so count your steps before you light it."]
+	quest.551300EAA7154D79.title: "&cThermobaric"
+	quest.551B91C6DA51CEA5.quest_desc: ["Carries one item and uses it on whatever it hits. Swords work. So do buckets. Craft the missile together with the item.\\n\\nThe order matters: missile first uses the item like a left-click, item first like a right-click."]
+	quest.551B91C6DA51CEA5.title: "&3Item Holder Missile"
+	quest.563EC3AEAE27C4A2.quest_desc: ["Missile loaded, target set, power on, nothing above the pad. Press the button!\\n\\nThe missile also hurts whoever stands around it on impact, and yes, you can sit down on the pad and fly along."]
+	quest.563EC3AEAE27C4A2.title: "&c&l3... 2... 1..."
+	quest.56B10205F69814FA.quest_desc: ["Hunts down other missiles. Load it into a launcher whose screen has the same &efrequency&r as your radar, and it fires by itself when something comes in.\\n\\nIt also goes after flying mobs near it."]
+	quest.56B10205F69814FA.title: "&aSurface to Air Missile"
+	quest.598E5D8A02307AE9.quest_desc: ["Right-click it with a missile to load it, sneak with an empty hand to take the missile out again. It fires as far as 10,000 blocks, but nothing closer than 10.\\n\\nMissiles go up first, so leave the sky above it open."]
+	quest.598E5D8A02307AE9.title: "&cLauncher Pad"
+	quest.5C8208676D32C3E5.quest_desc: ["The machines are made from the same materials as the rest of the pack. Any &7Steel&r and &7Steel Plates&r will do, and the circuits are Mekanism's &aControl Circuits&r.\\n\\nYou also need some &6Copper Wire&r."]
+	quest.5C8208676D32C3E5.title: "&7Steel and Circuits"
+	quest.5E2DAA197DC074BA.quest_desc: ["Throws 25 anvils. No further questions."]
+	quest.5E2DAA197DC074BA.title: "&7Anvils!"
+	quest.5EF74576B740E100.quest_desc: ["Take one if you breathed in something you shouldn't have. It removes &nevery&r effect, the good ones too."]
+	quest.5EF74576B740E100.title: "&aAntidote"
+	quest.7042FD8AE8421E60.quest_desc: ["Turns towards the target and fires a missile straight at it. There has to be a free line between the two, and the target must be at least 20 blocks away."]
+	quest.7042FD8AE8421E60.title: "&6Cruise Launcher"
+	quest.705190A746CAF02B.quest_desc: ["An EMP you can use again and again. The larger the range, the more power it takes to fire. It can be set off by hand, redstone or radio.\\n\\nOn the frequency of a radar it also fires at missiles that come within range.\\n\\nMind your own machines outside of a claim!"]
+	quest.705190A746CAF02B.title: "&9EMP Tower"
+	quest.712881060BCEC827.quest_desc: ["Stores 100,000 FE. Every ICBM machine that needs power has a slot for one, which is handy for a launcher far away from your power.\\n\\nCharge it like any other item, for example in an Energy Cube."]
+	quest.712881060BCEC827.title: "&bBattery"
+	quest.73EA8DE3CC85D094.quest_desc: ["Like Shrapnel, but every piece explodes again."]
+	quest.73EA8DE3CC85D094.title: "&6Fragmentation"
+	quest.759C1950956234A1.quest_desc: ["Tie a string to a simple explosive and you can throw it. Hold the button longer to throw further, up to three seconds.\\n\\nDispensers throw them as well."]
+	quest.759C1950956234A1.title: "&eGrenades"
+	quest.75B76D9D0C8FC4E8.quest_desc: ["Makes a column of smoke and harms nobody. Perfect to find out where your missiles really land. You get 16 at a time."]
+	quest.75B76D9D0C8FC4E8.title: "&8Smoke Marking"
+	quest.7626EAC08321E03E.quest_desc: ["Noise that tears blocks out of the ground and throws them around."]
+	quest.7626EAC08321E03E.title: "&bSonic"
+	quest.772F256C1492FCEA.quest_desc: ["A &cMissile Module&r with &cCondensed Explosives&r on the right. Every other explosive works the same way.\\n\\nNow you need something to fire it. The Rocket Launcher is the quick way, a Launcher Pad the proper one."]
+	quest.772F256C1492FCEA.title: "&cYour First Missile"
+	quest.77E86F4A1D914ED9.quest_desc: ["Use it on a launcher or tower to copy its &efrequency&r. After that a right-click fires every machine on that frequency, no matter how far away you are in the same dimension."]
+	quest.77E86F4A1D914ED9.title: "&eRemote Detonator"
+	quest.793367B3CBBAD018.quest_desc: ["Put any explosive on top of a minecart. Good for deliveries, and there is one for every explosive, even for &4Red Matter&r."]
+	quest.793367B3CBBAD018.title: "&eExplosive Minecarts"
+	quest.7A28EAF3317979EA.quest_desc: ["&6Vibranium&r and &dAntimatter Pellets&r around a nuclear charge. You need the SPS from Mekanism for the pellets.\\n\\nWhat is left is a perfectly round hole, 55 blocks in every direction. &cEven bedrock is gone.&r The fuse gives you 15 seconds."]
+	quest.7A28EAF3317979EA.title: "&d&lAntimatter"
+	quest.7BBBDDC89763E89A.quest_desc: ["A cloud that confuses and weakens everyone in it, without doing real damage."]
+	quest.7BBBDDC89763E89A.title: "&2Debilitation"
+}

@@ -531,5 +531,14 @@
   "icbm_evo.configuration.tier_2_health": "Tier 2 health",
   "icbm_evo.configuration.tier_3_health": "Tier 3 health",
   "icbm_evo.configuration.tier_4_health": "Tier 4 health",
-  "icbm_evo.configuration.title": "ICBM Evolution"
+  "icbm_evo.configuration.title": "ICBM Evolution",
+  "gui.icbm_evo.energy.input": "§bReceiving:§r %s FE/t",
+  "icbm_evo.configuration.protect_claims": "Protect claims",
+  "jade.icbm_evo.missiles": "Missiles in sight: %s, incoming: %s",
+  "jade.icbm_evo.input": "Receiving %s FE/t",
+  "jade.icbm_evo.target": "Target: %s",
+  "jade.icbm_evo.launchers": "Connected launchers: %s",
+  "jade.icbm_evo.range": "Range: %s blocks",
+  "jade.icbm_evo.channel": "Radio channel: %s",
+  "config.jade.plugin_icbm_evo.machine": "ICBM machines"
 }

@@ -1,5 +1,6 @@
 package icbm.evo.blast;
 
+import icbm.evo.util.Protection;
 import icbm.evo.ICBMConfig;
 import icbm.evo.explosive.BlastContext;
 import icbm.evo.reg.ICBMTags;
@@ -52,6 +53,9 @@ public class BlastExothermic extends BlastBeam {
     }
 
     private void set(BlockPos at, Block block) {
+        if (!Protection.canChange(level, at)) {
+            return;
+        }
         level.setBlock(at, block.defaultBlockState(), Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
     }
 
@@ -70,7 +74,7 @@ public class BlastExothermic extends BlastBeam {
 
     private void tryFire(BlockPos at) {
         BlockState state = level.getBlockState(at);
-        if (state.canBeReplaced() && state.getFluidState().isEmpty() && BaseFireBlock.getState(level, at).canSurvive(level, at)) {
+        if (state.canBeReplaced() && state.getFluidState().isEmpty() && BaseFireBlock.getState(level, at).canSurvive(level, at) && Protection.canChange(level, at)) {
             level.setBlockAndUpdate(at, BaseFireBlock.getState(level, at));
         }
     }

@@ -1,5 +1,6 @@
 package icbm.evo.blast;
 
+import icbm.evo.util.Protection;
 import icbm.evo.ICBMConfig;
 import icbm.evo.entity.RedmatterEntity;
 import icbm.evo.explosive.BlastContext;
@@ -69,7 +70,8 @@ public class BlastAntimatter extends TickingBlast {
 
     private void erase(BlockPos at) {
         BlockState state = level.getBlockState(at);
-        if (state.isAir() || !state.liquid() && state.getDestroySpeed(level, at) < 0 && !ICBMConfig.ANTIMATTER_BREAKS_UNBREAKABLE.get()) {
+        if (state.isAir() || !state.liquid() && state.getDestroySpeed(level, at) < 0 && !ICBMConfig.ANTIMATTER_BREAKS_UNBREAKABLE.get()
+            || !Protection.canChange(level, at)) {
             return;
         }
         int flags = ICBMConfig.BLOCK_UPDATES.get() ? Block.UPDATE_ALL : Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;

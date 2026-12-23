@@ -1,5 +1,6 @@
 package icbm.evo.blast;
 
+import icbm.evo.util.Protection;
 import icbm.evo.ICBMConfig;
 import icbm.evo.explosive.BlastContext;
 import icbm.evo.network.BlastEffectPayload;
@@ -73,7 +74,9 @@ public class BlastNuclear extends TickingBlast {
                         break;
                     }
                     for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, area(ICBMConfig.NUCLEAR_MUTATION.get() * context.scale()))) {
-                        mutate(entity);
+                        if (!Protection.isSheltered(entity)) {
+                            mutate(entity);
+                        }
                     }
                     startFallout();
                 }
@@ -113,7 +116,7 @@ public class BlastNuclear extends TickingBlast {
 
     private void irradiate(BlockPos at) {
         ICBMDataMaps.Swap swap = ICBMDataMaps.get(ICBMDataMaps.RADIATION, level.getBlockState(at));
-        if (swap != null) {
+        if (swap != null && Protection.canChange(level, at)) {
             level.setBlock(at, swap.block(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS);
         }
     }

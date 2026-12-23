@@ -51,6 +51,11 @@ public final class ICBMItems {
         simple("ingot_steel"), simple("ingot_copper"), simple("clump_steel"), simple("plate_steel"), simple("plate_iron"),
         simple("circuit_basic"), simple("circuit_advanced"), simple("circuit_elite"), simple("wire_copper"), simple("wire_gold"));
 
+    /** One of the materials by its name. */
+    public static Item get(String material) {
+        return MATERIALS.stream().filter(item -> item.getId().getPath().equals(material)).findFirst().orElseThrow().get();
+    }
+
     // ---- blocks
     public static final List<DeferredItem<BlockItem>> MACHINES = List.of(
         block(ICBMBlocks.LAUNCHER_BASE), block(ICBMBlocks.LAUNCHER_SCREEN), block(ICBMBlocks.LAUNCHER_FRAME), block(ICBMBlocks.LAUNCHER_CONNECTOR),

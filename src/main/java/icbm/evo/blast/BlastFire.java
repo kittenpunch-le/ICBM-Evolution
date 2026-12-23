@@ -1,5 +1,6 @@
 package icbm.evo.blast;
 
+import icbm.evo.util.Protection;
 import icbm.evo.explosive.BlastContext;
 import icbm.evo.reg.ICBMSounds;
 import net.minecraft.core.BlockPos;
@@ -48,7 +49,7 @@ public class BlastFire extends Blast {
             if (!state.isAir()) {
                 energy -= (resistance(at, state) + 0.3F) * step;
             }
-            if (energy > 0 && radius - random.nextFloat() * distance > distance * 0.55) {
+            if (energy > 0 && radius - random.nextFloat() * distance > distance * 0.55 && Protection.canChange(level, at)) {
                 if (state.is(BlockTags.ICE)) {
                     level.setBlockAndUpdate(at, Blocks.WATER.defaultBlockState());
                 } else if (state.canBeReplaced() && state.getFluidState().isEmpty() && !state.is(BlockTags.FIRE)

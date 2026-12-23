@@ -1,5 +1,6 @@
 package icbm.evo.entity;
 
+import icbm.evo.util.Protection;
 import icbm.evo.ICBMConfig;
 import icbm.evo.explosive.BlastContext;
 import icbm.evo.explosive.Explosive;
@@ -175,7 +176,7 @@ public class RedmatterEntity extends Entity {
 
     private boolean consume(ServerLevel level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
-        if (Vec3.atCenterOf(pos).distanceTo(position()) >= digRadius + 1 || state.isAir()) {
+        if (Vec3.atCenterOf(pos).distanceTo(position()) >= digRadius + 1 || state.isAir() || !Protection.canChange(level, pos)) {
             return false;
         }
         if (state.liquid() ? state.getFluidState().isSource() && !state.getFluidState().is(FluidTags.WATER) && !state.getFluidState().is(FluidTags.LAVA)
@@ -195,7 +196,7 @@ public class RedmatterEntity extends Entity {
         if (water) {
             for (Direction side : Direction.values()) {
                 BlockPos next = pos.relative(side);
-                if (level.getBlockState(next).is(Blocks.WATER)) {
+                if (level.getBlockState(next).is(Blocks.WATER) && Protection.canChange(level, next)) {
                     level.setBlockAndUpdate(next, Blocks.ICE.defaultBlockState());
                 }
             }
@@ -211,7 +212,7 @@ public class RedmatterEntity extends Entity {
 
     private void pullEntities(ServerLevel level) {
         double range = getPullRange();
-        for (Entity entity : level.getEntities(this, getBoundingBox().inflate(range), e -> !e.isSpectator() && !(e instanceof Player p && p.getAbilities().invulnerable))) {
+        for (Entity entity : level.getEntities(this, getBoundingBox().inflate(range), e -> !e.isSpectator() && !(e instanceof Player p && p.getAbilities().invulnerable) && !Protection.isSheltered(e))) {
             if (isRemoved()) {
                 return;
             }

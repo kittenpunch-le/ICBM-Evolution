@@ -1,5 +1,6 @@
 package icbm.evo.entity;
 
+import icbm.evo.util.Protection;
 import icbm.evo.util.VecCodecs;
 import icbm.evo.compat.MekanismPortals;
 import icbm.evo.reg.ICBMDamage;
@@ -205,7 +206,7 @@ public abstract class ICBMProjectile extends Projectile {
     private void hitBlock(BlockHitResult hit) {
         BlockPos at = hit.getBlockPos();
         BlockState state = level().getBlockState(at);
-        if (state.is(ICBMTags.MISSILE_BREAKS) && state.canEntityDestroy(level(), at, this) && mayInteract(level(), at)) {
+        if (state.is(ICBMTags.MISSILE_BREAKS) && state.canEntityDestroy(level(), at, this) && mayInteract(level(), at) && Protection.canChange(level(), at)) {
             level().destroyBlock(at, true, this);
             return;
         }

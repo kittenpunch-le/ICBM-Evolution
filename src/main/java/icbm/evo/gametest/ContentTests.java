@@ -11,6 +11,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.nbt.CompoundTag;
 import io.netty.buffer.Unpooled;
 import icbm.evo.missile.MissileItem;
+import icbm.evo.compat.Materials;
 import icbm.evo.entity.MissileEntity;
 import net.minecraft.commands.CommandSourceStack;
 import com.google.gson.JsonElement;
@@ -175,6 +176,8 @@ public class ContentTests {
         // Never had one: bomblets other than condensed, sulfur, copper ingots, iron plates and radioactive blocks
         Set<String> uncraftable = Set.of("sulfur_dust", "ingot_copper", "plate_iron", "radioactive_dirt", "radioactive_stone");
         ICBMItems.ITEMS.getEntries().stream().filter(i -> !i.getId().getPath().endsWith("_bomblet") && !uncraftable.contains(i.getId().getPath()))
+            // Other mods make those
+            .filter(i -> !Materials.isDuplicate(i.get()))
             .filter(i -> results.stream().noneMatch(r -> r.is(i.get()))).forEach(i -> problems.add("recipe for " + i.getId()));
         report(helper, problems);
     }

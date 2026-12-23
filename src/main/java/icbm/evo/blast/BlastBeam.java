@@ -1,5 +1,6 @@
 package icbm.evo.blast;
 
+import icbm.evo.util.Protection;
 import icbm.evo.ICBMConfig;
 import icbm.evo.entity.FlyingBlockEntity;
 import icbm.evo.entity.LightBeamEntity;
@@ -49,7 +50,7 @@ public abstract class BlastBeam extends TickingBlast {
             return false;
         }
         BlockState state = level.getBlockState(at);
-        return !state.isAir() && (state.liquid() || state.getDestroySpeed(level, at) >= 0);
+        return !state.isAir() && (state.liquid() || state.getDestroySpeed(level, at) >= 0) && Protection.canChange(level, at);
     }
 
     @Override

@@ -94,6 +94,15 @@ public class RadarStationBlockEntity extends MachineBlockEntity implements Radio
         return redstone;
     }
 
+    public List<MissileEntity> getDetected() {
+        return detected;
+    }
+
+    /** Missiles that are a threat. */
+    public List<MissileEntity> getIncoming() {
+        return incoming;
+    }
+
     public List<Dot> getDots() {
         return dots;
     }

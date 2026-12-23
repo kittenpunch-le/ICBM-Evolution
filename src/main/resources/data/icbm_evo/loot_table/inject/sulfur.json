@@ -22,6 +22,9 @@
                 "min": 1,
                 "max": 9
               }
+            },
+            {
+              "function": "icbm_evo:pack_material"
             }
           ]
         }

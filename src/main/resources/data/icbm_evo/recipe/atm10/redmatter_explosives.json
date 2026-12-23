@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "allthemodium"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "allthetweaks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "upu",
+    "pap",
+    "upu"
+  ],
+  "key": {
+    "u": {
+      "item": "allthemodium:unobtainium_vibranium_alloy_ingot"
+    },
+    "p": {
+      "tag": "c:pellets/antimatter"
+    },
+    "a": {
+      "item": "icbm_evo:antimatter_explosives"
+    }
+  },
+  "result": {
+    "id": "icbm_evo:redmatter_explosives",
+    "count": 1
+  }
+}

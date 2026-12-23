@@ -32,7 +32,7 @@ import javax.annotation.Nullable;
 
 /** Shared parts of the machines: saving, power, slots and keeping open screens up to date. */
 public abstract class MachineBlockEntity extends BlockEntity implements MenuProvider, EmpReceiver {
-    private static final int STATUS_INTERVAL = 3;
+    private static final int STATUS_INTERVAL = 3, INPUT_INTERVAL = 20;
 
     protected int ticks;
     private boolean sendUpdate;
@@ -54,6 +54,11 @@ public abstract class MachineBlockEntity extends BlockEntity implements MenuProv
     /** Slots left of the battery and where the player inventory starts. */
     public abstract MachineMenu.Layout getLayout();
 
+    /** Power that comes in per tick. */
+    public int getInput() {
+        return getEnergy() instanceof MachineEnergy energy ? energy.getInput() : 0;
+    }
+
     public int getTickCost() {
         return 0;
     }
@@ -74,6 +79,9 @@ public abstract class MachineBlockEntity extends BlockEntity implements MenuProv
         ItemStack battery = getInventory().getStackInSlot(getBatterySlot());
         if (!battery.isEmpty()) {
             MachineEnergy.discharge(battery, getEnergy());
+        }
+        if (ticks % INPUT_INTERVAL == 0 && getEnergy() instanceof MachineEnergy energy) {
+            energy.measureInput(INPUT_INTERVAL);
         }
         if (ticks % STATUS_INTERVAL == 0) {
             MachineStatusPayload payload = null;
@@ -173,6 +181,7 @@ public abstract class MachineBlockEntity extends BlockEntity implements MenuProv
         CompoundTag tag = new CompoundTag();
         tag.putInt("status_energy", getEnergy().getEnergyStored());
         tag.putInt("status_capacity", getEnergy().getMaxEnergyStored());
+        tag.putInt("status_input", getInput());
         if (this instanceof RadioDevice device) {
             tag.put("radio", device.getRadio().save());
         }
@@ -182,13 +191,18 @@ public abstract class MachineBlockEntity extends BlockEntity implements MenuProv
     public void loadStatus(CompoundTag tag, HolderLookup.Provider registries) {
         shownEnergy = tag.getInt("status_energy");
         shownCapacity = tag.getInt("status_capacity");
+        shownInput = tag.getInt("status_input");
         if (this instanceof RadioDevice device) {
             device.getRadio().load(tag.getCompound("radio"));
         }
     }
 
     // What the server last said, for the screen
-    private int shownEnergy, shownCapacity;
+    private int shownEnergy, shownCapacity, shownInput;
+
+    public int getShownInput() {
+        return shownInput;
+    }
 
     public int getShownEnergy() {
         return shownEnergy;

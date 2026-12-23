@@ -1,5 +1,6 @@
 package icbm.evo.reg;
 
+import icbm.evo.compat.Materials;
 import icbm.evo.ICBMEvo;
 import icbm.evo.explosive.Explosive;
 import net.minecraft.core.registries.Registries;
@@ -36,7 +37,7 @@ public final class ICBMTabs {
             output.accept(ICBMItems.BATTERY);
             output.accept(ICBMItems.BATTERY.get().charged());
             ICBMItems.BUILDING.forEach(output::accept);
-            ICBMItems.MATERIALS.forEach(output::accept);
+            ICBMItems.MATERIALS.stream().filter(material -> !Materials.isDuplicate(material)).forEach(output::accept);
         }).build());
 
     private static void addSpecialMissiles(CreativeModeTab.Output output) {

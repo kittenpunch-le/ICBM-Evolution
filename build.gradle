@@ -30,6 +30,16 @@ repositories {
         url = 'https://maven.blamejared.com/'
         content { includeGroup 'mezz.jei' }
     }
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+    maven {
+        name = 'FTB'
+        url = 'https://maven.ftb.dev/releases'
+        content { includeGroup 'dev.ftb.mods' }
+    }
 }
 
 base {
@@ -113,6 +123,27 @@ dependencies {
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     // For the dev runs, and not published as a dependency
     localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+
+    // Also optional: the versions from the modpack All the Mods 10
+    compileOnly "maven.modrinth:nvQzSEkH:${jade_version}"
+    compileOnly "maven.modrinth:gu7yAYhd:${computercraft_version}"
+
+    // To test together with the mods of All the Mods 10 that matter here: gradlew runGameTestServer -Pwith_atm10
+    if (project.hasProperty('with_atm10')) {
+        localRuntime "maven.modrinth:nvQzSEkH:${jade_version}"
+        localRuntime "maven.modrinth:gu7yAYhd:${computercraft_version}"
+        localRuntime "mekanism:Mekanism:${minecraft_version}-${mekanism_version}"
+        localRuntime "maven.modrinth:KZO4S4DO:1prWLuga" // Powah 6.2.10
+        localRuntime "maven.modrinth:9s6osm5g:hKRoaPL6" // Cloth Config
+        localRuntime "maven.modrinth:Ck4E7v7R:QeYKsstN" // GuideME
+        localRuntime "maven.modrinth:tIm2nV03:uNRARSH2" // Immersive Engineering
+        localRuntime "maven.modrinth:sdaSaQEz:e8iYxxI3" // Almost Unified
+        localRuntime "maven.modrinth:EltpO5cN:ptToQiRD" // Lootr
+        localRuntime "maven.modrinth:lhGA9TYQ:xGfBrBzj" // Architectury
+        localRuntime("dev.ftb.mods:ftb-library-neoforge:2101.1.41") { transitive = false }
+        localRuntime("dev.ftb.mods:ftb-teams-neoforge:2101.1.12") { transitive = false }
+        localRuntime("dev.ftb.mods:ftb-chunks-neoforge:2101.1.25") { transitive = false }
+    }
 
     // Only to test missiles in Mekanism's teleporters: gradlew runGameTestServer -Pwith_mekanism
     if (project.hasProperty('with_mekanism')) {

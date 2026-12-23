@@ -65,6 +65,11 @@ public class LauncherScreenBlockEntity extends MachineBlockEntity implements Lau
     }
 
     @Override
+    public int getInput() {
+        return link.get().getInput();
+    }
+
+    @Override
     public int getBatterySlot() {
         return 0;
     }

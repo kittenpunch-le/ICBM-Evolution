@@ -1,5 +1,6 @@
 package icbm.evo.blast;
 
+import icbm.evo.util.Protection;
 import icbm.evo.ICBMConfig;
 import icbm.evo.explosive.BlastContext;
 import icbm.evo.network.BlastEffectPayload;
@@ -63,7 +64,9 @@ public class BlastEmp extends Blast {
                     BlockPos at = tile.getBlockPos();
                     if (at.getX() >= min.getX() && at.getX() <= max.getX() && at.getY() >= min.getY() && at.getY() <= max.getY()
                         && at.getZ() >= min.getZ() && at.getZ() <= max.getZ()) {
-                        hitTile(tile, at);
+                        if (!Protection.isClaimed(level, at)) {
+                            hitTile(tile, at);
+                        }
                     }
                 }
             }
@@ -76,7 +79,7 @@ public class BlastEmp extends Blast {
                 }
                 BlockState state = level.getBlockState(at);
                 ICBMDataMaps.Swap swap = state.isAir() ? null : ICBMDataMaps.get(ICBMDataMaps.EMP, state);
-                if (swap != null && random.nextFloat() <= swap.chance()) {
+                if (swap != null && random.nextFloat() <= swap.chance() && Protection.canChange(level, at)) {
                     level.setBlockAndUpdate(at.immutable(), swap.block());
                 }
             }

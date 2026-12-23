@@ -1,5 +1,6 @@
 package icbm.evo.entity;
 
+import icbm.evo.util.Protection;
 import icbm.evo.ICBMConfig;
 import icbm.evo.ICBMEvo;
 import icbm.evo.item.HeldContents;
@@ -76,7 +77,7 @@ public class HeldItemMissileEntity extends MissileEntity {
 
     private void use(Vec3 at, Action primary, Action secondary) {
         ItemStack held = getHeldItem();
-        if (!(level() instanceof ServerLevel level) || held.isEmpty() || held.is(ICBMTags.HELD_ITEM_BANNED)) {
+        if (!(level() instanceof ServerLevel level) || held.isEmpty() || held.is(ICBMTags.HELD_ITEM_BANNED) || Protection.isClaimed(level, BlockPos.containing(at)) || Protection.isClaimed(level, blockPosition())) {
             return;
         }
         FakePlayer player = FakePlayerFactory.getMinecraft(level);

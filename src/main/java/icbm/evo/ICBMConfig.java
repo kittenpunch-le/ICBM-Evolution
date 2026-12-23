@@ -14,7 +14,7 @@ public final class ICBMConfig {
     private static final ModConfigSpec.Builder B = new ModConfigSpec.Builder();
 
     // ---- general
-    public static final BooleanValue REQUIRES_POWER;
+    public static final BooleanValue REQUIRES_POWER, PROTECT_CLAIMS;
     public static final IntValue BLAST_MS_PER_TICK;
     public static final DoubleValue PROTECTION_CHEMICAL, PROTECTION_VIRAL, PROTECTION_RADIATION, PROTECTION_DEBILITATION;
     public static final BooleanValue PROTECTION_REQUIRES_HELMET;
@@ -72,6 +72,7 @@ public final class ICBMConfig {
     static {
         B.push("general");
         REQUIRES_POWER = flag("requires_power", true, "Machines need Forge Energy to work");
+        PROTECT_CLAIMS = flag("protect_claims", true, "Blasts, red matter, EMPs and missiles leave land alone that another mod protects from explosions, such as claims of FTB Chunks and colonies of MineColonies");
         BLAST_MS_PER_TICK = B.comment("Server time, in milliseconds per tick, that large blasts may use. Lower keeps the server smoother, higher finishes blasts sooner.")
             .defineInRange("blast_ms_per_tick", 25, 1, 1000);
         B.push("protective_armor");
@@ -255,7 +256,7 @@ public final class ICBMConfig {
         LAUNCH_SMOKE = c.comment("Launch pads fill with smoke before launch").define("missile_launch_smoke", true);
         COLORED_BEAMS = c.comment("Red matter shines in random colours").define("redmatter_colored_beams", true);
         REDMATTER_RENDER_SCALE = c.comment("Size of the red matter sphere compared to its blast size").defineInRange("redmatter_render_scale", 0.05, 0.001, 1);
-        JEI_PAYLOADS = c.comment("Show how to fill and empty missiles, parachutes and balloons in JEI, for every item. Needs a reload").define("jei_payload_recipes", true);
+        JEI_PAYLOADS = c.comment("Show how to fill and empty missiles, parachutes and balloons in JEI, for every item").define("jei_payload_recipes", true);
         CLIENT_SPEC = c.build();
     }
 

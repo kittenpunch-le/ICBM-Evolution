@@ -1,5 +1,6 @@
 package icbm.evo.blast;
 
+import icbm.evo.util.Protection;
 import icbm.evo.explosive.BlastContext;
 import icbm.evo.explosive.Explosive;
 import net.minecraft.core.BlockPos;
@@ -84,7 +85,7 @@ public abstract class Blast {
     }
 
     protected void damageEntity(Entity entity, double range, double power) {
-        if (entity.ignoreExplosion(explosion)) {
+        if (entity.ignoreExplosion(explosion) || Protection.isSheltered(entity)) {
             return;
         }
         double distance = Math.sqrt(entity.distanceToSqr(pos)) / range;
@@ -126,7 +127,7 @@ public abstract class Blast {
     /** Removes a block with no drops, but still sets off explosives. */
     protected void clearBlock(BlockPos pos, int flags) {
         BlockState state = level.getBlockState(pos);
-        if (state.isAir() || state.getDestroySpeed(level, pos) < 0) {
+        if (state.isAir() || state.getDestroySpeed(level, pos) < 0 || !Protection.canChange(level, pos)) {
             return;
         }
         if (isExplosiveBlock(state)) {

@@ -1,5 +1,7 @@
 package icbm.evo.blast;
 
+import icbm.evo.ICBMConfig;
+import icbm.evo.util.Protection;
 import com.mojang.datafixers.util.Pair;
 import icbm.evo.explosive.BlastContext;
 import net.minecraft.core.BlockPos;
@@ -51,9 +53,14 @@ public class BlastTNT extends Blast {
         level.playSound(null, x, y, z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 4, randomPitch());
 
         List<Entity> entities = entitiesWithin(Math.max(radius * 2, PUSH_RANGE + 1));
+        affected.removeIf(at -> !Protection.canChange(level, at));
         explosion.getToBlow().addAll(affected);
         // Lets protection mods take blocks and entities out of the blast
         EventHooks.onExplosionDetonate(level, explosion, entities, radius * 2);
+        if (!ICBMConfig.PROTECT_CLAIMS.get()) {
+            explosion.getToBlow().clear();
+            explosion.getToBlow().addAll(affected);
+        }
         for (Entity entity : entities) {
             if (push == Push.NONE) {
                 damageEntity(entity, radius, damage);

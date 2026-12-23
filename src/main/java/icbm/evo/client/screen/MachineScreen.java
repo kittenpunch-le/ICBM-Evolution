@@ -206,7 +206,8 @@ public abstract class MachineScreen<T extends MachineBlockEntity> extends Abstra
     private Component describeEnergy() {
         int tick = machine.getTickCost(), action = machine.getActionCost();
         String key = "gui.icbm_evo.energy" + (tick > 0 ? action > 0 ? ".withCostAndAction" : ".withCost" : action > 0 ? ".withAction" : "");
-        return Component.translatable(key, format(machine.getShownEnergy()), format(machine.getShownCapacity()), format(-tick), format(-action));
+        return Component.translatable(key, format(machine.getShownEnergy()), format(machine.getShownCapacity()), format(-tick), format(-action))
+            .append("\n").append(Component.translatable("gui.icbm_evo.energy.input", format(machine.getShownInput())));
     }
 
     /** Short like 12.5k, or exact while shift is held. */

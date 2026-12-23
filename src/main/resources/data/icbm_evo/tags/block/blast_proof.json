@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "compactmachines:solid_wall",
+      "required": false
+    },
+    {
+      "id": "compactmachines:wall",
+      "required": false
+    },
+    {
+      "id": "hyperbox:hyperbox_wall",
+      "required": false
+    },
+    {
+      "id": "mffs:force_field",
+      "required": false
+    },
+    {
+      "id": "ae2:matrix_frame",
+      "required": false
+    },
+    {
+      "id": "#lootr:containers",
+      "required": false
+    },
+    {
+      "id": "#tombstone:player_graves",
+      "required": false
+    },
+    {
+      "id": "allthemodium:teleport_pad",
+      "required": false
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 package icbm.evo.blast;
 
+import icbm.evo.util.Protection;
 import icbm.evo.ICBMConfig;
 import icbm.evo.explosive.BlastContext;
 import icbm.evo.reg.ICBMTags;
@@ -49,6 +50,9 @@ public class BlastEndothermic extends BlastBeam {
     }
 
     private void set(BlockPos at, BlockState state) {
+        if (!Protection.canChange(level, at)) {
+            return;
+        }
         level.setBlock(at, state, Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
     }
 
