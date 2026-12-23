@@ -112,6 +112,8 @@ These are new and no longer come from ICBM-Classic. Their entries in the list be
 | textures/block/screen/radar_roof.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
 | textures/block/screen/radar_warning.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
 | textures/models/cruise_launcher_top.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| models/item/condensed_missile.json | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/item/missiles/condensed.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
 
 ## The original list
 
