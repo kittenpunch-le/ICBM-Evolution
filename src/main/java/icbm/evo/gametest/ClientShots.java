@@ -433,6 +433,14 @@ public final class ClientShots {
                 cruise.setTarget(Vec3.atCenterOf(o).add(targets[i]));
             }
         });
+        scene("building", new Vec3(5.5, 3, 7), new Vec3(5.5, 1, 0), 20, o -> {
+            List<Block> blocks = List.of(ICBMBlocks.CONCRETE.get(), ICBMBlocks.CONCRETE_COMPACT.get(), ICBMBlocks.CONCRETE_REINFORCED.get(), ICBMBlocks.REINFORCED_GLASS.get());
+            for (int i = 0; i < blocks.size(); i++) {
+                for (int j = 0; j < 9; j++) {
+                    level().setBlockAndUpdate(o.offset(i * 3 + j % 3, j / 3, 0), blocks.get(i).defaultBlockState());
+                }
+            }
+        });
         scene("explosives", new Vec3(5, 6, 9), new Vec3(5, 0, 1), 20, o -> {
             int i = 0;
             for (Explosive explosive : Explosive.values()) {
