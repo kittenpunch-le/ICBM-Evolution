@@ -28,6 +28,7 @@ import java.util.List;
 /** What fits in a cluster missile and how it is thrown out. */
 public final class ClusterContents {
     private static final int PER_LAYER = 10;
+    private static final int MAX_STACK = 99;
 
     /** Contents as stacks. */
     public static List<ItemStack> get(ItemStack cluster) {
@@ -40,13 +41,14 @@ public final class ClusterContents {
             int left = item.getCount();
             for (ItemStack stack : merged) {
                 if (left > 0 && ItemStack.isSameItemSameComponents(stack, item)) {
-                    int moved = Math.min(left, 99 - stack.getCount());
+                    int moved = Math.min(left, MAX_STACK - stack.getCount());
                     stack.grow(moved);
                     left -= moved;
                 }
             }
-            if (left > 0) {
-                merged.add(item.copyWithCount(left));
+            // A stack of more than 99 can be neither saved nor sent
+            for (; left > 0; left -= MAX_STACK) {
+                merged.add(item.copyWithCount(Math.min(left, MAX_STACK)));
             }
         }
         cluster.set(ICBMComponents.CLUSTER, ItemContainerContents.fromItems(merged));

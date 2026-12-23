@@ -1,5 +1,15 @@
 package icbm.evo.gametest;
 
+import icbm.evo.util.GpsData;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.item.CreativeModeTab;
+import icbm.evo.reg.ICBMComponents;
+import icbm.evo.reg.ICBMTabs;
+import net.neoforged.neoforge.network.connection.ConnectionType;
+import net.minecraft.network.protocol.game.ServerboundSetCreativeModeSlotPacket;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.nbt.CompoundTag;
+import io.netty.buffer.Unpooled;
 import icbm.evo.missile.MissileItem;
 import icbm.evo.entity.MissileEntity;
 import net.minecraft.commands.CommandSourceStack;
@@ -209,5 +219,49 @@ public class ContentTests {
             helper.assertTrue(site.entities(MissileEntity.class, 20).isEmpty(), "Missiles left");
             site.done();
         });
+    }
+
+    /** What a server does with an item that somebody takes from the creative inventory. */
+    private static void sendCreative(GameTestHelper helper, ItemStack stack, Set<String> problems) {
+        RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), helper.getLevel().registryAccess(), ConnectionType.NEOFORGE);
+        try {
+            ServerboundSetCreativeModeSlotPacket.STREAM_CODEC.encode(buffer, new ServerboundSetCreativeModeSlotPacket(36, stack));
+            ItemStack received = ServerboundSetCreativeModeSlotPacket.STREAM_CODEC.decode(buffer).itemStack();
+            if (!ItemStack.matches(stack, received) || buffer.isReadable()) {
+                problems.add(stack + " arrives as " + received);
+            }
+            if (!ItemStack.matches(stack, ItemStack.parseOptional(helper.getLevel().registryAccess(), (CompoundTag) stack.save(helper.getLevel().registryAccess())))) {
+                problems.add(stack + " is not saved right");
+            }
+        } catch (RuntimeException e) {
+            problems.add(stack + " " + stack.getComponentsPatch() + ": " + e);
+        } finally {
+            buffer.release();
+        }
+    }
+
+    @GameTest(template = "room")
+    public static void creativeItemsReachTheServer(GameTestHelper helper) {
+        Set<String> problems = new TreeSet<>();
+        List<ItemStack> stacks = new ArrayList<>();
+        ICBMTabs.MAIN.get().buildContents(new CreativeModeTab.ItemDisplayParameters(helper.getLevel().enabledFeatures(), true, helper.getLevel().registryAccess()));
+        stacks.addAll(ICBMTabs.MAIN.get().getDisplayItems());
+        helper.assertTrue(stacks.size() > 100, "Tab is empty");
+        for (ItemStack stack : stacks) {
+            sendCreative(helper, stack, problems);
+            // Middle click takes a full stack
+            sendCreative(helper, stack.copyWithCount(stack.getMaxStackSize()), problems);
+        }
+        ItemStack gun = ICBMItems.RADAR_GUN.toStack();
+        gun.set(ICBMComponents.GPS, GpsData.of(helper.getLevel(), new Vec3(1, 2, 3)));
+        sendCreative(helper, gun, problems);
+        ItemStack ender = ICBMItems.MISSILES.get(Explosive.ENDER).toStack();
+        ender.set(ICBMComponents.GPS, GpsData.of(helper.getLevel(), new Vec3(1, 2, 3)));
+        sendCreative(helper, ender, problems);
+        ItemStack detonator = ICBMItems.REMOTE_DETONATOR.toStack();
+        detonator.set(ICBMComponents.RADIO_CHANNEL, "test");
+        sendCreative(helper, detonator, problems);
+        helper.assertTrue(problems.isEmpty(), String.join("\n", problems));
+        helper.succeed();
     }
 }
