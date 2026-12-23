@@ -72,6 +72,22 @@ These are new and no longer come from ICBM-Classic. Their entries in the list be
 | textures/item/sulfur_dust.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
 | textures/item/wire_copper.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
 | textures/item/wire_gold.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| models/block/launcher_frame_bottom.json | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| models/block/launcher_frame_middle.json | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| models/block/launcher_frame_top.json | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| models/block/launcher_screen.json | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/screen/casing.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/screen/silo.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/screen/top.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/silo_connector/connected.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/silo_connector/disconnected.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/silo_frame/base_bottom.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/silo_frame/base_side.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/silo_frame/base_top.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/silo_frame/frame.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/silo_pad/bottom.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/silo_pad/side.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/silo_pad/top.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
 
 ## The original list
 

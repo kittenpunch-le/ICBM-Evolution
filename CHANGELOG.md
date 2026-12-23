@@ -8,6 +8,7 @@ How Kittenpunch's ICBM Evolution got from ICBM-Classic for Minecraft 1.12.2 to v
 - The mod list and the README now make clear that this is not a release of Built Broken Modding. They are named in the credits instead of as authors.
 - The license file has the copyright notice of ICBM-Classic. It and the asset credits come with the jar.
 - New textures for all building blocks, explosive blocks, spikes and radioactive blocks, and for most items.
+- New textures for the launcher pad, connector, screen and frame, and a new 3D model for the frame.
 
 ## 1.0.0 (2026-12-23)
 

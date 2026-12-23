@@ -1,103 +1,1357 @@
 {
-  "credit": "QueenOfMissiles",
-  "textures": {"0": "icbm_evo:block/silo_frame/frame", "particle": "icbm_evo:block/silo_frame/frame"},
+  "parent": "minecraft:block/block",
+  "textures": {
+    "beam": "icbm_evo:block/silo_frame/frame",
+    "particle": "icbm_evo:block/silo_frame/frame",
+    "deck": "icbm_evo:block/silo_frame/base_top"
+  },
   "elements": [
     {
-      "name": "Pipe",
-      "from": [6, 0, 2],
-      "to": [8, 11, 4],
+      "name": "Column",
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        4,
+        13,
+        4
+      ],
       "faces": {
-        "north": {"uv": [12, 0, 14, 11], "texture": "#0"},
-        "east": {"uv": [12, 0, 14, 11], "texture": "#0"},
-        "south": {"uv": [12, 0, 14, 11], "texture": "#0"},
-        "west": {"uv": [12, 0, 14, 11], "texture": "#0"},
-        "up": {"uv": [2, 2, 4, 4], "texture": "#0"}
+        "north": {
+          "texture": "#beam",
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#beam",
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#beam",
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#beam",
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#beam",
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#beam",
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ]
+        }
       }
     },
     {
-      "name": "Frame1",
-      "from": [2, 0, 2],
-      "to": [4, 13, 4],
+      "name": "Collar",
+      "from": [
+        0.75,
+        0,
+        0.75
+      ],
+      "to": [
+        4.25,
+        2,
+        4.25
+      ],
       "faces": {
-        "north": {"uv": [14, 0, 16, 13], "texture": "#0"},
-        "east": {"uv": [0, 0, 2, 13], "texture": "#0"},
-        "south": {"uv": [0, 0, 2, 13], "texture": "#0"},
-        "west": {"uv": [14, 0, 16, 13], "texture": "#0"},
-        "up": {"uv": [2, 0, 4, 2], "texture": "#0"}
+        "north": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            0,
+            11,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            0,
+            11,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            0,
+            11,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            0,
+            11,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            0,
+            11,
+            3
+          ]
+        },
+        "down": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            0,
+            11,
+            3
+          ]
+        }
       }
     },
     {
-      "name": "Frame2",
-      "from": [12, 0, 2],
-      "to": [14, 13, 4],
+      "name": "Column",
+      "from": [
+        1,
+        0,
+        12
+      ],
+      "to": [
+        4,
+        13,
+        15
+      ],
       "faces": {
-        "north": {"uv": [14, 0, 16, 13], "texture": "#0"},
-        "east": {"uv": [14, 0, 16, 13], "texture": "#0"},
-        "south": {"uv": [0, 0, 2, 13], "texture": "#0"},
-        "west": {"uv": [0, 0, 2, 13], "texture": "#0"},
-        "up": {"uv": [2, 0, 4, 2], "texture": "#0"}
+        "north": {
+          "texture": "#beam",
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#beam",
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#beam",
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#beam",
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#beam",
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#beam",
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ]
+        }
       }
     },
     {
-      "name": "Frame3",
-      "from": [12, 0, 12],
-      "to": [14, 13, 14],
+      "name": "Collar",
+      "from": [
+        0.75,
+        0,
+        11.75
+      ],
+      "to": [
+        4.25,
+        2,
+        15.25
+      ],
       "faces": {
-        "north": {"uv": [0, 0, 2, 13], "texture": "#0"},
-        "east": {"uv": [14, 0, 16, 13], "texture": "#0"},
-        "south": {"uv": [14, 0, 16, 13], "texture": "#0"},
-        "west": {"uv": [0, 0, 2, 13], "texture": "#0"},
-        "up": {"uv": [2, 0, 4, 2], "texture": "#0"}
+        "north": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            0,
+            11,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            0,
+            11,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            0,
+            11,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            0,
+            11,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            0,
+            11,
+            3
+          ]
+        },
+        "down": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            0,
+            11,
+            3
+          ]
+        }
       }
     },
     {
-      "name": "Frame4",
-      "from": [2, 0, 12],
-      "to": [4, 13, 14],
+      "name": "Column",
+      "from": [
+        12,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        13,
+        4
+      ],
       "faces": {
-        "north": {"uv": [0, 0, 2, 13], "texture": "#0"},
-        "east": {"uv": [0, 0, 2, 13], "texture": "#0"},
-        "south": {"uv": [14, 0, 16, 13], "texture": "#0"},
-        "west": {"uv": [14, 0, 16, 13], "texture": "#0"},
-        "up": {"uv": [2, 0, 4, 2], "texture": "#0"}
+        "north": {
+          "texture": "#beam",
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#beam",
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#beam",
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#beam",
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#beam",
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#beam",
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ]
+        }
       }
     },
     {
-      "name": "Wire1",
-      "from": [4, 0, 13],
-      "to": [12, 13, 13],
+      "name": "Collar",
+      "from": [
+        11.75,
+        0,
+        0.75
+      ],
+      "to": [
+        15.25,
+        2,
+        4.25
+      ],
       "faces": {
-        "north": {"uv": [4, 3, 12, 16], "texture": "#0"},
-        "south": {"uv": [4, 3, 12, 16], "texture": "#0"}
+        "north": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            0,
+            11,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            0,
+            11,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            0,
+            11,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            0,
+            11,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            0,
+            11,
+            3
+          ]
+        },
+        "down": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            0,
+            11,
+            3
+          ]
+        }
       }
     },
     {
-      "name": "Wire2",
-      "from": [4, 0, 3],
-      "to": [12, 13, 3],
+      "name": "Column",
+      "from": [
+        12,
+        0,
+        12
+      ],
+      "to": [
+        15,
+        13,
+        15
+      ],
       "faces": {
-        "north": {"uv": [4, 3, 12, 16], "texture": "#0"},
-        "south": {"uv": [4, 3, 12, 16], "texture": "#0"}
+        "north": {
+          "texture": "#beam",
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#beam",
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#beam",
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#beam",
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#beam",
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#beam",
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ]
+        }
       }
     },
     {
-      "name": "Wire3",
-      "from": [3, 0, 4],
-      "to": [3, 13, 12],
+      "name": "Collar",
+      "from": [
+        11.75,
+        0,
+        11.75
+      ],
+      "to": [
+        15.25,
+        2,
+        15.25
+      ],
       "faces": {
-        "east": {"uv": [4, 3, 12, 16], "texture": "#0"},
-        "west": {"uv": [4, 3, 12, 16], "texture": "#0"}
+        "north": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            0,
+            11,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            0,
+            11,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            0,
+            11,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            0,
+            11,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            0,
+            11,
+            3
+          ]
+        },
+        "down": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            0,
+            11,
+            3
+          ]
+        }
       }
     },
     {
-      "name": "Wire4",
-      "from": [13, 0, 4],
-      "to": [13, 13, 12],
+      "name": "Cross rail",
+      "from": [
+        4.25,
+        0,
+        2
+      ],
+      "to": [
+        11.75,
+        2,
+        4
+      ],
       "faces": {
-        "east": {"uv": [4, 3, 12, 16], "texture": "#0"},
-        "west": {"uv": [4, 3, 12, 16], "texture": "#0"}
+        "north": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            12,
+            15,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            12,
+            15,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            12,
+            15,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            12,
+            15,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            12,
+            15,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            12,
+            15,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Beacon rail",
+      "from": [
+        4,
+        11,
+        2
+      ],
+      "to": [
+        12,
+        13,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            9,
+            15,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            9,
+            15,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            9,
+            15,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            9,
+            15,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            9,
+            15,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            9,
+            15,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Cross rail",
+      "from": [
+        4.25,
+        0,
+        12
+      ],
+      "to": [
+        11.75,
+        2,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            12,
+            15,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            12,
+            15,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            12,
+            15,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            12,
+            15,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            12,
+            15,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            12,
+            15,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Beacon rail",
+      "from": [
+        4,
+        11,
+        12
+      ],
+      "to": [
+        12,
+        13,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            9,
+            15,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            9,
+            15,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            9,
+            15,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            9,
+            15,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            9,
+            15,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            9,
+            15,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Tie",
+      "from": [
+        2,
+        0,
+        4.25
+      ],
+      "to": [
+        4,
+        2,
+        11.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            12,
+            15,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            12,
+            15,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            12,
+            15,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            12,
+            15,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            12,
+            15,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            12,
+            15,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Tie",
+      "from": [
+        12,
+        0,
+        4.25
+      ],
+      "to": [
+        14,
+        2,
+        11.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            12,
+            15,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            12,
+            15,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            12,
+            15,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            12,
+            15,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            12,
+            15,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            12,
+            15,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Diagonal",
+      "from": [
+        7,
+        0,
+        1.75
+      ],
+      "to": [
+        9,
+        12,
+        3.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beam",
+          "uv": [
+            3,
+            1,
+            5,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#beam",
+          "uv": [
+            3,
+            1,
+            5,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#beam",
+          "uv": [
+            3,
+            1,
+            5,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#beam",
+          "uv": [
+            3,
+            1,
+            5,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#beam",
+          "uv": [
+            3,
+            1,
+            5,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#beam",
+          "uv": [
+            3,
+            1,
+            5,
+            14
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6,
+          2.5
+        ],
+        "axis": "z",
+        "angle": -45
+      }
+    },
+    {
+      "name": "Diagonal",
+      "from": [
+        1.75,
+        0,
+        7
+      ],
+      "to": [
+        3.25,
+        12,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beam",
+          "uv": [
+            3,
+            1,
+            5,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#beam",
+          "uv": [
+            3,
+            1,
+            5,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#beam",
+          "uv": [
+            3,
+            1,
+            5,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#beam",
+          "uv": [
+            3,
+            1,
+            5,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#beam",
+          "uv": [
+            3,
+            1,
+            5,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#beam",
+          "uv": [
+            3,
+            1,
+            5,
+            14
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          2.5,
+          6,
+          8
+        ],
+        "axis": "x",
+        "angle": -45
+      }
+    },
+    {
+      "name": "Diagonal",
+      "from": [
+        7,
+        0,
+        12.75
+      ],
+      "to": [
+        9,
+        12,
+        14.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beam",
+          "uv": [
+            3,
+            1,
+            5,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#beam",
+          "uv": [
+            3,
+            1,
+            5,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#beam",
+          "uv": [
+            3,
+            1,
+            5,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#beam",
+          "uv": [
+            3,
+            1,
+            5,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#beam",
+          "uv": [
+            3,
+            1,
+            5,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#beam",
+          "uv": [
+            3,
+            1,
+            5,
+            14
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6,
+          13.5
+        ],
+        "axis": "z",
+        "angle": 45
+      }
+    },
+    {
+      "name": "Diagonal",
+      "from": [
+        12.75,
+        0,
+        7
+      ],
+      "to": [
+        14.25,
+        12,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beam",
+          "uv": [
+            3,
+            1,
+            5,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#beam",
+          "uv": [
+            3,
+            1,
+            5,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#beam",
+          "uv": [
+            3,
+            1,
+            5,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#beam",
+          "uv": [
+            3,
+            1,
+            5,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#beam",
+          "uv": [
+            3,
+            1,
+            5,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#beam",
+          "uv": [
+            3,
+            1,
+            5,
+            14
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          13.5,
+          6,
+          8
+        ],
+        "axis": "x",
+        "angle": 45
+      }
+    },
+    {
+      "name": "Head",
+      "from": [
+        0,
+        13,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            3,
+            16,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            3,
+            16,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            3,
+            16,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#beam",
+          "uv": [
+            7,
+            3,
+            16,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#deck",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#deck",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
       }
     }
-  ],
-  "render_type": "minecraft:cutout"
+  ]
 }

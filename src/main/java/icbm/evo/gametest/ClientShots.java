@@ -416,6 +416,16 @@ public final class ClientShots {
             place(o.offset(11, 2, 0), ICBMBlocks.EMP_TOWER_EXTENDER.get().defaultBlockState(), Object.class);
             place(o.offset(13, 0, 0), ICBMBlocks.EMP_TOWER_EXTENDER.get().defaultBlockState(), Object.class);
         });
+        scene("silo", new Vec3(2.5, 2.2, 5.5), new Vec3(1.8, 2.2, 0), 40, o -> {
+            LauncherBaseBlockEntity pad = place(o, ICBMBlocks.LAUNCHER_BASE.get().defaultBlockState(), LauncherBaseBlockEntity.class);
+            pad.getInventory().setStackInSlot(0, missile(Explosive.NUCLEAR));
+            place(o.east(), ICBMBlocks.LAUNCHER_CONNECTOR.get().defaultBlockState(), Object.class);
+            place(o.east(2), ICBMBlocks.LAUNCHER_SCREEN.get().defaultBlockState(), Object.class);
+            for (int y = 0; y < 4; y++) {
+                level().setBlockAndUpdate(o.offset(-1, y, -1), ICBMBlocks.LAUNCHER_FRAME.get().defaultBlockState());
+                level().setBlockAndUpdate(o.offset(4, y, 0), ICBMBlocks.LAUNCHER_FRAME.get().defaultBlockState());
+            }
+        });
         scene("pads", new Vec3(-1, 4, 9), new Vec3(-1, 3, 0), 40, o -> {
             int x = -10;
             for (Direction direction : Direction.values()) {

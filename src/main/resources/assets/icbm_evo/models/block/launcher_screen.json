@@ -1,8 +1,15 @@
 {
-  "parent": "block/cube",
+  "parent": "minecraft:block/cube",
   "display": {
     "firstperson_righthand": {"rotation": [0, 135, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]}
   },
-  "textures": {"particle": "icbm_evo:block/machine_green", "down": "icbm_evo:block/machine_green", "up": "icbm_evo:block/machine_green", "north": "icbm_evo:block/screen/silo", "east": "icbm_evo:block/machine_green", "south": "icbm_evo:block/machine_green", "west": "icbm_evo:block/machine_green"},
-  "render_type": "minecraft:cutout"
+  "textures": {
+    "north": "icbm_evo:block/screen/silo",
+    "south": "icbm_evo:block/screen/casing",
+    "west": "icbm_evo:block/screen/casing",
+    "east": "icbm_evo:block/screen/casing",
+    "up": "icbm_evo:block/screen/top",
+    "down": "icbm_evo:block/screen/casing",
+    "particle": "icbm_evo:block/screen/casing"
+  }
 }
