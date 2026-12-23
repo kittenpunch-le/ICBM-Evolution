@@ -12,11 +12,13 @@ import icbm.evo.entity.MissileEntity;
 import icbm.evo.entity.PrimedExplosiveEntity;
 import icbm.evo.explosive.BlastContext;
 import icbm.evo.explosive.Explosive;
+import icbm.evo.machine.EmpTowerBlockEntity;
 import icbm.evo.machine.MachineBlockEntity;
 import icbm.evo.machine.MachineEnergy;
 import icbm.evo.machine.Setting;
 import icbm.evo.machine.block.HorizontalMachineBlock;
 import icbm.evo.machine.block.LauncherBaseBlock;
+import icbm.evo.machine.block.RadarStationBlock;
 import icbm.evo.machine.launcher.CruiseLauncherBlockEntity;
 import icbm.evo.machine.launcher.LaunchOrder;
 import icbm.evo.machine.launcher.LauncherBaseBlockEntity;
@@ -36,6 +38,8 @@ import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
@@ -433,6 +437,29 @@ public final class ClientShots {
             level().setBlockAndUpdate(o.east(2), ICBMBlocks.LAUNCHER_CONNECTOR.get().defaultBlockState());
             level().setBlockAndUpdate(o.east(3), ICBMBlocks.LAUNCHER_CONNECTOR.get().defaultBlockState());
             place(o.east(4), ICBMBlocks.LAUNCHER_SCREEN.get().defaultBlockState(), Object.class);
+        });
+        scene("stations", new Vec3(4, 2, 5.5), new Vec3(4, 1.4, 0), 60, o -> {
+            int x = 0;
+            for (RadarStationBlock.Status status : RadarStationBlock.Status.values()) {
+                // Real ones would turn off without power
+                CompoundTag tag = new CompoundTag();
+                tag.putString("id", "minecraft:block_display");
+                tag.put("block_state", NbtUtils.writeBlockState(ICBMBlocks.RADAR_STATION.get().defaultBlockState().setValue(HorizontalMachineBlock.FACING, Direction.NORTH).setValue(RadarStationBlock.STATUS, status)));
+                BlockPos pos = o.offset(x++, 0, 1);
+                level().addFreshEntity(EntityType.loadEntityRecursive(tag, level(), entity -> {
+                    entity.setPos(Vec3.atLowerCornerOf(pos));
+                    return entity;
+                }));
+            }
+            EmpTowerBlockEntity tower = place(o.offset(5, 0, 0), ICBMBlocks.EMP_TOWER.get().defaultBlockState(), EmpTowerBlockEntity.class);
+            tower.getEnergy().receiveEnergy(Integer.MAX_VALUE, false);
+            for (int y = 1; y < 3; y++) {
+                place(o.offset(5, y, 0), ICBMBlocks.EMP_TOWER_EXTENDER.get().defaultBlockState(), Object.class);
+            }
+            place(o.offset(2, 1, -2), ICBMBlocks.CRUISE_LAUNCHER.get().defaultBlockState(), CruiseLauncherBlockEntity.class);
+            CruiseLauncherBlockEntity cruise = place(o.offset(8, 0, 0), ICBMBlocks.CRUISE_LAUNCHER.get().defaultBlockState(), CruiseLauncherBlockEntity.class);
+            cruise.getInventory().setStackInSlot(0, ICBMItems.SAM_MISSILE.toStack());
+            cruise.setTarget(Vec3.atCenterOf(o).add(100, 60, 60));
         });
         scene("pads", new Vec3(-1, 4, 9), new Vec3(-1, 3, 0), 40, o -> {
             int x = -10;

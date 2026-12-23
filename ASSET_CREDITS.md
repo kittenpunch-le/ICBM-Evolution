@@ -88,6 +88,30 @@ These are new and no longer come from ICBM-Classic. Their entries in the list be
 | textures/block/silo_pad/bottom.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
 | textures/block/silo_pad/side.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
 | textures/block/silo_pad/top.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| models/block/cruise_launcher.json | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| models/block/emp_tower_base.json | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| models/block/emp_tower_coil.json | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| models/block/emp_tower_electric.json | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| models/block/emp_tower_extender_item.json | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| models/block/emp_tower_item.json | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| models/block/emp_tower_spin.json | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| models/block/radar_station.json | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| models/block/radar_station_danger.json | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| models/block/radar_station_off.json | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| models/block/radar_station_warning.json | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| models/item/cruise_launcher.json | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/cruise_launcher.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/emp_tower/base.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/emp_tower/cap.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/emp_tower/coil.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/emp_tower/electric.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/machine_green.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/screen/radar.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/screen/radar_danger.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/screen/radar_off.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/screen/radar_roof.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/screen/radar_warning.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/models/cruise_launcher_top.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
 
 ## The original list
 

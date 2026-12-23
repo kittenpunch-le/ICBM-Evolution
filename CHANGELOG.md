@@ -9,6 +9,7 @@ How Kittenpunch's ICBM Evolution got from ICBM-Classic for Minecraft 1.12.2 to v
 - The license file has the copyright notice of ICBM-Classic. It and the asset credits come with the jar.
 - New textures for all building blocks, explosive blocks, spikes and radioactive blocks, and for most items.
 - New textures for the launcher pad, connector, screen and frame, and a new 3D model for the frame.
+- New textures and 3D models for the radar station, the EMP tower and the cruise launcher. The radar screen is animated.
 - A launcher connector lights up on all sides when it is connected to something. Before, only the side that touched the other block changed, where nobody could see it.
 
 ## 1.0.0 (2026-12-23)
