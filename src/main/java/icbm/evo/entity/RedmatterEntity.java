@@ -15,6 +15,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -43,6 +44,7 @@ public class RedmatterEntity extends Entity {
     private int digRadius = -1;
     private int removedThisCycle;
     private int emptyCycles = -1;
+    private float shownSize = -1, shownSizeO = -1;
     private final LongArrayList targets = new LongArrayList();
 
     public RedmatterEntity(EntityType<? extends RedmatterEntity> type, Level level) {
@@ -54,6 +56,11 @@ public class RedmatterEntity extends Entity {
 
     public float getSize() {
         return entityData.get(SIZE);
+    }
+
+    /** Client only. Grows and shrinks smoothly. */
+    public float getShownSize(float partialTick) {
+        return Mth.lerp(partialTick, shownSizeO, shownSize);
     }
 
     public void setSize(float size) {
@@ -68,6 +75,8 @@ public class RedmatterEntity extends Entity {
     public void tick() {
         super.tick();
         if (!(level() instanceof ServerLevel level)) {
+            shownSizeO = shownSize < 0 ? getSize() : shownSize;
+            shownSize = Mth.lerp(0.2F, shownSizeO, getSize());
             return;
         }
         Vec3 motion = getDeltaMovement();

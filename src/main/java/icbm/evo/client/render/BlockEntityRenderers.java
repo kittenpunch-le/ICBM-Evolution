@@ -1,0 +1,180 @@
+package icbm.evo.client.render;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
+import icbm.evo.ICBMEvo;
+import icbm.evo.machine.EmpExtenderBlockEntity;
+import icbm.evo.machine.EmpTowerBlockEntity;
+import icbm.evo.machine.launcher.CruiseLauncherBlockEntity;
+import icbm.evo.machine.launcher.LauncherBaseBlockEntity;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.phys.AABB;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** Moving parts of the machines, and the missiles in them. */
+public final class BlockEntityRenderers {
+    /** A missile standing on its pad. */
+    public static class LauncherBase implements BlockEntityRenderer<LauncherBaseBlockEntity> {
+        private static final double OFFSET = 2;
+
+        public LauncherBase(BlockEntityRendererProvider.Context context) {
+        }
+
+        @Override
+        public void render(LauncherBaseBlockEntity base, float partialTick, PoseStack pose, MultiBufferSource buffer, int light, int overlay) {
+            if (base.getMissile().isEmpty()) {
+                return;
+            }
+            Direction direction = base.getDirection();
+            pose.pushPose();
+            pose.translate(0.5 + direction.getStepX() * OFFSET, 0.5 + direction.getStepY() * OFFSET, 0.5 + direction.getStepZ() * OFFSET);
+            // The nose points away from the pad. Upright missiles turn with the seat
+            float yaw = direction.getAxis().isVertical() ? 180 - base.getSeatSide().toYRot() : -direction.toYRot();
+            float pitch = direction == Direction.UP ? 90 : direction == Direction.DOWN ? -90 : 0;
+            MissileRenderer.drawStack(base.getMissile(), yaw, pitch, pose, buffer, light);
+            pose.popPose();
+        }
+
+        @Override
+        public AABB getRenderBoundingBox(LauncherBaseBlockEntity base) {
+            return new AABB(base.getBlockPos()).inflate(5);
+        }
+
+        @Override
+        public boolean shouldRenderOffScreen(LauncherBaseBlockEntity base) {
+            return true;
+        }
+
+        @Override
+        public int getViewDistance() {
+            return 256;
+        }
+    }
+
+    /** The turning arm of the cruise launcher. */
+    public static class CruiseLauncher implements BlockEntityRenderer<CruiseLauncherBlockEntity> {
+        public static final ModelLayerLocation LAYER = new ModelLayerLocation(ICBMEvo.id("cruise_launcher"), "main");
+        private static final ResourceLocation TEXTURE = ICBMEvo.id("textures/models/cruise_launcher_top.png");
+
+        private final ModelPart root, turret, arm;
+
+        public CruiseLauncher(BlockEntityRendererProvider.Context context) {
+            root = context.bakeLayer(LAYER);
+            turret = root.getChild("turret");
+            arm = turret.getChild("arm");
+        }
+
+        public static LayerDefinition createLayer() {
+            MeshDefinition mesh = new MeshDefinition();
+            PartDefinition turret = mesh.getRoot().addOrReplaceChild("turret", CubeListBuilder.create().texOffs(0, 56).addBox(-8, -2, -3, 16, 2, 6), PartPose.offset(0, 24, 0));
+            PartDefinition arm = turret.addOrReplaceChild("arm", CubeListBuilder.create()
+                .texOffs(0, 13).addBox(4, -2, -7, 2, 5, 14)
+                .texOffs(30, 13).addBox(-6, -2, -7, 2, 5, 14)
+                .texOffs(3, 0).addBox(-4, 1, -6, 8, 2, 4)
+                .texOffs(27, 0).addBox(-4, 1, 2, 8, 2, 4), PartPose.offset(0, -15, 0));
+            // The posts stay upright, so they hang on the turret and not on the arm
+            CubeListBuilder post = CubeListBuilder.create()
+                .texOffs(6, 33).addBox(6, -17, -3, 2, 5, 6)
+                .texOffs(2, 44).addBox(6, -12, -3, 2, 10, 2)
+                .texOffs(18, 44).addBox(6, -12, 1, 2, 10, 2);
+            turret.addOrReplaceChild("left_post", post, PartPose.ZERO);
+            turret.addOrReplaceChild("right_post", post, PartPose.offset(-14, 0, 0));
+            return LayerDefinition.create(mesh, 64, 64);
+        }
+
+        @Override
+        public void render(CruiseLauncherBlockEntity launcher, float partialTick, PoseStack pose, MultiBufferSource buffer, int light, int overlay) {
+            float yaw = launcher.getYaw(partialTick), pitch = launcher.getPitch(partialTick);
+            pose.pushPose();
+            pose.translate(0.5, 2.5, 0.5);
+            pose.mulPose(Axis.ZP.rotationDegrees(180));
+            turret.yRot = -yaw * Mth.DEG_TO_RAD;
+            arm.xRot = -pitch * Mth.DEG_TO_RAD;
+            root.render(pose, buffer.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)), light, overlay);
+            pose.popPose();
+            if (!launcher.getMissile().isEmpty()) {
+                pose.pushPose();
+                pose.translate(0.5, CruiseLauncherBlockEntity.HOLDER_HEIGHT, 0.5);
+                MissileRenderer.drawStack(launcher.getMissile(), yaw, pitch, pose, buffer, light);
+                pose.popPose();
+            }
+        }
+
+        @Override
+        public AABB getRenderBoundingBox(CruiseLauncherBlockEntity launcher) {
+            return new AABB(launcher.getBlockPos()).inflate(4);
+        }
+
+        @Override
+        public int getViewDistance() {
+            return 256;
+        }
+    }
+
+    /** Turning coils of the EMP tower and its extenders. */
+    public static class Coil<T extends BlockEntity> implements BlockEntityRenderer<T> {
+        private static final float SHOW_ELECTRIC = 0.2F;
+
+        private final RandomSource random = RandomSource.create();
+
+        public Coil(BlockEntityRendererProvider.Context context) {
+        }
+
+        @Override
+        public void render(T tile, float partialTick, PoseStack pose, MultiBufferSource buffer, int light, int overlay) {
+            EmpTowerBlockEntity tower = tile instanceof EmpTowerBlockEntity own ? own
+                : tile instanceof EmpExtenderBlockEntity && tile.getLevel() != null ? EmpTowerBlockEntity.findBelow(tile.getLevel(), tile.getBlockPos()) : null;
+            int height = tower == null ? 0 : tile.getBlockPos().getY() - tower.getBlockPos().getY();
+            pose.pushPose();
+            pose.translate(0.5, 0, 0.5);
+            pose.mulPose(Axis.YP.rotationDegrees((tower == null ? 0 : tower.getRotation(partialTick)) + height % 2 * 45));
+            pose.translate(-0.5, 0, -0.5);
+            draw(ExtraModels.COIL, 1, pose, buffer.getBuffer(RenderType.cutout()), light);
+            if (tower != null && tower.getCharge() > SHOW_ELECTRIC) {
+                draw(ExtraModels.ELECTRIC, 0.5F, pose, buffer.getBuffer(RenderType.entityTranslucent(net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS)), 0xF000F0);
+            }
+            pose.popPose();
+        }
+
+        private void draw(ModelResourceLocation id, float alpha, PoseStack pose, VertexConsumer consumer, int light) {
+            var model = Minecraft.getInstance().getModelManager().getModel(id);
+            List<BakedQuad> quads = new ArrayList<>(model.getQuads(null, null, random));
+            for (Direction side : Direction.values()) {
+                quads.addAll(model.getQuads(null, side, random));
+            }
+            for (BakedQuad quad : quads) {
+                consumer.putBulkData(pose.last(), quad, 1, 1, 1, alpha, light, OverlayTexture.NO_OVERLAY);
+            }
+        }
+
+        @Override
+        public AABB getRenderBoundingBox(T tile) {
+            return new AABB(tile.getBlockPos()).inflate(1);
+        }
+    }
+
+    private BlockEntityRenderers() {
+    }
+}

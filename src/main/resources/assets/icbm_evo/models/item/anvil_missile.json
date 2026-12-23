@@ -1,6 +1,6 @@
 {
   "credit": "QueenOfMissiles",
-  "textures": {"0": "icbm_evo:item/missiles/tier1", "3": "minecraft:block/anvil_base", "particle": "icbm_evo:item/missiles/tier1"},
+  "textures": {"0": "icbm_evo:item/missiles/tier1", "3": "minecraft:block/anvil", "particle": "icbm_evo:item/missiles/tier1"},
   "elements": [
     {
       "name": "BodyA",
