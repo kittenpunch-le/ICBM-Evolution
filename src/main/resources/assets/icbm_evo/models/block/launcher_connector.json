@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "icbm_evo:block/silo_connector/disconnected",
+    "up": "icbm_evo:block/silo_connector/disconnected",
+    "north": "icbm_evo:block/silo_connector/disconnected",
+    "east": "icbm_evo:block/silo_connector/disconnected",
+    "south": "icbm_evo:block/silo_connector/disconnected",
+    "west": "icbm_evo:block/silo_connector/disconnected",
+    "particle": "icbm_evo:block/silo_connector/disconnected"
+  }
+}

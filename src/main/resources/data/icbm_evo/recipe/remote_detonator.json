@@ -1,0 +1,1 @@
+﻿{"type":"minecraft:crafting_shaped","pattern":["r","i","g"],"key":{"r":{"item":"minecraft:redstone"},"i":{"item":"minecraft:iron_ingot"},"g":{"item":"minecraft:gunpowder"}},"result":{"id":"icbm_evo:remote_detonator","count":1}}

@@ -1,0 +1,1 @@
+﻿{"type":"minecraft:crafting_shaped","pattern":["r","o","i"],"key":{"r":{"item":"minecraft:redstone"},"o":{"item":"minecraft:gold_ingot"},"i":{"item":"minecraft:iron_ingot"}},"result":{"id":"icbm_evo:laser_detonator","count":1}}

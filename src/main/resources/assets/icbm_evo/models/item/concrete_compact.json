@@ -1,0 +1,6 @@
+{
+  "parent": "icbm_evo:block/concrete",
+  "textures": {
+    "all": "icbm_evo:block/concrete_compact"
+  }
+}
