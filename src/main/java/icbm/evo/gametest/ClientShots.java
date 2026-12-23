@@ -49,6 +49,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.WorldOptions;
@@ -440,6 +441,15 @@ public final class ClientShots {
                     level().setBlockAndUpdate(o.offset(i * 3 + j % 3, j / 3, 0), blocks.get(i).defaultBlockState());
                 }
             }
+        });
+        scene("decoration", new Vec3(3, 2, 4), new Vec3(3, 0.5, 0), 20, o -> {
+            List<Block> blocks = List.of(ICBMBlocks.RADIOACTIVE_DIRT.get(), ICBMBlocks.RADIOACTIVE_STONE.get(), ICBMBlocks.SPIKES.get(), ICBMBlocks.SPIKES_POISON.get(), ICBMBlocks.SPIKES_FIRE.get(),
+                ICBMBlocks.GLASS_PRESSURE_PLATE.get());
+            for (int i = 0; i < blocks.size(); i++) {
+                level().setBlockAndUpdate(o.offset(i, 0, 0), blocks.get(i).defaultBlockState());
+                level().setBlockAndUpdate(o.offset(i, 1, -1), ICBMBlocks.CONCRETE.get().defaultBlockState());
+            }
+            level().setBlockAndUpdate(o.offset(4, 1, 0), ICBMBlocks.GLASS_BUTTON.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH));
         });
         scene("explosives", new Vec3(6, 4, 10), new Vec3(5.5, 3, 0), 20, o -> {
             int i = 0;

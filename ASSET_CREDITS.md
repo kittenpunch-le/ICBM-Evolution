@@ -43,6 +43,35 @@ These are new and no longer come from ICBM-Classic. Their entries in the list be
 | textures/block/explosive/smoke.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
 | textures/block/explosive/sonic.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
 | textures/block/explosive/thermobaric.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/glass_button.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/glass_pressure_plate.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/radioactive/dirt/side.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/radioactive/stone/side.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/spikes.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/spikes_fire.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/block/spikes_poison.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/item/antidote.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/item/balloon_craft.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/item/battery.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/item/circuit_advanced.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/item/circuit_basic.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/item/circuit_elite.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/item/clump_steel.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/item/defuser.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/item/ingot_copper.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/item/ingot_steel.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/item/laser_designator.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/item/parachute.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/item/plate_iron.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/item/plate_steel.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/item/poison_powder.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/item/radar_gun.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/item/remote_detonator.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/item/saltpeter.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/item/saltpeter_ball.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/item/sulfur_dust.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/item/wire_copper.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| textures/item/wire_gold.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
 
 ## The original list
 

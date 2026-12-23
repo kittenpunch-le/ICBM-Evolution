@@ -7,7 +7,7 @@ How Kittenpunch's ICBM Evolution got from ICBM-Classic for Minecraft 1.12.2 to v
 - The mod is called Kittenpunch's ICBM Evolution now. It was ICBM Evo before. The ID is still `icbm_evo`, so worlds and config files keep working.
 - The mod list and the README now make clear that this is not a release of Built Broken Modding. They are named in the credits instead of as authors.
 - The license file has the copyright notice of ICBM-Classic. It and the asset credits come with the jar.
-- New textures for concrete, compact concrete, reinforced concrete, reinforced glass and all explosive blocks.
+- New textures for all building blocks, explosive blocks, spikes and radioactive blocks, and for most items.
 
 ## 1.0.0 (2026-12-23)
 
