@@ -114,6 +114,14 @@ These are new and no longer come from ICBM-Classic. Their entries in the list be
 | textures/models/cruise_launcher_top.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
 | models/item/condensed_missile.json | 2026-12-23 | Made with an AI tool by kittenpunch-le |
 | textures/item/missiles/condensed.png | 2026-12-23 | Made with an AI tool by kittenpunch-le |
+| models/item/breaching_missile.json | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| models/item/contagious_missile.json | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| models/item/sonic_missile.json | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| models/item/thermobaric_missile.json | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| textures/item/missiles/breaching.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| textures/item/missiles/contagious.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| textures/item/missiles/sonic.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| textures/item/missiles/thermobaric.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
 
 ## The original list
 
