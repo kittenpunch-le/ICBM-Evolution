@@ -461,6 +461,30 @@ public final class ClientShots {
             cruise.getInventory().setStackInSlot(0, ICBMItems.SAM_MISSILE.toStack());
             cruise.setTarget(Vec3.atCenterOf(o).add(100, 60, 60));
         });
+        scene("tierone", new Vec3(4, 2.4, 4.2), new Vec3(4, 1.8, 0), 60, o -> {
+            int x = 0;
+            for (Explosive explosive : List.of(Explosive.SHRAPNEL, Explosive.INCENDIARY, Explosive.DEBILITATION, Explosive.CHEMICAL, Explosive.ANVIL)) {
+                LauncherBaseBlockEntity pad = place(o.offset(x, 0, 0), ICBMBlocks.LAUNCHER_BASE.get().defaultBlockState(), LauncherBaseBlockEntity.class);
+                pad.getInventory().setStackInSlot(0, missile(explosive));
+                x += 2;
+            }
+        });
+        scene("tieronemore", new Vec3(3, 2.4, 4.2), new Vec3(3, 1.8, 0), 60, o -> {
+            int x = 0;
+            for (Explosive explosive : List.of(Explosive.REPULSIVE, Explosive.ATTRACTIVE, Explosive.COLORS, Explosive.SMOKE)) {
+                LauncherBaseBlockEntity pad = place(o.offset(x, 0, 0), ICBMBlocks.LAUNCHER_BASE.get().defaultBlockState(), LauncherBaseBlockEntity.class);
+                pad.getInventory().setStackInSlot(0, missile(explosive));
+                x += 2;
+            }
+        });
+        scene("tierfour", new Vec3(1, 2.4, 4.2), new Vec3(1, 1.8, 0), 60, o -> {
+            int x = 0;
+            for (Explosive explosive : List.of(Explosive.ANTIMATTER, Explosive.REDMATTER)) {
+                LauncherBaseBlockEntity pad = place(o.offset(x, 0, 0), ICBMBlocks.LAUNCHER_BASE.get().defaultBlockState(), LauncherBaseBlockEntity.class);
+                pad.getInventory().setStackInSlot(0, missile(explosive));
+                x += 2;
+            }
+        });
         scene("tiertwo", new Vec3(4, 2.4, 5.5), new Vec3(4, 1.8, 0), 60, o -> {
             int x = 0;
             for (Explosive explosive : List.of(Explosive.FRAGMENTATION, Explosive.BREACHING, Explosive.CONTAGIOUS, Explosive.SONIC, Explosive.THERMOBARIC)) {
@@ -580,7 +604,7 @@ public final class ClientShots {
         }
         blast("nuclear", Explosive.NUCLEAR, new Vec3(0, 40, 90), new Vec3(0, 22, 0), 50);
         blast("emp", Explosive.EMP, new Vec3(0, 30, 60), Vec3.ZERO, 8);
-        blast("redmatter", Explosive.REDMATTER, new Vec3(0, 6, 12), new Vec3(0, -1, 0), 60);
+        blast("redmatter", Explosive.REDMATTER, new Vec3(0, 6, 12), new Vec3(0, -1, 0), 110);
         blast("chemical", Explosive.CHEMICAL, new Vec3(0, 12, 24), new Vec3(0, 2, 0), 40);
         blast("colors", Explosive.COLORS, new Vec3(0, 12, 24), new Vec3(0, 2, 0), 40);
         blast("exothermic", Explosive.EXOTHERMIC, new Vec3(0, 20, 50), new Vec3(0, 12, 0), 60);

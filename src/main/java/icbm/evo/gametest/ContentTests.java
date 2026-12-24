@@ -138,7 +138,7 @@ public class ContentTests {
                 return;
             }
             entry.getAsJsonArray("sounds").forEach(file -> {
-                if (ContentTests.class.getResource(ASSETS + "sounds/" + file.getAsString().substring(9) + ".ogg") == null) {
+                if (ContentTests.class.getResource(ASSETS + "sounds/" + (file.isJsonObject() ? file.getAsJsonObject().get("name") : file).getAsString().substring(9) + ".ogg") == null) {
                     problems.add("sound file " + file);
                 }
             });

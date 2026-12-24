@@ -69,8 +69,7 @@
   "missilelaunch": {
     "subtitle": "subtitles.icbm_evo.missilelaunch",
     "sounds": [
-      "icbm_evo:missilelaunch1",
-      "icbm_evo:missilelaunch2"
+      "icbm_evo:missilelaunch"
     ]
   },
   "powerdown": {
@@ -82,7 +81,16 @@
   "redmatter": {
     "subtitle": "subtitles.icbm_evo.redmatter",
     "sounds": [
-      "icbm_evo:redmatter"
+      {
+        "name": "icbm_evo:redmatter",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "redmatter_open": {
+    "subtitle": "subtitles.icbm_evo.redmatter_open",
+    "sounds": [
+      "icbm_evo:redmatter_open"
     ]
   },
   "sonicwave": {

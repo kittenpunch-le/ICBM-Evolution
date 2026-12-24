@@ -167,7 +167,7 @@ public class EmpTowerBlockEntity extends MachineBlockEntity implements RadioDevi
         } else if (isReady()) {
             if (ticks % 20 == 0) {
                 Vec3 center = Vec3.atCenterOf(worldPosition);
-                ICBMSounds.play(level, center.x, center.y, center.z, ICBMSounds.MACHINE_HUM, 0.5F, 0.85F * getCharge());
+                ICBMSounds.play(level, center.x, center.y, center.z, ICBMSounds.MACHINE_HUM, 0.5F, 0.5F + 0.5F * getCharge());
             }
             if (level.getDirectSignalTo(worldPosition) > 0) {
                 fire(null);

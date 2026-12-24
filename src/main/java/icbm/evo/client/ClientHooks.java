@@ -3,7 +3,9 @@ package icbm.evo.client;
 import icbm.evo.ICBMConfig;
 import icbm.evo.client.effect.CloudParticle;
 import icbm.evo.client.effect.MissileSound;
+import icbm.evo.client.effect.RedmatterSound;
 import icbm.evo.entity.MissileEntity;
+import icbm.evo.entity.RedmatterEntity;
 import icbm.evo.entity.SamMissileEntity;
 import icbm.evo.network.BlastEffectPayload;
 import icbm.evo.network.GasPayload;
@@ -28,6 +30,8 @@ public final class ClientHooks {
     /** Gas starts to thin out this far from the middle. */
     private static final int DENSE_GAS = 1000;
     private static final Map<MissileEntity, MissileSound> SOUNDS = new WeakHashMap<>();
+
+    private static final Map<RedmatterEntity, RedmatterSound> HOLES = new WeakHashMap<>();
 
     /** Particles made here ignore how far away they are, clouds need to be seen from afar. */
     @Nullable
@@ -71,6 +75,15 @@ public final class ClientHooks {
             }
             case OFF -> {
             }
+        }
+    }
+
+    public static void tickRedmatter(RedmatterEntity redmatter) {
+        RedmatterSound sound = HOLES.get(redmatter);
+        if (redmatter.isAudible() && (sound == null || sound.isStopped())) {
+            sound = new RedmatterSound(redmatter);
+            HOLES.put(redmatter, sound);
+            Minecraft.getInstance().getSoundManager().play(sound);
         }
     }
 

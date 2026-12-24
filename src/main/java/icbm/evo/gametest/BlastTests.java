@@ -181,6 +181,7 @@ public class BlastTests {
         TestSite site = new TestSite(helper, 6).ground(70, 10, Blocks.STONE);
         long start = System.nanoTime();
         detonate(site, Explosive.NUCLEAR);
+        helper.runAfterDelay(12, () -> check(site, !site.isAir(0, -1, 0), "It hits before its sound does"));
         long[] worst = {0, System.nanoTime()};
         helper.onEachTick(() -> {
             long now = System.nanoTime();
@@ -288,6 +289,7 @@ public class BlastTests {
         pig.setNoAi(false);
         int before = site.count(12, Blocks.STONE);
         detonate(site, Explosive.REDMATTER);
+        helper.runAfterDelay(45, () -> check(site, site.count(12, Blocks.STONE) == before, "It eats before its sound hits"));
         helper.runAfterDelay(400, () -> {
             check(site, site.entities(RedmatterEntity.class, 60).size() == 1, "Red matter is gone");
             check(site, site.count(12, Blocks.STONE) < before - 200, "It eats too slowly");

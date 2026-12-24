@@ -124,7 +124,7 @@ public abstract class MissileEntity extends ICBMProjectile implements EmpReceive
         if (flight != null) {
             flight.start(this);
         }
-        ICBMSounds.play(level(), getX(), getY(), getZ(), ICBMSounds.MISSILE_LAUNCH, 1, (1 + (random.nextFloat() - random.nextFloat()) * 0.2F) * 0.7F);
+        ICBMSounds.play(level(), getX(), getY(), getZ(), ICBMSounds.MISSILE_LAUNCH, 1, 0.95F + random.nextFloat() * 0.1F);
     }
 
     /** Puts the missile at a shooter's eyes, flying the way they look. */

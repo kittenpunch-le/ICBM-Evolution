@@ -20,6 +20,9 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** Nuclear and thermobaric blasts. A nuke also leaves fallout behind and mutates animals and villagers. */
 public class BlastNuclear extends TickingBlast {
+    /** The sound starts with a tremor in the ground. The hit comes this many ticks later. */
+    private static final int BUILD_UP = 21;
+
     private enum Phase {SCAN, DESTROY, FALLOUT_SCAN, FALLOUT, DONE}
 
     private final boolean nuclear;
@@ -42,9 +45,7 @@ public class BlastNuclear extends TickingBlast {
     @Override
     protected void onStart(boolean resumed) {
         if (!resumed) {
-            damageEntities(damageRadius, damagePower);
-            ICBMSounds.play(level, x, y, z, ICBMSounds.EXPLOSION, 7, randomPitch());
-            BlastEffectPayload.send(level, BlastEffectPayload.Kind.MUSHROOM_CLOUD, pos, radius);
+            ICBMSounds.play(level, x, y, z, ICBMSounds.EXPLOSION, 10, 1); // Another pitch would move the hit
         }
         if (phase == Phase.SCAN) {
             rays = new RayScan(this, radius, energy);
@@ -55,6 +56,10 @@ public class BlastNuclear extends TickingBlast {
 
     @Override
     protected boolean tick() {
+        if (age == BUILD_UP) {
+            damageEntities(damageRadius, damagePower);
+            BlastEffectPayload.send(level, BlastEffectPayload.Kind.MUSHROOM_CLOUD, pos, radius);
+        }
         switch (phase) {
             case SCAN -> {
                 if (BlastBudget.run(rays::step)) {
@@ -66,10 +71,9 @@ public class BlastNuclear extends TickingBlast {
                 }
             }
             case DESTROY -> {
-                if (BlastBudget.run(queue::step)) {
+                if (age >= BUILD_UP && BlastBudget.run(queue::step)) {
                     queue = null;
                     damageEntities(damageRadius, damagePower);
-                    ICBMSounds.play(level, x, y, z, ICBMSounds.EXPLOSION, 10, randomPitch());
                     if (!nuclear) {
                         phase = Phase.DONE;
                         break;

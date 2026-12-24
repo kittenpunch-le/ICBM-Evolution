@@ -34,7 +34,7 @@ public abstract class BlastBeam extends TickingBlast {
     @Override
     protected void onStart(boolean resumed) {
         if (!resumed) {
-            ICBMSounds.play(level, x, y, z, ICBMSounds.BEAM_CHARGING, 4, 0.8F);
+            ICBMSounds.play(level, x, y, z, ICBMSounds.BEAM_CHARGING, 4, 1);
             level.explode(context.source() == null ? beamSource() : context.source(), x, y, z, 4, true, Level.ExplosionInteraction.TNT);
         }
         beam = new LightBeamEntity(ICBMEntities.LIGHT_BEAM.get(), level);
@@ -109,7 +109,7 @@ public abstract class BlastBeam extends TickingBlast {
 
     @Override
     protected void onFinish() {
-        ICBMSounds.play(level, x, y, z, ICBMSounds.POWER_DOWN, 4, 0.8F);
+        ICBMSounds.play(level, x, y, z, ICBMSounds.POWER_DOWN, 4, 1);
         beam.die();
     }
 

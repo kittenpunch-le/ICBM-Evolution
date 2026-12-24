@@ -138,6 +138,39 @@ These are new and no longer come from ICBM-Classic. Their entries in the list be
 | textures/item/missiles/nuclear.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
 | sounds/antimatter.ogg | 2026-12-24 | Made for this mod from scratch with code, without recordings or samples |
 | sounds/emp.ogg | 2026-12-24 | Made for this mod from scratch with code, without recordings or samples |
+| sounds/beamcharging.ogg | 2026-12-24 | Made for this mod from scratch with code, without recordings or samples |
+| sounds/explosion1.ogg | 2026-12-24 | Made for this mod from scratch with code, without recordings or samples |
+| sounds/explosionfire.ogg | 2026-12-24 | Made for this mod from scratch with code, without recordings or samples |
+| sounds/machinehum.ogg | 2026-12-24 | Made for this mod from scratch with code, without recordings or samples |
+| sounds/missilelaunch.ogg | 2026-12-24 | Made for this mod from scratch with code, without recordings or samples |
+| sounds/powerdown.ogg | 2026-12-24 | Made for this mod from scratch with code, without recordings or samples |
+| sounds/redmatter.ogg | 2026-12-24 | Made for this mod from scratch with code, without recordings or samples |
+| sounds/redmatter_open.ogg | 2026-12-24 | Made for this mod from scratch with code, without recordings or samples |
+| sounds/sonicwave.ogg | 2026-12-24 | Made for this mod from scratch with code, without recordings or samples |
+| models/item/antimatter_missile.json | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| models/item/anvil_missile.json | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| models/item/attractive_missile.json | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| models/item/chemical_missile.json | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| models/item/colors_missile.json | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| models/item/debilitation_missile.json | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| models/item/incendiary_missile.json | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| models/item/redmatter_missile.json | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| models/item/repulsive_missile.json | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| models/item/shrapnel_missile.json | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| models/item/smoke_missile.json | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| textures/item/missiles/antimatter.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| textures/item/missiles/antimatter_core.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| textures/item/missiles/anvil.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| textures/item/missiles/attractive.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| textures/item/missiles/chemical.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| textures/item/missiles/colorful.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| textures/item/missiles/debilitation.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| textures/item/missiles/incendiary.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| textures/item/missiles/redmatter_body.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| textures/item/missiles/redmatter_top.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| textures/item/missiles/replusive.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| textures/item/missiles/shrapnel.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| textures/item/missiles/smoke_marking.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
 
 ## The original list
 

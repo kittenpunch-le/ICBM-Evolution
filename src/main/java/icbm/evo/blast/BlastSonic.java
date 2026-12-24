@@ -11,6 +11,9 @@ import net.minecraft.world.phys.Vec3;
 
 /** A shockwave that spreads out, stripping blocks and throwing everyone back. */
 public class BlastSonic extends TickingBlast {
+    /** The sound goes silent for a blink. The wave starts this many ticks after it. */
+    private static final int BUILD_UP = 10;
+
     private RayScan rays;
     private long[] blocks;
     private int index;
@@ -23,7 +26,7 @@ public class BlastSonic extends TickingBlast {
     protected void onStart(boolean resumed) {
         rays = new RayScan(this, radius, radius * 2);
         if (!resumed) {
-            ICBMSounds.play(level, x, y, z, ICBMSounds.SONICWAVE, 4, randomPitch());
+            ICBMSounds.play(level, x, y, z, ICBMSounds.SONICWAVE, 4, 1); // Another pitch would move the hit
         }
     }
 
@@ -33,7 +36,10 @@ public class BlastSonic extends TickingBlast {
             blocks = rays.result();
             BlockScan.sortByDistance(blocks, blockPos);
         }
-        int wave = Math.max(1, age);
+        if (age < BUILD_UP) {
+            return false;
+        }
+        int wave = Math.max(1, age - BUILD_UP);
         if (blocks != null && age % 4 == 0) {
             while (index < blocks.length && BlockScan.distance(blocks[index], blockPos) <= (long) wave * wave) {
                 BlockPos at = BlockPos.of(blocks[index++]);
@@ -54,6 +60,6 @@ public class BlastSonic extends TickingBlast {
             }
         }
         // Ends once the wave has passed over every block it is going to remove
-        return blocks != null && age > radius && (index >= blocks.length || age > radius * 2);
+        return blocks != null && wave > radius && (index >= blocks.length || wave > radius * 2);
     }
 }

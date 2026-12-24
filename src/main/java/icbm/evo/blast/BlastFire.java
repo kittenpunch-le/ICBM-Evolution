@@ -11,7 +11,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 /** Sets the surroundings alight and melts ice. */
-public class BlastFire extends Blast {
+public class BlastFire extends TickingBlast {
+    /** The sound sucks in air first. The fireball comes this many ticks later. */
+    private static final int BUILD_UP = 9;
     /** How far fire is kept from claims, as it goes on burning by itself. */
     static final int SPREAD = 4;
 
@@ -20,7 +22,19 @@ public class BlastFire extends Blast {
     }
 
     @Override
-    public void detonate() {
+    protected void onStart(boolean resumed) {
+        if (!resumed) {
+            ICBMSounds.play(level, x + 0.5, y + 0.5, z + 0.5, ICBMSounds.EXPLOSION_FIRE, 4, 1); // Another pitch would move the hit
+        }
+    }
+
+    @Override
+    protected boolean tick() {
+        return age >= BUILD_UP;
+    }
+
+    @Override
+    protected void onFinish() {
         int rays = (int) radius;
         for (int rx = 0; rx < rays; rx++) {
             for (int ry = 0; ry < rays; ry++) {
@@ -35,7 +49,6 @@ public class BlastFire extends Blast {
                 }
             }
         }
-        ICBMSounds.play(level, x + 0.5, y + 0.5, z + 0.5, ICBMSounds.EXPLOSION_FIRE, 4, randomPitch());
     }
 
     private void castRay(Vec3 dir) {

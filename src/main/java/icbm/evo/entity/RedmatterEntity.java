@@ -39,12 +39,17 @@ import java.util.Random;
 /** The black hole left by a red matter blast. Eats blocks and creatures, and starves once there is nothing left in reach. */
 public class RedmatterEntity extends Entity {
     private static final EntityDataAccessor<Float> SIZE = SynchedEntityData.defineId(RedmatterEntity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Boolean> OPENING = SynchedEntityData.defineId(RedmatterEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> AUDIBLE = SynchedEntityData.defineId(RedmatterEntity.class, EntityDataSerializers.BOOLEAN);
+    /** The sound pulls everything in and goes silent. The hole opens this many ticks after it began. */
+    private static final int OPENING_TICKS = 51;
     private static final double MAX_SPEED = 0.5;
 
     private float maxSize = ICBMConfig.RED_MAX_SIZE.get().floatValue();
     private int digRadius = -1;
     private int removedThisCycle;
     private int emptyCycles = -1;
+    private int opening;
     private float shownSize = -1, shownSizeO = -1;
     private final LongArrayList targets = new LongArrayList();
 
@@ -57,6 +62,20 @@ public class RedmatterEntity extends Entity {
 
     public float getSize() {
         return entityData.get(SIZE);
+    }
+
+    /** It is only a dark spot until its sound hits. */
+    public void startOpening() {
+        opening = OPENING_TICKS;
+        entityData.set(OPENING, true);
+        if (ICBMConfig.RED_AUDIO.get()) {
+            ICBMSounds.play(level(), getX(), getY(), getZ(), ICBMSounds.REDMATTER_OPEN, 7, 1); // Another pitch would move the hit
+        }
+    }
+
+    /** It is feeding, and the server wants that to be heard. */
+    public boolean isAudible() {
+        return entityData.get(AUDIBLE);
     }
 
     /** Client only. Grows and shrinks smoothly. */
@@ -76,10 +95,18 @@ public class RedmatterEntity extends Entity {
     public void tick() {
         super.tick();
         if (!(level() instanceof ServerLevel level)) {
-            shownSizeO = shownSize < 0 ? getSize() : shownSize;
-            shownSize = Mth.lerp(0.2F, shownSizeO, getSize());
+            float size = entityData.get(OPENING) ? 0 : getSize();
+            shownSizeO = shownSize < 0 ? size : shownSize;
+            shownSize = Mth.lerp(0.2F, shownSizeO, size);
+            icbm.evo.client.ClientHooks.tickRedmatter(this);
             return;
         }
+        if (opening > 0) {
+            opening--;
+            return;
+        }
+        entityData.set(OPENING, false);
+        entityData.set(AUDIBLE, ICBMConfig.RED_AUDIO.get());
         Vec3 motion = getDeltaMovement();
         if (motion.lengthSqr() > 1.0E-8) {
             motion = motion.scale(0.98);
@@ -91,14 +118,9 @@ public class RedmatterEntity extends Entity {
         }
         digBlocks(level);
         pullEntities(level);
-        if (ICBMConfig.RED_AUDIO.get()) {
-            if (random.nextInt(8) == 0) {
-                float size = getSize();
-                ICBMSounds.play(level, getX() + spread(size), getY() + spread(size), getZ() + spread(size), ICBMSounds.COLLAPSE, 5 + random.nextFloat(), 0.6F + random.nextFloat() * 0.4F);
-            }
-            if (tickCount % 20 == 1) {
-                ICBMSounds.play(level, getX(), getY(), getZ(), ICBMSounds.REDMATTER, 3, 0.8F + random.nextFloat() * 0.4F);
-            }
+        if (ICBMConfig.RED_AUDIO.get() && random.nextInt(8) == 0) {
+            float size = getSize();
+            ICBMSounds.play(level, getX() + spread(size), getY() + spread(size), getZ() + spread(size), ICBMSounds.COLLAPSE, 5 + random.nextFloat(), 0.6F + random.nextFloat() * 0.4F);
         }
         if (removedThisCycle <= 0) {
             starve();
@@ -297,6 +319,8 @@ public class RedmatterEntity extends Entity {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(SIZE, 1F);
+        builder.define(OPENING, false);
+        builder.define(AUDIBLE, false);
     }
 
     @Override
@@ -305,6 +329,8 @@ public class RedmatterEntity extends Entity {
         maxSize = tag.getFloat("max_size");
         digRadius = tag.getInt("dig_radius");
         emptyCycles = tag.getInt("empty_cycles");
+        opening = tag.getInt("opening");
+        entityData.set(OPENING, opening > 0);
     }
 
     @Override
@@ -313,5 +339,6 @@ public class RedmatterEntity extends Entity {
         tag.putFloat("max_size", maxSize);
         tag.putInt("dig_radius", digRadius);
         tag.putInt("empty_cycles", emptyCycles);
+        tag.putInt("opening", opening);
     }
 }

@@ -23,6 +23,7 @@ public final class ICBMSounds {
         MACHINE_HUM = sound("machinehum"),
         POWER_DOWN = sound("powerdown"),
         REDMATTER = sound("redmatter"),
+        REDMATTER_OPEN = sound("redmatter_open"),
         SONICWAVE = sound("sonicwave"),
         MISSILE_LAUNCH = sound("missilelaunch"),
         MISSILE_ENGINE = sound("missileinair"),

@@ -17,6 +17,7 @@ public class BlastRedmatter extends Blast {
         entity.setPos(pos);
         entity.setMaxSize((float) (ICBMConfig.RED_MAX_SIZE.get() * context.scale()));
         entity.setSize((float) (ICBMConfig.RED_START_SIZE.get() * context.scale()));
+        entity.startOpening();
         level.addFreshEntity(entity);
     }
 }
