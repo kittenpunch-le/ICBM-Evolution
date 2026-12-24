@@ -62,7 +62,7 @@ public class BlastGas extends TickingBlast {
         cloud.add(blockPos.asLong());
         edge.enqueue(blockPos.asLong());
         if (!resumed) {
-            ICBMSounds.play(level, x, y, z, ICBMSounds.DEBILITATION, 4, randomPitch());
+            ICBMSounds.play(level, x, y, z, ICBMSounds.DEBILITATION, 4, random.nextFloat() * 0.1F + 0.95F);
         }
     }
 
