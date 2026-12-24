@@ -122,6 +122,20 @@ These are new and no longer come from ICBM-Classic. Their entries in the list be
 | textures/item/missiles/contagious.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
 | textures/item/missiles/sonic.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
 | textures/item/missiles/thermobaric.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| models/item/antigravitational_missile.json | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| models/item/emp_missile.json | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| models/item/ender_missile.json | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| models/item/endothermic_missile.json | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| models/item/exothermic_missile.json | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| models/item/fragmentation_missile.json | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| models/item/nuclear_missile.json | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| textures/item/missiles/antigravitational.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| textures/item/missiles/emp.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| textures/item/missiles/ender.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| textures/item/missiles/endothermic.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| textures/item/missiles/exothermic.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| textures/item/missiles/fragmentation.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| textures/item/missiles/nuclear.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
 
 ## The original list
 

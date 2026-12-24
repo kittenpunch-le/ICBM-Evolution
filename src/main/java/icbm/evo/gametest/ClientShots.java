@@ -461,16 +461,24 @@ public final class ClientShots {
             cruise.getInventory().setStackInSlot(0, ICBMItems.SAM_MISSILE.toStack());
             cruise.setTarget(Vec3.atCenterOf(o).add(100, 60, 60));
         });
-        scene("tiertwo", new Vec3(4, 2.4, 5), new Vec3(4, 1.7, 0), 60, o -> {
+        scene("tiertwo", new Vec3(4, 2.4, 5.5), new Vec3(4, 1.8, 0), 60, o -> {
             int x = 0;
-            for (Explosive explosive : List.of(Explosive.BREACHING, Explosive.CONTAGIOUS, Explosive.SONIC, Explosive.THERMOBARIC)) {
+            for (Explosive explosive : List.of(Explosive.FRAGMENTATION, Explosive.BREACHING, Explosive.CONTAGIOUS, Explosive.SONIC, Explosive.THERMOBARIC)) {
                 LauncherBaseBlockEntity pad = place(o.offset(x, 0, 0), ICBMBlocks.LAUNCHER_BASE.get().defaultBlockState(), LauncherBaseBlockEntity.class);
                 pad.getInventory().setStackInSlot(0, missile(explosive));
                 x += 2;
             }
-            CruiseLauncherBlockEntity cruise = place(o.offset(9, 0, 0), ICBMBlocks.CRUISE_LAUNCHER.get().defaultBlockState(), CruiseLauncherBlockEntity.class);
+            CruiseLauncherBlockEntity cruise = place(o.offset(11, 0, 0), ICBMBlocks.CRUISE_LAUNCHER.get().defaultBlockState(), CruiseLauncherBlockEntity.class);
             cruise.getInventory().setStackInSlot(0, missile(Explosive.SONIC));
             cruise.setTarget(Vec3.atCenterOf(o).add(100, 60, 60));
+        });
+        scene("tierthree", new Vec3(5, 2.4, 5.5), new Vec3(5, 1.8, 0), 60, o -> {
+            int x = 0;
+            for (Explosive explosive : List.of(Explosive.NUCLEAR, Explosive.EMP, Explosive.EXOTHERMIC, Explosive.ENDOTHERMIC, Explosive.ANTIGRAVITATIONAL, Explosive.ENDER)) {
+                LauncherBaseBlockEntity pad = place(o.offset(x, 0, 0), ICBMBlocks.LAUNCHER_BASE.get().defaultBlockState(), LauncherBaseBlockEntity.class);
+                pad.getInventory().setStackInSlot(0, missile(explosive));
+                x += 2;
+            }
         });
         scene("rocket", new Vec3(1.5, 2.2, 4), new Vec3(1.8, 1.6, 0), 60, o -> {
             LauncherBaseBlockEntity pad = place(o, ICBMBlocks.LAUNCHER_BASE.get().defaultBlockState(), LauncherBaseBlockEntity.class);
