@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import icbm.evo.ICBMEvo;
+import icbm.evo.item.ExplosiveMissileItem;
 import icbm.evo.machine.EmpExtenderBlockEntity;
 import icbm.evo.machine.EmpTowerBlockEntity;
 import icbm.evo.machine.launcher.CruiseLauncherBlockEntity;
@@ -88,20 +89,36 @@ public final class BlockEntityRenderers {
 
         public static LayerDefinition createLayer() {
             MeshDefinition mesh = new MeshDefinition();
-            PartDefinition turret = mesh.getRoot().addOrReplaceChild("turret", CubeListBuilder.create().texOffs(0, 56).addBox(-8, -2, -3, 16, 2, 6), PartPose.offset(0, 24, 0));
-            PartDefinition arm = turret.addOrReplaceChild("arm", CubeListBuilder.create()
-                .texOffs(0, 13).addBox(4, -2, -7, 2, 5, 14)
-                .texOffs(30, 13).addBox(-6, -2, -7, 2, 5, 14)
-                .texOffs(3, 0).addBox(-4, 1, -6, 8, 2, 4)
-                .texOffs(27, 0).addBox(-4, 1, 2, 8, 2, 4), PartPose.offset(0, -15, 0));
-            // The posts stay upright, so they hang on the turret and not on the arm
+            PartDefinition turret = mesh.getRoot().addOrReplaceChild("turret", CubeListBuilder.create()
+                .texOffs(0, 0).addBox(-12, -2, -3, 24, 2, 6), PartPose.offset(0, 24, 0));
             CubeListBuilder post = CubeListBuilder.create()
-                .texOffs(6, 33).addBox(6, -17, -3, 2, 5, 6)
-                .texOffs(2, 44).addBox(6, -12, -3, 2, 10, 2)
-                .texOffs(18, 44).addBox(6, -12, 1, 2, 10, 2);
+                .texOffs(64, 0).addBox(10, -31, -3, 2, 6, 6)
+                .texOffs(82, 0).addBox(10, -25, -3, 2, 23, 2)
+                .texOffs(82, 0).addBox(10, -25, 1, 2, 23, 2)
+                .texOffs(92, 0).addBox(9.5F, -12, -3.5F, 3, 10, 7)
+                .texOffs(112, 0).addBox(12, -30, -2, 1, 4, 4);
             turret.addOrReplaceChild("left_post", post, PartPose.ZERO);
-            turret.addOrReplaceChild("right_post", post, PartPose.offset(-14, 0, 0));
-            return LayerDefinition.create(mesh, 64, 64);
+            turret.addOrReplaceChild("right_post", CubeListBuilder.create()
+                .texOffs(64, 0).addBox(-12, -31, -3, 2, 6, 6)
+                .texOffs(82, 0).addBox(-12, -25, -3, 2, 23, 2)
+                .texOffs(82, 0).addBox(-12, -25, 1, 2, 23, 2)
+                .texOffs(92, 0).addBox(-12.5F, -12, -3.5F, 3, 10, 7)
+                .texOffs(112, 0).addBox(-13, -30, -2, 1, 4, 4), PartPose.ZERO);
+            float rise = (float) ((CruiseLauncherBlockEntity.HOLDER_HEIGHT - 1) * 16);
+            PartDefinition arm = turret.addOrReplaceChild("arm", CubeListBuilder.create()
+                .texOffs(0, 10).addBox(8, -2, -7, 2, 5, 14)
+                .texOffs(0, 10).addBox(-10, -2, -7, 2, 5, 14)
+                .texOffs(34, 14).addBox(-10, 8, -6, 20, 2, 4)
+                .texOffs(34, 21).addBox(-10, 3, -6, 2, 5, 4)
+                .texOffs(34, 21).addBox(8, 3, -6, 2, 5, 4)
+                .texOffs(34, 14).addBox(-10, 8, 2, 20, 2, 4)
+                .texOffs(34, 21).addBox(-10, 3, 2, 2, 5, 4)
+                .texOffs(34, 21).addBox(8, 3, 2, 2, 5, 4), PartPose.offset(0, -rise, 0));
+            CubeListBuilder shoe = CubeListBuilder.create()
+                .texOffs(50, 22).addBox(-4, -1, -2, 8, 1, 4);
+            arm.addOrReplaceChild("rear", shoe, PartPose.offset(0, 8, -4));
+            arm.addOrReplaceChild("front", shoe, PartPose.offset(0, 8, 4));
+            return LayerDefinition.create(mesh, 128, 128);
         }
 
         @Override
@@ -112,6 +129,23 @@ public final class BlockEntityRenderers {
             pose.mulPose(Axis.ZP.rotationDegrees(180));
             turret.yRot = -yaw * Mth.DEG_TO_RAD;
             arm.xRot = -pitch * Mth.DEG_TO_RAD;
+            // Extend from the crossbars to the underside of each hull. Retract for other payloads.
+            ModelPart rear = arm.getChild("rear"), front = arm.getChild("front");
+            rear.yScale = front.yScale = 0.25F;
+            if (launcher.getMissile().getItem() instanceof ExplosiveMissileItem missile) {
+                switch (missile.getExplosive().getTier()) {
+                    case ONE -> rear.yScale = front.yScale = 6.0F;
+                    case TWO -> rear.yScale = front.yScale = 4.55F;
+                    case THREE -> {
+                        rear.yScale = 2.68F;
+                        front.yScale = 4.9F;
+                    }
+                    case FOUR -> {
+                        rear.yScale = 1.02F;
+                        front.yScale = 5.67F;
+                    }
+                }
+            }
             root.render(pose, buffer.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)), light, overlay);
             pose.popPose();
             if (!launcher.getMissile().isEmpty()) {

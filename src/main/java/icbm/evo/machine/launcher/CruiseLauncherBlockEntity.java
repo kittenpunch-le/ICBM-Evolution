@@ -33,7 +33,7 @@ import javax.annotation.Nullable;
 /** Turns towards its target and fires missiles straight at it. */
 public class CruiseLauncherBlockEntity extends MissileMachineBlockEntity implements RadioDevice, RadioNetwork.Receiver, ScreenStatus.Holder, ScreenStatus.Targeted {
     /** Height of the pivot the missile sits on. */
-    public static final double HOLDER_HEIGHT = 2;
+    public static final double HOLDER_HEIGHT = 2.75;
     private static final int REDSTONE_INTERVAL = 40;
     private static final double MIN_RANGE = 20;
     private static final float TURN_SPEED = 5, AIM_TOLERANCE = 0.01F;
@@ -147,7 +147,7 @@ public class CruiseLauncherBlockEntity extends MissileMachineBlockEntity impleme
 
     /** The missile needs room to turn and leave. */
     private boolean hasSpace() {
-        for (BlockPos pos : BlockPos.betweenClosed(worldPosition.offset(-1, 1, -1), worldPosition.offset(1, 2, 1))) {
+        for (BlockPos pos : BlockPos.betweenClosed(worldPosition.offset(-1, 1, -1), worldPosition.offset(1, 3, 1))) {
             BlockState state = level.getBlockState(pos);
             if (!state.isAir()) {
                 VoxelShape shape = state.getCollisionShape(level, pos);

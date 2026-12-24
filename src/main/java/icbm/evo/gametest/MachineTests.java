@@ -17,7 +17,9 @@ import icbm.evo.machine.block.LauncherConnectorBlock;
 import icbm.evo.machine.block.LauncherFrameBlock;
 import icbm.evo.machine.block.RadarStationBlock;
 import icbm.evo.machine.launcher.CruiseLauncherBlockEntity;
+import icbm.evo.machine.launcher.LaunchOrder;
 import icbm.evo.machine.launcher.LauncherBaseBlockEntity;
+import icbm.evo.machine.launcher.LaunchStatus;
 import icbm.evo.machine.launcher.LauncherScreenBlockEntity;
 import icbm.evo.missile.FlightLogic;
 import icbm.evo.missile.MissileItem;
@@ -180,6 +182,11 @@ public class MachineTests {
         charge(launcher);
         launcher.getInventory().setStackInSlot(0, missile(Explosive.CONDENSED));
         launcher.getRadio().setChannel("test");
+        LaunchOrder order = LaunchOrder.at(site.center().add(33, 2, 33), null);
+        site.level.setBlockAndUpdate(site.origin.above(3), Blocks.STONE.defaultBlockState());
+        helper.assertTrue(launcher.check(order) == LaunchStatus.NO_SPACE, "Would fire into the ceiling");
+        site.level.removeBlock(site.origin.above(3), false);
+        helper.assertTrue(launcher.check(order) != LaunchStatus.NO_SPACE, "Still blocked");
         List<String> replies = new ArrayList<>();
         helper.runAfterDelay(2, () -> {
             RadioNetwork.send(site.level, RadioMessage.trigger("other", null, c -> replies.add(c.getString())));
