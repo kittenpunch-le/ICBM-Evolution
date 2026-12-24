@@ -11,6 +11,7 @@ How Kittenpunch's ICBM Evolution got from ICBM-Classic for Minecraft 1.12.2 to v
 - New textures for the launcher pad, connector, screen and frame, and a new 3D model for the frame.
 - New textures and 3D models for the radar station, the EMP tower and the cruise launcher. The radar screen is animated.
 - New 3D models for the conventional missile and for all missiles of tier two and three.
+- New sounds for antimatter and the EMP. Antimatter pulls everything in for 1.4 seconds, then goes silent and explodes. Blocks and entities are gone when the explosion is heard, not before.
 - A launcher connector lights up on all sides when it is connected to something. Before, only the side that touched the other block changed, where nobody could see it.
 
 ## 1.0.0 (2026-12-23)

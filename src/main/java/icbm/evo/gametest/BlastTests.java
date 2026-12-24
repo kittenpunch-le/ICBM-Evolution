@@ -268,7 +268,10 @@ public class BlastTests {
     public static void antimatterRemovesEverything(GameTestHelper helper) {
         TestSite site = new TestSite(helper, 5);
         site.fill(-60, -20, -2, 60, -1, 2, Blocks.STONE).fill(-3, -10, -3, 3, -10, 3, Blocks.BEDROCK);
+        Pig pig = pig(site, 6, 0, 0);
         detonate(site, Explosive.ANTIMATTER);
+        helper.runAfterDelay(20, () -> check(site, pig.isAlive() && !site.isAir(0, -1, 0), "It hits before its sound does"));
+        helper.runAfterDelay(35, () -> check(site, !pig.isAlive(), "Pig survived the hit"));
         helper.succeedWhen(() -> {
             check(site, site.entities(BlastEntity.class, 60).isEmpty(), "Still going");
             check(site, site.isAir(0, -9, 0) && site.isAir(0, -11, 0) && site.isAir(30, -5, 0), "Something is left");

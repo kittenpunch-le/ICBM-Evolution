@@ -16,6 +16,9 @@ import java.util.List;
 
 /** Erases everything in a sphere, except for bedrock unless the config allows it. Also the only cure for red matter. */
 public class BlastAntimatter extends TickingBlast {
+    /** The sound pulls everything in for this many ticks. Then comes the hit, and nothing may break before it. */
+    private static final int BUILD_UP = 28;
+
     private BlockScan scan;
     private BlockQueue queue;
 
@@ -26,14 +29,16 @@ public class BlastAntimatter extends TickingBlast {
     @Override
     protected void onStart(boolean resumed) {
         if (!resumed) {
-            ICBMSounds.play(level, x, y, z, ICBMSounds.ANTIMATTER, 7, random.nextFloat() * 0.1F + 0.9F);
-            annihilate();
+            ICBMSounds.play(level, x, y, z, ICBMSounds.ANTIMATTER, 7, 1); // Another pitch would move the hit
         }
         scan = new BlockScan(blockPos, radius, at -> level.isInWorldBounds(at) && level.isLoaded(at) && insideRaggedEdge(at) && !level.getBlockState(at).isAir());
     }
 
     @Override
     protected boolean tick() {
+        if (age == BUILD_UP) {
+            annihilate();
+        }
         if (scan != null) {
             if (BlastBudget.run(scan::step)) {
                 long[] blocks = scan.result();
@@ -48,7 +53,7 @@ public class BlastAntimatter extends TickingBlast {
             }
             return false;
         }
-        return BlastBudget.run(queue::step);
+        return age >= BUILD_UP && BlastBudget.run(queue::step);
     }
 
     @Override

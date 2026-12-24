@@ -48,7 +48,7 @@ public class BlastEmp extends Blast {
             hitEntities();
         }
         BlastEffectPayload.send(level, BlastEffectPayload.Kind.EMP, pos, radius);
-        ICBMSounds.play(level, x, y, z, ICBMSounds.EMP, 4, randomPitch());
+        ICBMSounds.play(level, x, y, z, ICBMSounds.EMP, 4, random.nextFloat() * 0.1F + 0.95F);
     }
 
     private void hitBlocks() {

@@ -136,6 +136,8 @@ These are new and no longer come from ICBM-Classic. Their entries in the list be
 | textures/item/missiles/exothermic.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
 | textures/item/missiles/fragmentation.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
 | textures/item/missiles/nuclear.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| sounds/antimatter.ogg | 2026-12-24 | Made for this mod from scratch with code, without recordings or samples |
+| sounds/emp.ogg | 2026-12-24 | Made for this mod from scratch with code, without recordings or samples |
 
 ## The original list
 
