@@ -16,6 +16,7 @@ import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
@@ -102,7 +103,8 @@ public abstract class StackRenderer<T extends Entity> extends EntityRenderer<T> 
 
         @Override
         protected void draw(BalloonEntity balloon, float partialTick, PoseStack pose, MultiBufferSource buffer, int light) {
-            pose.translate(0, 0.25, 0);
+            // A passenger hangs with its head at the holder, so the nozzle has to clear it
+            pose.translate(0, balloon.getFirstPassenger() instanceof LivingEntity ? 0.6 : 0.25, 0);
             pose.mulPose(Axis.YP.rotationDegrees(balloon.getViewYRot(partialTick)));
             Minecraft minecraft = Minecraft.getInstance();
             minecraft.getItemRenderer().render(stack, ItemDisplayContext.NONE, false, pose, buffer, light, OverlayTexture.NO_OVERLAY, minecraft.getModelManager().getModel(ExtraModels.BALLOON));

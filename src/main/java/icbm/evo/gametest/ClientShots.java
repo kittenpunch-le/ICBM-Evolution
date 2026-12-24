@@ -599,6 +599,47 @@ public final class ClientShots {
                 load.startRiding(cargo, true);
             }
         });
+        scene("chicken", new Vec3(1.2, 2.2, 2.4), new Vec3(0, 1.6, 0), 12, o -> {
+            MissileEntity ridden = fly(missile(Explosive.SMOKE), Vec3.atBottomCenterOf(o).add(0, 0.6, 0), new Vec3(0.001, 0, 0.002));
+            Entity chicken = EntityType.CHICKEN.create(level());
+            chicken.setPos(ridden.position());
+            level().addFreshEntity(chicken);
+            chicken.startRiding(ridden, true);
+        });
+        scene("bomblets", new Vec3(0, 2.6, 5), new Vec3(0, 2.1, 0), 5, o -> {
+            int i = 0;
+            for (Explosive explosive : Explosive.values()) {
+                BombletEntity bomblet = add(new BombletEntity(ICBMEntities.BOMBLET.get(), level()), Vec3.atBottomCenterOf(o).add(i % 8 - 3.5, 3.4 - i / 8 * 1.3, 0));
+                bomblet.setStack(ICBMItems.BOMBLETS.get(explosive).toStack());
+                i++;
+            }
+        });
+        scene("balloon", new Vec3(4, 3.5, 4), new Vec3(1.5, 3.2, 0), 10, o -> {
+            for (int i = 0; i < 2; i++) {
+                CargoEntity cargo = add(new icbm.evo.entity.BalloonEntity(ICBMEntities.BALLOON.get(), level()), Vec3.atBottomCenterOf(o).add(i * 3, 2, 0));
+                Entity load = i == 0 ? EntityType.PIG.create(level()) : new ItemEntity(level(), 0, 0, 0, new ItemStack(Items.DIAMOND));
+                load.setPos(cargo.position());
+                level().addFreshEntity(load);
+                load.startRiding(cargo, true);
+            }
+        });
+        if ("handheld".contains(FILTER)) {
+            for (net.minecraft.world.level.ItemLike item : List.of(ICBMItems.ROCKET_LAUNCHER, ICBMItems.BALLISTIC_LAUNCHER, ICBMItems.BOMBLETS.get(Explosive.NUCLEAR))) {
+                String name = "hand_" + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item.asItem()).getPath();
+                onServer(5, level -> {
+                    player().teleportTo(level, -600, GROUND, 0, 180, 0);
+                    player().getInventory().setItem(0, new ItemStack(item));
+                });
+                then(20, () -> {
+                    Minecraft.getInstance().player.getInventory().selected = 0;
+                    Minecraft.getInstance().options.hideGui = false;
+                });
+                shot(20, name);
+                then(1, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+                shot(10, name + "_outside");
+                then(1, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+            }
+        }
         scene("missiles", new Vec3(0, 12, 14), new Vec3(0, 10, 0), 14, o -> {
             Vec3 c = Vec3.atBottomCenterOf(o);
             fly(missile(Explosive.CONDENSED), c.add(-14, 6, 0), new Vec3(0.3, 0.2, 0));

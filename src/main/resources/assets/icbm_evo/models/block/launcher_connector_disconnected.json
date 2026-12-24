@@ -1,0 +1,174 @@
+{
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "side": "icbm_evo:block/silo_connector/disconnected",
+    "particle": "icbm_evo:block/silo_connector/disconnected"
+  },
+  "elements": [
+    {
+      "name": "Bezel",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "cullface": "north",
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#side",
+          "uv": [
+            1,
+            2,
+            2,
+            14
+          ],
+          "cullface": "north"
+        }
+      }
+    },
+    {
+      "name": "Bezel",
+      "from": [
+        0,
+        13,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "cullface": "north",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
+        },
+        "down": {
+          "texture": "#side",
+          "uv": [
+            1,
+            2,
+            2,
+            14
+          ],
+          "cullface": "north"
+        }
+      }
+    },
+    {
+      "name": "Bezel",
+      "from": [
+        0,
+        3,
+        0
+      ],
+      "to": [
+        3,
+        13,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "cullface": "north",
+          "uv": [
+            13,
+            3,
+            16,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            1,
+            2,
+            2,
+            14
+          ],
+          "cullface": "north"
+        }
+      }
+    },
+    {
+      "name": "Bezel",
+      "from": [
+        13,
+        3,
+        0
+      ],
+      "to": [
+        16,
+        13,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "cullface": "north",
+          "uv": [
+            0,
+            3,
+            3,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            1,
+            2,
+            2,
+            14
+          ],
+          "cullface": "north"
+        }
+      }
+    },
+    {
+      "name": "Socket",
+      "from": [
+        3,
+        3,
+        1
+      ],
+      "to": [
+        13,
+        13,
+        1.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "cullface": "north",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        }
+      }
+    }
+  ]
+}

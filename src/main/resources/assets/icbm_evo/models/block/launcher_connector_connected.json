@@ -1,5 +1,4 @@
 {
-  "parent": "block/block",
   "render_type": "minecraft:cutout",
   "textures": {
     "side": "icbm_evo:block/silo_connector/connected",
@@ -7,6 +6,7 @@
   },
   "elements": [
     {
+      "name": "Bezel",
       "from": [
         0,
         0,
@@ -14,37 +14,175 @@
       ],
       "to": [
         16,
-        16,
-        16
+        3,
+        0.5
       ],
-      "neoforge_data": {
-        "block_light": 10
-      },
       "faces": {
         "north": {
           "texture": "#side",
-          "cullface": "north"
-        },
-        "east": {
-          "texture": "#side",
-          "cullface": "east"
-        },
-        "south": {
-          "texture": "#side",
-          "cullface": "south"
-        },
-        "west": {
-          "texture": "#side",
-          "cullface": "west"
+          "cullface": "north",
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ]
         },
         "up": {
           "texture": "#side",
-          "cullface": "up"
+          "uv": [
+            1,
+            2,
+            2,
+            14
+          ],
+          "cullface": "north"
+        }
+      },
+      "neoforge_data": {
+        "block_light": 10
+      }
+    },
+    {
+      "name": "Bezel",
+      "from": [
+        0,
+        13,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        0.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "cullface": "north",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
         },
         "down": {
           "texture": "#side",
-          "cullface": "down"
+          "uv": [
+            1,
+            2,
+            2,
+            14
+          ],
+          "cullface": "north"
         }
+      },
+      "neoforge_data": {
+        "block_light": 10
+      }
+    },
+    {
+      "name": "Bezel",
+      "from": [
+        0,
+        3,
+        0
+      ],
+      "to": [
+        3,
+        13,
+        0.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "cullface": "north",
+          "uv": [
+            13,
+            3,
+            16,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            1,
+            2,
+            2,
+            14
+          ],
+          "cullface": "north"
+        }
+      },
+      "neoforge_data": {
+        "block_light": 10
+      }
+    },
+    {
+      "name": "Bezel",
+      "from": [
+        13,
+        3,
+        0
+      ],
+      "to": [
+        16,
+        13,
+        0.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "cullface": "north",
+          "uv": [
+            0,
+            3,
+            3,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            1,
+            2,
+            2,
+            14
+          ],
+          "cullface": "north"
+        }
+      },
+      "neoforge_data": {
+        "block_light": 10
+      }
+    },
+    {
+      "name": "Socket",
+      "from": [
+        3,
+        3,
+        0.5
+      ],
+      "to": [
+        13,
+        13,
+        0.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "cullface": "north",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        }
+      },
+      "neoforge_data": {
+        "block_light": 10
       }
     }
   ]

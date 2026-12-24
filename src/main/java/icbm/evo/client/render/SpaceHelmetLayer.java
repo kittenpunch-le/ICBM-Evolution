@@ -34,7 +34,14 @@ public class SpaceHelmetLayer extends RenderLayer<Chicken, ChickenModel<Chicken>
 
     public static LayerDefinition createLayer() {
         MeshDefinition mesh = new MeshDefinition();
-        mesh.getRoot().addOrReplaceChild("helmet", CubeListBuilder.create().texOffs(40, 12).addBox(-3, -6.5F, -4.5F, 6, 7, 6), PartPose.offset(0, 15, -4));
+        mesh.getRoot().addOrReplaceChild("helmet", CubeListBuilder.create()
+            .texOffs(40, 12).addBox(-3, -6.5F, -4.5F, 6, 7, 6)
+            .texOffs(0, 0).addBox(-3.5F, -7.25F, -5, 7, 1, 7)
+            .texOffs(0, 9).addBox(-3.5F, 0.5F, -5, 7, 1, 7)
+            .texOffs(0, 18).addBox(-4, -5, -3, 1, 4, 4)
+            .texOffs(0, 18).addBox(3, -5, -3, 1, 4, 4)
+            .texOffs(19, 19).addBox(1, -8.25F, -2, 2, 1, 2)
+            .texOffs(30, 0).addBox(-2, -5, 1.5F, 4, 4, 1), PartPose.offset(0, 15, -4));
         return LayerDefinition.create(mesh, 64, 32);
     }
 
