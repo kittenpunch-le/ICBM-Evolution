@@ -461,6 +461,13 @@ public final class ClientShots {
             cruise.getInventory().setStackInSlot(0, ICBMItems.SAM_MISSILE.toStack());
             cruise.setTarget(Vec3.atCenterOf(o).add(100, 60, 60));
         });
+        scene("sam", new Vec3(3, 3, 5), new Vec3(2, 2, 0), 80, o -> {
+            LauncherBaseBlockEntity pad = place(o, ICBMBlocks.LAUNCHER_BASE.get().defaultBlockState(), LauncherBaseBlockEntity.class);
+            pad.getInventory().setStackInSlot(0, ICBMItems.SAM_MISSILE.toStack());
+            CruiseLauncherBlockEntity cruise = place(o.offset(3, 0, 0), ICBMBlocks.CRUISE_LAUNCHER.get().defaultBlockState(), CruiseLauncherBlockEntity.class);
+            cruise.getInventory().setStackInSlot(0, ICBMItems.SAM_MISSILE.toStack());
+            cruise.setTarget(Vec3.atCenterOf(o).add(100, 25, 30));
+        });
         scene("cruises", new Vec3(6, 3.8, 6.8), new Vec3(6, 2, 0), 80, o -> {
             int x = 0;
             for (Explosive explosive : List.of(Explosive.CONDENSED, Explosive.SONIC, Explosive.NUCLEAR, Explosive.ANTIMATTER, Explosive.REDMATTER)) {

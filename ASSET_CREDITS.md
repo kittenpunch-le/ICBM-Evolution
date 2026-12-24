@@ -172,6 +172,8 @@ These are new and no longer come from ICBM-Classic. Their entries in the list be
 | textures/item/missiles/replusive.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
 | textures/item/missiles/shrapnel.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
 | textures/item/missiles/smoke_marking.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| models/item/surface_to_air_missile.json | 2026-12-24 | Made with an AI tool by kittenpunch-le |
+| textures/item/missiles/surface_to_air.png | 2026-12-24 | Made with an AI tool by kittenpunch-le |
 
 ## The original list
 

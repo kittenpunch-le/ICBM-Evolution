@@ -9,6 +9,7 @@ import icbm.evo.machine.EmpExtenderBlockEntity;
 import icbm.evo.machine.EmpTowerBlockEntity;
 import icbm.evo.machine.launcher.CruiseLauncherBlockEntity;
 import icbm.evo.machine.launcher.LauncherBaseBlockEntity;
+import icbm.evo.reg.ICBMItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -145,6 +146,9 @@ public final class BlockEntityRenderers {
                         front.yScale = 5.67F;
                     }
                 }
+            } else if (launcher.getMissile().is(ICBMItems.SAM_MISSILE)) {
+                rear.yScale = 4.87F;
+                front.yScale = 5.87F;
             }
             root.render(pose, buffer.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)), light, overlay);
             pose.popPose();
