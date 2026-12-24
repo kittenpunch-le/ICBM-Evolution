@@ -468,6 +468,12 @@ public final class ClientShots {
             cruise.getInventory().setStackInSlot(0, missile(Explosive.CONDENSED));
             cruise.setTarget(Vec3.atCenterOf(o).add(100, 60, 60));
         });
+        scene("flight", new Vec3(0, 12, 10), new Vec3(0, 11.5, 0), 14, o -> {
+            Vec3 c = Vec3.atBottomCenterOf(o);
+            fly(missile(Explosive.CONDENSED), c.add(-8, 9, 3), new Vec3(0.3, 0.2, 0));
+            fly(missile(Explosive.CONDENSED), c.add(0, 8, -2), new Vec3(0, 0.3, 0));
+            fly(missile(Explosive.CONDENSED), c.add(6, 14, 0), new Vec3(0.05, -0.15, -0.3));
+        });
         scene("pads", new Vec3(-1, 4, 9), new Vec3(-1, 3, 0), 40, o -> {
             int x = -10;
             for (Direction direction : Direction.values()) {
